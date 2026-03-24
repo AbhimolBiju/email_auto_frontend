@@ -1,0 +1,264 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+
+:root {
+  /* Brand */
+  --primary-color: #f7f7f7;
+  --primary-gradient: linear-gradient(90deg, #f7f7f7, #f7f7f7);
+
+  /* Backgrounds */
+  --background-light: #e4e8f1;
+  --sidebar-bg: var(--primary-color);
+  --topbar-bg: var(--primary-gradient);
+
+  /* Text */
+  --text-white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-theme: #584ff7;
+  --text-muted: rgba(60, 60, 60, 0.742);
+
+  /* Borders */
+  --border-light: rgba(255, 255, 255, 0.595);
+  --border-dark: rgba(0, 0, 0, 0.1);
+
+  /* States */
+  --hover-bg: #e4e8f1;
+  --hover-text: var(--text-dark);
+
+  /* Badge */
+  --danger: #ff3b3b;
+
+  /* Layout */
+  --sidebar-width: 270px;
+  --sidebar-collapsed-width: 80px;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-img {
+  width: 150px;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg);
+  color: var(--text-theme);
+  transition: width 0.3s ease;
+  overflow-y: auto;
+}
+
+.dashboard-wrapper.collapsed .sidebar {
+  width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border-dark);
+  cursor: pointer;
+}
+
+.menu-item,
+.submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid var(--border-dark);
+  transition: all 0.2s ease;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.submenu-item {
+  padding-left: 40px;
+  font-size: 14px;
+}
+
+/* Hover */
+.menu-item:hover,
+.submenu-item:hover {
+  background-color: var(--hover-bg);
+  color: var(--hover-text);
+  border-radius: 5px;
+  margin-top: 3px;
+}
+
+/* Active */
+.menu-item.active,
+.submenu-item.active {
+  background-color: var(--hover-bg);
+  color: var(--hover-text);
+}
+
+.dropdown-icon {
+  margin-left: auto;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+  height: 60px;
+  background: var(--topbar-bg);
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* =========================
+   NOTIFICATION
+========================= */
+
+.notification {
+  position: relative;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: var(--danger);
+  color: var(--text-dark);
+  font-size: 10px;
+  padding: 3px 6px;
+  border-radius: 50%;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0);
+  padding: 8px 14px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-card:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.profile-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.profile-role {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.profile-avatar img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  object-fit: cover;
+}
+
+.profile-dropdown {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  flex: 1;
+  padding: 40px;
+  background-color: var(--background-light);
+}
+
+.content h1 {
+  color: var(--text-dark);
+}
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+
+/* For WebKit browsers (Chrome, Edge, Safari) */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* For Firefox */
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}

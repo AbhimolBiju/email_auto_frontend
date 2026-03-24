@@ -1,13 +1,14 @@
 import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AdminLayout from "./layouts/AdminLayout";
 
 function App() {
   return (
-    <>
-      <p>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus,
-        temporibus.
-      </p>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AdminLayout />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
