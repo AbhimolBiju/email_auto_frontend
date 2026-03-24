@@ -109,7 +109,7 @@ function AdminLayout() {
           <div className="submenu">
             {submenuItems.map((sub) => (
               <div
-                key={sub.path} // ✅ FIX: better key
+                key={sub.path}
                 className={`submenu-item ${isActive(sub.path) ? "active" : ""}`}
                 onClick={() => handleNavigation(sub.path)}
               >
