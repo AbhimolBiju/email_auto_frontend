@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# Promise Client - React Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A large-scale, enterprise-grade React application built with a **feature-based (domain-driven) folder structure**.
 
-Currently, two official plugins are available:
+This architecture is designed for scalability, maintainability, and smooth collaboration across multiple development teams.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **React 18+** with **TypeScript**
+- **Redux Toolkit** – For local / client-side state management (UI state, modals, forms, theme, etc.)
+- **TanStack Query (React Query)** – For server state management (data fetching, caching, mutations, synchronization)
+- **Tailwind CSS** – For styling and design system
+- **React Router v6** – For routing
+- **Axios** – For HTTP client (with interceptors)
+- **Vite** – Build tool (recommended)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📁 Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+src/
+├── assets/                     # Static assets (images, icons, svgs, fonts)
+├── components/                 # Reusable UI components shared across features
+│   ├── ui/                     # Primitive UI components (Button, Input, Card, Table, Modal, etc.)
+│   ├── layout/                 # Layout components (Header, Sidebar, DashboardLayout, etc.)
+│   ├── common/                 # Other shared components (DataTable, ConfirmationDialog, etc.)
+│   └── index.ts
+│
+├── features/                   # Core business features (organized by domain)
+│   ├── auth/
+│   │   ├── api/                # TanStack Query hooks (server state)
+│   │   ├── components/         # Feature-specific components
+│   │   ├── hooks/              # Custom hooks (useAuth, usePermissions, etc.)
+│   │   ├── pages/              # Page components for routing
+│   │   ├── store/              # Redux slices (local/client UI state)
+│   │   ├── types/              # TypeScript types & interfaces
+│   │   ├── utils/              # Feature-specific utilities
+│   │   └── auth.slice.ts       # Redux slice
+│   │
+│   ├── dashboard/
+│   ├── users/
+│   ├── products/
+│   ├── orders/
+│   ├── reports/
+│   ├── settings/
+│   └── ...                     # Each major business domain gets its own folder
+│
+├── hooks/                      # Global custom React hooks (useDebounce, useClickOutside, etc.)
+├── lib/                        # Core utilities & configurations
+│   ├── api/
+│   │   ├── axiosInstance.ts    # Axios instance with interceptors
+│   │   └── queryClient.ts      # TanStack Query Client configuration
+│   ├── utils/                  # General utility functions
+│   ├── constants.ts
+│   ├── helpers.ts
+│   └── validation.ts
+│
+├── redux/                      # Global Redux store setup
+│   ├── store.ts                # ConfigureStore + root reducer
+│   ├── rootReducer.ts
+│   └── hooks.ts                # useAppDispatch, useAppSelector
+│
+├── routes/                     # Routing configuration
+│   ├── router.tsx
+│   ├── ProtectedRoute.tsx
+│   └── routes.config.ts
+│
+├── styles/                     # Global styles & Tailwind configuration
+│   ├── globals.css             # Tailwind directives + CSS variables + global styles
+│   └── themes.ts
+│
+├── types/                      # Global TypeScript type definitions
+│   ├── index.ts
+│   ├── api.ts
+│   └── common.ts
+│
+├── App.tsx
+├── main.tsx
+└── vite-env.d.ts
 ```
