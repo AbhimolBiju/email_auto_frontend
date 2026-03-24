@@ -1,9 +1,9 @@
-import { MetricCard } from "../components/Compo";
-import { METRICS, LEADS } from "../components/Compo";
+import { MetricCard } from "../components/Metric";
+import { METRICS } from "../constants/data";
 
 const LeadDashboard = () => {
   return (
-    <div>
+    <div className="flex gap-x-2">
       {METRICS.map((value) => {
         return (
           <MetricCard

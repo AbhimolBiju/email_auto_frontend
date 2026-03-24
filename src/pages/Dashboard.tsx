@@ -1,4 +1,4 @@
-import LeadDashboard from "../features/dashboard/pages/LeadDashboard";
+import LeadDashboard from "../features/dashboard/pages/DashBoardPage";
 
 export default function Dashboard() {
   return (
