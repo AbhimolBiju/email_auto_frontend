@@ -5,6 +5,7 @@ import Dashboard from "./pages/Dashboard";
 import Clients from "./pages/Clients";
 import Sales from "./pages/Sales";
 import PageNotFound from "./pages/PageNotFound";
+import Workflow from "./features/workflow/pages/Workflow"
 
 function App() {
   return (
@@ -22,7 +23,7 @@ function App() {
           <Route path="attendance" element={<PageNotFound />} />
           <Route path="reports" element={<PageNotFound />} />
           <Route path="analytics" element={<PageNotFound />} />
-          <Route path="settings" element={<PageNotFound />} />
+          <Route path="workflow" element={<Workflow/>} />
           <Route path="logout" element={<PageNotFound />} />
           {/* Lead Management submenu */}
           <Route path="leads" element={<PageNotFound />} />

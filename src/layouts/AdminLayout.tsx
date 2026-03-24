@@ -43,7 +43,7 @@ function AdminLayout() {
     { name: "Attendance", path: "/attendance", icon: <FaClock /> },
     { name: "Reports", path: "/reports", icon: <FaChartBar /> },
     { name: "Analytics", path: "/analytics", icon: <FaChartBar /> },
-    { name: "Settings", path: "/settings", icon: <FaCog /> },
+    { name: "Workflow", path: "/workflow", icon: <FaCog /> },
     { name: "Logout", path: "/logout", icon: <FaSignOutAlt /> },
   ];
 
