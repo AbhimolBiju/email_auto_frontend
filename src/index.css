@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary-blue: #584FF7;
+  --color-primary-blue2: #6C66D2;
+  --color-primary-white: #FFFFFF;
+  --color-mint-500: oklch(0.72 0.11 178);
+}
