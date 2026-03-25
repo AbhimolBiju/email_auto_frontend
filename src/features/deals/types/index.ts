@@ -3,6 +3,8 @@ export type Card = {
   title: string;
   description: string;
   category?: string;
+  value: string; // The large number below the title
+  colorClass: string; // Tailwind class for the header color
   status?: string;
   responsiblePerson?: {
     name: string;
