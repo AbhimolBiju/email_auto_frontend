@@ -5,7 +5,7 @@ import {
   Users, 
   UserCheck, 
   Clock, 
-  CheckCircle2, 
+   
   FileText,
   Briefcase
 } from 'lucide-react';
