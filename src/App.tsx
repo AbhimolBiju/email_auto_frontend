@@ -1,10 +1,8 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdminLayout from "./layouts/AdminLayout";
-import Dashboard from "./pages/Dashboard";
-import Clients from "./pages/Clients";
-import Sales from "./pages/Sales";
 import PageNotFound from "./pages/PageNotFound";
+import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
 
 function App() {
@@ -12,9 +10,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="clients" element={<Clients />} />
-          <Route path="sales" element={<Sales />} />
+          <Route index element={<LeadDashboard />} />
+          <Route path="clients" element={<PageNotFound />} />
+          <Route path="sales" element={<PageNotFound />} />
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
           <Route path="projects" element={<PageNotFound />} />
