@@ -5,7 +5,8 @@ import Dashboard from "./pages/Dashboard";
 import Clients from "./pages/Clients";
 import Sales from "./pages/Sales";
 import PageNotFound from "./pages/PageNotFound";
-import Workflow from "./features/workflow/pages/Workflow"
+import { Workflow } from "./features/workflow/pages/Workflow";
+
 
 function App() {
   return (
