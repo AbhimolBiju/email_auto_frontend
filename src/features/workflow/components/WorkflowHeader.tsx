@@ -4,6 +4,8 @@ type Props = {
   setFilter: (filter: string) => void;
 };
 
+
+
 export default function WorkflowHeader({ filter, setFilter }: Props) {
   const filters = ["7 days", "30 days", "90 days", "This Year"];
 
@@ -13,6 +15,15 @@ export default function WorkflowHeader({ filter, setFilter }: Props) {
       <p className="text-sm text-gray-500 mb-3">
         Home &gt; <span className="text-black font-medium">Workflow Tasks</span>
       </p>
+
+
+      <h2 className="text-xl font-semibold">
+        Document Review & OCR Validation
+      </h2>
+      <p className="text-gray-500 text-sm mb-4">
+        Automated document extraction and validation with manual review queue
+      </p>
+      
 
       {/* Filter Buttons */}
       <div className="flex gap-3">

@@ -1,23 +1,6 @@
-// import type { WorkflowCardsProps } from "../types";
 
 
-// export function  WorkflowCards({ setFilter }: WorkflowCardsProps) {
-//   return (
-//     <div className="w-16 h-7 bg-indigo-500 rounded-md">
-//       {["7 days", "30 days", "90 days", "This Year"].map((item) => (
-//         <button
-//           key={item}
-//           onClick={() => setFilter(item)}
-//           className="w-16 h-4 text-center justify-start text-white text-xs font-['SF_Pro']"
-//         >
-//           {item}
-//         </button>
-//       ))}
-//     </div>
-//   );
-// }
 
-// export default WorkflowCards;
 import {
   ClipboardList,
   Clock,

@@ -27,12 +27,12 @@ export default function DocumentReview() {
   return (
     <div className="p-6 bg-gray-100 min-h-screen">
       {/* Header */}
-      <h2 className="text-xl font-semibold">
+      {/* <h2 className="text-xl font-semibold">
         Document Review & OCR Validation
       </h2>
       <p className="text-gray-500 text-sm mb-4">
         Automated document extraction and validation with manual review queue
-      </p>
+      </p> */}
 
       {/* Cards */}
       <DocumentCards />
