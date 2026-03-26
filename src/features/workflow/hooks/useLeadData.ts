@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useMemo } from "react";
 import type { StatData } from '../types';
+// import type { StatData } from '../types';
 // import type { StatData } from "../types/types";
 
 export const useLeadData = () => {
@@ -160,3 +161,4 @@ export const useLeadData = () => {
 
   return { stats, leads };
 };
+
