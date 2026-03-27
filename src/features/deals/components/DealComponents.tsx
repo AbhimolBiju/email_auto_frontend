@@ -1,38 +1,111 @@
-// import React from "react";
-// import LeadSource from "./LeadSource";
+import React, { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// const DealComponents = () => {
-//   return (
-//     <div>
-//       <div>
+// --- Local Type Definitions ---
+interface Card {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  value: string;
+  colorClass: string;
+  count: number;
+  responsiblePerson: {
+    name: string;
+    avatar: string;
+  };
+  source: string;
+  modifiedDate: string;
+}
 
-//       </div>
-//       <div className="flex flex-wrap -mx-2">
-//         <div className="w-full md:w-1/4 px-2 mb-4">
-//           <LeadSource />
-//         </div>
-//         <div className="w-full md:w-1/4 px-2 mb-4">
-//           <LeadSource />
-//         </div>
-//         <div className="w-full md:w-1/4 px-2 mb-4">
-//           <LeadSource />
-//         </div>
-//         <div className="w-full md:w-1/4 px-2 mb-4">
-//           <LeadSource />
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
+// --- Components ---
 
-// export default DealComponents;
+const LeadSource = ({ card }: { card: Card }) => {
+  return (
+    <div className="w-full h-full p-2">
+      <div className="bg-slate-50 rounded-xl shadow-sm border border-gray-200 p-3 h-full flex flex-col">
+        {/* Header Ribbon */}
+        <div
+          className={`${card.colorClass} text-white h-[40px] px-4 flex items-center text-sm font-bold mb-4`}
+          style={{
+            clipPath:
+              "polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%)",
+            borderRadius: "8px 0 0 8px",
+          }}
+        >
+          {card.category} ({card.count})
+        </div>
 
-import { useState } from "react";
-import LeadSource from "./LeadSource";
-import type { Card } from "../types";
-import { ChevronLeft, ChevronRight } from "lucide-react"; // Install lucide-react or use SVGs
+        <h2 className="text-center text-3xl font-light text-gray-600 mb-2 truncate">
+          {card.value}
+        </h2>
 
-// Mocking 17 cards
+        <button className="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium mb-4 hover:bg-indigo-700 transition">
+          + Quick Deal
+        </button>
+
+        {/* Inner Content Card */}
+        <div className="bg-white rounded-xl shadow-md border-l-4 border-red-600 p-4 relative flex-1 overflow-y-auto no-scrollbar">
+          <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
+            0
+          </div>
+
+          <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
+            {card.title}
+          </h3>
+
+          <div className="space-y-3 text-xs">
+            <div>
+              <p className="text-gray-400">Customer</p>
+              <p className="font-semibold text-gray-800 truncate">Binoy</p>
+              <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
+            </div>
+
+            <div>
+              <p className="text-gray-400">ID</p>
+              <p className="font-semibold text-gray-800">{card.id}</p>
+            </div>
+
+            <div>
+              <p className="text-gray-400">Responsible Person</p>
+              <div className="flex items-center gap-2 mt-1">
+                <img
+                  src={card.responsiblePerson?.avatar}
+                  alt="avatar"
+                  className="w-6 h-6 rounded-full"
+                />
+                <span className="text-indigo-600 font-bold truncate">
+                  {card.responsiblePerson?.name}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-gray-400">Source</p>
+              <p className="font-semibold text-gray-800 truncate">
+                {card.source}
+              </p>
+            </div>
+
+            <div>
+              <p className="text-gray-400">Modified on</p>
+              <p className="font-semibold text-gray-800 truncate">
+                {card.modifiedDate}
+              </p>
+            </div>
+
+            <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
+              + Activity
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// --- Main App Logic ---
+
 const MOCK_DATA: Card[] = Array.from({ length: 17 }).map((_, i) => ({
   id: 83700 + i,
   title: `Website Enquiry "Form ${i + 1}"`,
@@ -72,10 +145,18 @@ const STAGES = [
   "Lost Cases & Future Prospects",
 ];
 
+const BREADCRUMBS = [
+  { label: "Dashboard", href: "#" },
+  { label: "Lead Source", href: "#" },
+  { label: "Lead Source", href: "#" },
+  { label: "Website Enquiry “Quick Enquiry Form - Health Insurance”" },
+];
+
 const DealComponents = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const itemsToShow = 5; // how many cards shown by default
-  const cardWidth = 240; // card viewport width
+  const [currentStep, setCurrentStep] = useState(1);
+  const itemsToShow = 5;
+  const cardWidth = 240;
 
   const next = () => {
     if (currentIndex < MOCK_DATA.length - itemsToShow) {
@@ -90,71 +171,141 @@ const DealComponents = () => {
   };
 
   return (
-    <div className="w-full bg-white px-6 py-4">
-      {/* Stage Indicator (as screenshot reference) */}
-      <div className="overflow-x-auto pb-3 mb-4">
-        <div className="flex gap-3 min-w-max items-center">
-          {STAGES.map((stage, index) => (
-            <div
-              key={stage}
-              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-2 shadow-sm"
-            >
-              <div className="flex h-7 w-7 items-center justify-center rounded-full border border-indigo-500 bg-indigo-100 text-xs font-bold text-indigo-700">
-                {index + 1}
+    <div className="min-h-screen bg-[#F0F2F5] p-6 font-sans">
+      <div className="max-w-[1600px] mx-auto space-y-4">
+        {/* 1. Breadcrumbs */}
+        <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-2">
+          {BREADCRUMBS.map((item, idx) => (
+            <React.Fragment key={idx}>
+              <a
+                href={item.href || "#"}
+                className={`${item.href ? "hover:text-[#5D5FEF] transition-colors" : "text-gray-400 cursor-default"}`}
+              >
+                {item.label}
+              </a>
+              {idx < BREADCRUMBS.length - 1 && (
+                <span className="text-gray-300">/</span>
+              )}
+            </React.Fragment>
+          ))}
+        </nav>
+
+        {/* 2. Header & Numerical Stepper Section */}
+        <section className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          {/* Back Button & Title Bar */}
+          <div className="px-6 py-4 flex items-center border-b border-gray-50">
+            <div className="flex items-center gap-3 group cursor-pointer">
+              <div className="w-8 h-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-all group-hover:bg-[#F5F5FF]">
+                <ChevronLeft size={18} className="text-[#5D5FEF]" />
               </div>
-              <span className="text-xs text-gray-700">{stage}</span>
+              <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
             </div>
-          ))}
+
+            {/* <div className="flex items-center gap-4 ml-6">
+              <span className="text-gray-300 text-lg font-light">||</span>
+              <h1 className="text-[#4A4A4A] text-[15px] font-normal tracking-tight">
+                Website Enquiry{" "}
+                <span className="font-semibold text-gray-800">
+                  “Quick Enquiry Form - Health Insurance”
+                </span>
+              </h1>
+            </div> */}
+          </div>
+
+          {/* Stepper Implementation */}
+          <div className="w-full bg-white pt-8 pb-6 px-4 overflow-x-auto no-scrollbar">
+            <div className="flex items-start min-w-max relative px-10">
+              {/* Horizontal Connecting Line */}
+              <div
+                className="absolute top-[18px] left-[60px] right-[60px] h-[3px] bg-[#7a78ff]"
+                aria-hidden="true"
+              />
+
+              {STAGES.map((stage, idx) => {
+                const stepNumber = idx + 1;
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col items-center z-10 w-[140px] cursor-pointer group"
+                    onClick={() => setCurrentStep(stepNumber)}
+                  >
+                    <div
+                      className={`
+                      w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm border-[3px] border-white shadow-sm mb-3 transition-all
+                      ${stepNumber === currentStep ? "bg-[#7a78ff] text-white scale-110" : stepNumber < currentStep ? "bg-[#5D5FEF] text-white" : "bg-gray-200 text-gray-500"}
+                    `}
+                    >
+                      {stepNumber}
+                    </div>
+                    <span
+                      className={`text-[11px] font-bold text-center leading-[1.2] px-2 ${stepNumber === currentStep ? "text-[#7a78ff]" : "text-[#666]"}`}
+                    >
+                      {stage}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Navigation Controls for Cards */}
+        <div className="flex justify-center items-center gap-4 py-2">
+          <button
+            onClick={prev}
+            disabled={currentIndex === 0}
+            className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
+          >
+            <ChevronLeft className="w-5 h-5 text-indigo-600" />
+            <span className="text-[10px] text-gray-500 uppercase">Prev</span>
+          </button>
+
+          <button
+            onClick={next}
+            disabled={currentIndex >= MOCK_DATA.length - itemsToShow}
+            className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
+          >
+            <ChevronRight className="w-5 h-5 text-indigo-600" />
+            <span className="text-[10px] text-gray-500 uppercase">Next</span>
+          </button>
+        </div>
+
+        {/* 4. Carousel Container (Bottom Cards - Intact) */}
+        <div className="w-full overflow-x-auto mb-4 pb-2">
+          <div
+            className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
+            style={{
+              minWidth: `${itemsToShow * cardWidth + 40}px`,
+              transform: `translateX(-${currentIndex * cardWidth}px)`,
+            }}
+          >
+            {MOCK_DATA.map((card) => (
+              <div
+                key={card.id}
+                className="shrink-0"
+                style={{ width: `${cardWidth}px` }}
+              >
+                <LeadSource card={card} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Paging Info */}
+        <div className="text-center mt-3 text-xs text-gray-600">
+          Showing {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
+          {MOCK_DATA.length} deals (starting at {currentIndex + 1})
         </div>
       </div>
 
-      {/* Navigation Buttons */}
-      <div className="flex justify-center items-center gap-4 mb-4">
-        <button
-          onClick={prev}
-          disabled={currentIndex === 0}
-          className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
-        >
-          <ChevronLeft className="w-5 h-5 text-indigo-600" />
-          <span className="text-[10px] text-gray-500 uppercase">Prev</span>
-        </button>
-
-        <button
-          onClick={next}
-          disabled={currentIndex >= MOCK_DATA.length - itemsToShow}
-          className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
-        >
-          <ChevronRight className="w-5 h-5 text-indigo-600" />
-          <span className="text-[10px] text-gray-500 uppercase">Next</span>
-        </button>
-      </div>
-
-      {/* Carousel Container*/}
-      <div className="w-full overflow-x-auto mb-4 pb-2">
-        <div
-          className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
-          style={{
-            minWidth: `${itemsToShow * cardWidth + 40}px`,
-            transform: `translateX(-${currentIndex * cardWidth}px)`,
-          }}
-        >
-          {MOCK_DATA.map((card) => (
-            <div
-              key={card.id}
-              className="shrink-0"
-              style={{ width: `${cardWidth}px` }}
-            >
-              <LeadSource card={card} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Paging Info */}
-      <div className="text-center mt-3 text-xs text-gray-600">
-        Showing {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
-        {MOCK_DATA.length} deals (starting at {currentIndex + 1})
-      </div>
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `,
+        }}
+      />
     </div>
   );
 };
