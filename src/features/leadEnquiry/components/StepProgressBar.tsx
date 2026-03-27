@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 export interface Step {
   id: number;
   label: string;
+  color: string;
 }
 
 interface StepProgressBarProps {

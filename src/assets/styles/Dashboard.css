@@ -226,7 +226,11 @@
 
 .content {
   flex: 1;
+<<<<<<< Updated upstream
   padding: 40px;
+=======
+  /* padding: 40px; */
+>>>>>>> Stashed changes
   background-color: var(--background-light);
 }
 

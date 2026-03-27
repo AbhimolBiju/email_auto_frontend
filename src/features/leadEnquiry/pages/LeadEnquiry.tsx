@@ -12,6 +12,7 @@ import ActivityTimeline from "../components/ActivityTimeline";
 const LeadEnquiry: React.FC = () => {
   const { activePage, currentSteps, currentActiveStep, handleStepChange } =
     useLeadWorkflow();
+
   const [activeGlobalTab, setActiveGlobalTab] = useState("General");
 
   const breadcrumbs: BreadcrumbStep[] = [
@@ -81,11 +82,14 @@ const LeadEnquiry: React.FC = () => {
         </nav>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-12 gap-8 pt-2">
-          <div className="col-span-12 lg:col-span-6">
-            <LeadInfoCard />
+        <div className="grid grid-cols-12 gap-8 pt-4">
+          <div className="col-span-12 lg:col-span-6 xl:col-span-5">
+            <LeadInfoCard
+              currentStep={currentActiveStep}
+              steps={currentSteps}
+            />
           </div>
-          <div className="col-span-12 lg:col-span-6">
+          <div className="col-span-12 lg:col-span-6 xl:col-span-7">
             <ActivityTimeline />
           </div>
         </div>
