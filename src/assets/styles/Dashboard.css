@@ -226,7 +226,7 @@
 
 .content {
   flex: 1;
-  padding: 40px;
+  /* padding: 40px; */
   background-color: var(--background-light);
 }
 

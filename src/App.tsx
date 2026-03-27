@@ -26,7 +26,7 @@ function App() {
           <Route path="logout" element={<PageNotFound />} />
           {/* Lead Management submenu */}
           <Route path="leads" element={<LeadEnquiry />} />
-          <Route path="deals" element={<PageNotFound />} />
+          <Route path="deals" element={<Deals />} />
           <Route path="renewal" element={<PageNotFound />} />
           <Route path="sales-reports" element={<PageNotFound />} />
           <Route path="calendar" element={<PageNotFound />} />

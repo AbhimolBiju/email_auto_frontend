@@ -1,17 +1,17 @@
-import type { Step } from "@/components/ui/Stepper";
 import { useCallback, useMemo, useState } from "react";
+import type { Step } from "../components/StepProgressBar";
 
 const useLeadWorkflow = () => {
   const healthSteps: Step[] = useMemo(
     () => [
-      { id: 1, label: "New Lead" },
-      { id: 2, label: "Assigned" },
-      { id: 3, label: "Non Contactable-1" },
-      { id: 4, label: "Non Contactable-2" },
-      { id: 5, label: "Non Contactable-3" },
-      { id: 6, label: "Contactable" },
-      { id: 7, label: "Requirement Gathering" },
-      { id: 8, label: "Sales Qualified Lead" },
+      { id: 1, label: "New Lead", color: "#E94E36" },
+      { id: 2, label: "Assigned", color: "#C29B4E" },
+      { id: 3, label: "Non Contactable-1", color: "#E66331" },
+      { id: 4, label: "Non Contactable-2", color: "#EB8838" },
+      { id: 5, label: "Non Contactable-3", color: "#F0A941" },
+      { id: 6, label: "Contactable", color: "#D1C046" },
+      { id: 7, label: "Requirement Gathering", color: "#B8C648" },
+      { id: 8, label: "Sales Qualified Lead", color: "#69C36E" },
     ],
     [],
   );
@@ -21,12 +21,13 @@ const useLeadWorkflow = () => {
       Array.from({ length: 12 }, (_, i) => ({
         id: i + 1,
         label: `Stage ${i + 1}`,
+        color: "#5D5FEF", // Default color for life steps
       })),
     [],
   );
 
   const [activePage, setActivePage] = useState<"health" | "life">("health");
-  const [healthStep, setHealthStep] = useState(1);
+  const [healthStep, setHealthStep] = useState(7);
   const [lifeStep, setLifeStep] = useState(1);
 
   const currentSteps = activePage === "health" ? healthSteps : lifeSteps;
