@@ -124,9 +124,7 @@ const STAGES = [
   "Lost Cases & Future Prospects",
 ];
 
-const MOCK_DATA: Card[] = Array.from({ length: 17 }).map((_, i) => {
-  const category = STAGES[i % STAGES.length];
-
+const MOCK_DATA: Card[] = STAGES.map((category, i) => {
   // MANUAL COLOR MAPPING:
   // You can set these to any Tailwind color class (e.g. "bg-blue-600") or a Custom Hex (e.g. "bg-[#FF5733]")
   let colorClass = "bg-gray-500"; // default fallback
