@@ -2,8 +2,8 @@ import type { Card } from "../types";
 
 const LeadSource = ({ card }: { card: Card }) => {
   return (
-    <div className="min-w-[230px] max-w-[250px] flex-shrink-0 p-2">
-      <div className="bg-slate-50 rounded-xl shadow-sm border border-gray-200 p-3 h-full">
+    <div className="w-full h-full p-2">
+      <div className="bg-slate-50 rounded-xl shadow-sm border border-gray-200 p-3 h-full flex flex-col">
         {/* Header Ribbon */}
         <div
           className={`${card.colorClass} text-white h-[40px] px-4 flex items-center text-sm font-bold mb-4`}
@@ -25,7 +25,7 @@ const LeadSource = ({ card }: { card: Card }) => {
         </button>
 
         {/* Inner Content Card */}
-        <div className="bg-white rounded-xl shadow-md border-l-4 border-red-600 p-4 relative">
+        <div className="bg-white rounded-xl shadow-md border-l-4 border-red-600 p-4 relative flex-1 overflow-y-auto">
           <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
             0
           </div>
@@ -37,7 +37,7 @@ const LeadSource = ({ card }: { card: Card }) => {
           <div className="space-y-3 text-xs">
             <div>
               <p className="text-gray-400">Customer</p>
-              <p className="font-semibold text-gray-800">Binoy</p>
+              <p className="font-semibold text-gray-800 truncate">Binoy</p>
               <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
             </div>
 

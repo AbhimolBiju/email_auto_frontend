@@ -90,9 +90,9 @@ const DealComponents = () => {
   };
 
   return (
-    <div className="w-full h-full bg-white px-0 py-4 overflow-hidden">
+    <div className="w-full bg-white px-6 py-4">
       {/* Stage Indicator (as screenshot reference) */}
-      <div className="overflow-x-auto pb-3">
+      <div className="overflow-x-auto pb-3 mb-4">
         <div className="flex gap-3 min-w-max items-center">
           {STAGES.map((stage, index) => (
             <div
@@ -130,10 +130,13 @@ const DealComponents = () => {
       </div>
 
       {/* Carousel Container*/}
-      <div className="overflow-hidden w-full rounded-xl">
+      <div className="w-full overflow-x-auto mb-4 pb-2">
         <div
-          className="flex transition-transform duration-500 ease-in-out"
-          style={{ transform: `translateX(-${currentIndex * cardWidth}px)` }}
+          className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
+          style={{
+            minWidth: `${itemsToShow * cardWidth + 40}px`,
+            transform: `translateX(-${currentIndex * cardWidth}px)`,
+          }}
         >
           {MOCK_DATA.map((card) => (
             <div
