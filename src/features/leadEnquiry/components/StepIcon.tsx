@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Check } from "lucide-react";
 
 interface Props {
   step: number;
@@ -8,13 +9,13 @@ interface Props {
   innerActiveColor?: string;
 }
 
-const StepIcon = ({
+const StepIcon: React.FC<Props> = ({
   step,
   isActive,
   isCompleted,
   activeColor = "#5D5FEF",
   innerActiveColor = "#6366F1",
-}: Props) => {
+}) => {
   return (
     <div
       className={cn(
@@ -31,7 +32,7 @@ const StepIcon = ({
         )}
         style={{ backgroundColor: isActive ? innerActiveColor : undefined }}
       >
-        {step}
+        {isCompleted && !isActive ? <Check size={16} strokeWidth={4} /> : step}
       </div>
     </div>
   );

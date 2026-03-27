@@ -1,10 +1,6 @@
 import StepIcon from "@/features/leadEnquiry/components/StepIcon";
+import type { Step } from "@/features/leadEnquiry/components/StepProgressBar";
 import { cn } from "@/lib/utils";
-
-export interface Step {
-  id: number;
-  label: string;
-}
 
 interface StepperProps {
   steps: Step[];
@@ -29,8 +25,8 @@ const Stepper: React.FC<StepperProps> = ({
     ((currentStep - 1) / (totalSteps - 1)) * (100 - 100 / totalSteps);
 
   return (
-    <div className="w-full py-8 px-2">
-      <div className="relative flex items-start justify-between min-w-200">
+    <div className="w-full py-8 px-2 select-none overflow-x-auto no-scrollbar">
+      <div className="relative flex items-start justify-between min-w-[950px]">
         {/* Background Track */}
         <div
           className="absolute top-5 h-[3.5px] bg-[#E0E0E0] z-0 transition-all"
@@ -71,7 +67,7 @@ const Stepper: React.FC<StepperProps> = ({
 
               <span
                 className={cn(
-                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-25",
+                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-[100px] uppercase tracking-tight",
                   isActive
                     ? "text-[#333333] font-bold"
                     : "text-[#707070] font-medium",
