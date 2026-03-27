@@ -19,7 +19,7 @@ const LeadEnquiry: React.FC = () => {
     { label: "Lead Source", href: "#" },
     { label: "Lead Source", href: "#" },
     {
-      label: `Website Enquiry “Quick Enquiry Form - ${activePage === "health" ? "Health Insurance" : "Life Insurance Premium"}”`,
+      label: `Website Enquiry “Quick Enquiry Forem - ${activePage === "health" ? "Health Insurance" : "Life Insurance Premium"}”`,
     },
   ];
 
