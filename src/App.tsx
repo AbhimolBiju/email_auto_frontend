@@ -2,6 +2,7 @@ import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdminLayout from "./layouts/AdminLayout";
 import PageNotFound from "./pages/PageNotFound";
+import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
 
@@ -24,8 +25,8 @@ function App() {
           <Route path="settings" element={<PageNotFound />} />
           <Route path="logout" element={<PageNotFound />} />
           {/* Lead Management submenu */}
-          <Route path="leads" element={<PageNotFound />} />
-          <Route path="deals" element={<Deals />} />
+          <Route path="leads" element={<LeadEnquiry />} />
+          <Route path="deals" element={<PageNotFound />} />
           <Route path="renewal" element={<PageNotFound />} />
           <Route path="sales-reports" element={<PageNotFound />} />
           <Route path="calendar" element={<PageNotFound />} />
