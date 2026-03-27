@@ -18,9 +18,12 @@ import type {
   UploadedFilesState,
 } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type Resolver, type SubmitHandler } from "react-hook-form";
+import { useForm, type Resolver, type SubmitHandler, Controller } from "react-hook-form";
 import { dealsSchema } from "../validation/validation";
 import { useEffect, useId, useState } from "react";
+import { VEHICLE_MAKES } from "../constants/vehicleMakes";
+import { VEHICLE_MODELS } from "../constants/vehicleModels";
+import { SearchableSelect } from "../components/SearchableSelect";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
@@ -252,6 +255,7 @@ export const DealForm: React.FC = () => {
     reset,
     getValues,
     setValue,
+    control,
     formState: { errors },
   } = useForm<DealsFormData>({
     resolver: zodResolver(dealsSchema) as Resolver<DealsFormData>,
@@ -1044,18 +1048,34 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="Make ID" error={errors.makeId}>
-                <input
-                  {...register("makeId")}
-                  placeholder="HYUN-1223"
-                  className={INPUT_STYLE}
+                <Controller
+                  name="makeId"
+                  control={control}
+                  render={({ field }) => (
+                    <SearchableSelect
+                      options={VEHICLE_MAKES}
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Select Make"
+                      error={errors.makeId?.message}
+                    />
+                  )}
                 />
               </FormField>
 
               <FormField label="Model ID" error={errors.modelId}>
-                <input
-                  {...register("modelId")}
-                  placeholder="ADEC24CE"
-                  className={INPUT_STYLE}
+                <Controller
+                  name="modelId"
+                  control={control}
+                  render={({ field }) => (
+                    <SearchableSelect
+                      options={VEHICLE_MODELS}
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Select Model"
+                      error={errors.modelId?.message}
+                    />
+                  )}
                 />
               </FormField>
 
