@@ -1,6 +1,7 @@
 import { Heart, Menu, MoreHorizontal, Settings, User } from "lucide-react";
 import type { LeadRecord } from "../types/types";
 import { LeadTableRow } from "./LeadTableRow";
+import { StageProgressBar } from "./StageBarProgress";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
 
 export const ListView: React.FC<{ leads: LeadRecord[] }> = ({ leads }) => (
@@ -55,12 +56,7 @@ export const ListView: React.FC<{ leads: LeadRecord[] }> = ({ leads }) => (
               <td className="p-4 font-bold text-slate-800">{lead.phone}</td>
               <td className="p-4">
                 <div className="flex flex-col gap-1 w-32">
-                  <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#584FF7]"
-                      style={{ width: `${lead.progress}%` }}
-                    />
-                  </div>
+                  <StageProgressBar stageIndex={lead.stageIndex} />
                   <span className="text-[10px] text-slate-400 font-bold uppercase truncate">
                     {lead.stage}
                   </span>

@@ -3,7 +3,7 @@ import type { StatData } from "../types/types";
 import { TrendingDown, TrendingUp } from "lucide-react";
 // import { BRAND_COLOR, DIVIDER_COLOR } from "../constants/GlobalConst";
 
-const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
+export const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
   React.memo(({ data, showDivider }) => {
     const { title, value, trend, label, icon: Icon } = data;
     return (
