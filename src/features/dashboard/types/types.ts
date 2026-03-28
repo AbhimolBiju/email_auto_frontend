@@ -7,6 +7,7 @@ export interface StatData {
   icon: React.ElementType;
 }
 export interface LeadRecord {
+  progress: any;
   id: string;
   startDate: string;
   modified: string;
@@ -16,5 +17,5 @@ export interface LeadRecord {
   responsible: string;
   phone: string;
   stage: string;
-  progress: number;
+  stageIndex: number; // 0 to 7 based on the 8-stage progress image
 }
