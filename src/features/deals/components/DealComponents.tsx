@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import phoneIcon from "../../../assets/phone.svg";
+import emailIcon from "../../../assets/email.svg";
+import chatbotIcon from "../../../assets/chatbot.svg";
 
 // --- Local Type Definitions ---
 interface Card {
@@ -59,58 +62,22 @@ const LeadSource = ({ card }: { card: Card }) => {
           {/* Action Icons Stack */}
           <div className="absolute top-12 right-3 flex flex-col gap-2">
             {/* Phone Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
-              <svg
-                className="w-4 h-4 text-indigo-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                />
-              </svg>
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
             </button>
 
             {/* Email Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
-              <svg
-                className="w-4 h-4 text-indigo-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={emailIcon} alt="Email" className="w-4 h-4" />
             </button>
 
             {/* Chat Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
-              <svg
-                className="w-4 h-4 text-indigo-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                />
-              </svg>
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
             </button>
 
             {/* More Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
+            {/* <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
               <svg
                 className="w-4 h-4 text-indigo-600"
                 fill="none"
@@ -124,7 +91,7 @@ const LeadSource = ({ card }: { card: Card }) => {
                   d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
                 />
               </svg>
-            </button>
+            </button> */}
           </div>
 
           <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
@@ -300,7 +267,7 @@ const DealComponents = () => {
             <div className="flex items-start min-w-max relative px-10">
               {/* Horizontal Connecting Line */}
               <div
-                className="absolute top-[18px] left-[60px] right-[60px] h-[3px] bg-[#7a78ff]"
+                className="absolute top-[18px] left-[120px] right-[120px] h-[3px] bg-[#7a78ff]"
                 aria-hidden="true"
               />
 
