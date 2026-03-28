@@ -84,3 +84,18 @@ export interface FilterSelectProps {
   /** Optional specific right padding to handle text alignment or icons */
   paddingRight?: string;
 }
+
+export interface WorkflowStage {
+  id: number;
+  label: string;
+  count: number;
+  icon: React.ElementType;
+}
+// export interface workflowsProps{
+
+// }
+export interface WorkFlowSidebarProps{
+  isopen:boolean;
+  onClose:()=>void;
+  LeadName:string;
+}
