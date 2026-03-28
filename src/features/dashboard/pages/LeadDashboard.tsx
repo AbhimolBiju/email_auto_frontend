@@ -3,20 +3,13 @@ import { useLeadData } from "../hooks/useLeadData";
 import StatCard from "../components/StatCard";
 import {
   ChevronDown,
-  Heart,
   LayoutGrid,
   List,
-  Menu,
-  MoreHorizontal,
   Plus,
   Search,
-  Settings,
   SlidersHorizontal,
-  User,
-  Users,
 } from "lucide-react";
-import { LeadCard } from "../components/LeadCard";
-import { GridView } from "../components/GridView";
+
 import { ListView } from "../components/ListView";
 import { LeadGridCard } from "../components/GridCard";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
@@ -37,18 +30,16 @@ export const LeadDashboard: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8">
-      <div className="max-w-[1400px] mx-auto">
-        <div className="flex overflow-x-auto pb-8 scrollbar-hide">
-          <div className="flex flex-nowrap items-stretch justify-center mx-auto">
-            {stats.map((stat, idx) => (
-              <StatCard
-                key={stat.id}
-                data={stat}
-                showDivider={idx !== stats.length - 1}
-              />
-            ))}
-          </div>
+    <div className="bg-[#F8FAFC] p-4 sm:p-8">
+      <div className="max-w-350 mx-auto">
+        <div className="flex overflow-x-auto pb-8 scrollbar-hide justify-between">
+          {stats.map((stat, idx) => (
+            <StatCard
+              key={stat.id}
+              data={stat}
+              showDivider={idx !== stats.length - 1}
+            />
+          ))}
         </div>
 
         <div className="mb-8">
