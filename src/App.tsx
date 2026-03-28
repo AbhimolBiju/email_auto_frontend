@@ -1,21 +1,22 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdminLayout from "./layouts/AdminLayout";
-import Dashboard from "./pages/Dashboard";
-import Clients from "./pages/Clients";
-import Sales from "./pages/Sales";
 import PageNotFound from "./pages/PageNotFound";
 import { Workflow } from "./features/workflow/pages/Workflow";
 
+import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
+import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
+import Deals from "./features/deals/pages/Deals";
+import DealsProgress from "./features/deals/pages/DealsProgress";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="clients" element={<Clients />} />
-          <Route path="sales" element={<Sales />} />
+          <Route index element={<LeadDashboard />} />
+          <Route path="clients" element={<PageNotFound />} />
+          <Route path="sales" element={<PageNotFound />} />
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
           <Route path="projects" element={<PageNotFound />} />
@@ -27,11 +28,13 @@ function App() {
           <Route path="workflow" element={<Workflow/>} />
           <Route path="logout" element={<PageNotFound />} />
           {/* Lead Management submenu */}
-          <Route path="leads" element={<PageNotFound />} />
-          <Route path="deals" element={<PageNotFound />} />
+          <Route path="leads" element={<LeadEnquiry />} />
+          <Route path="deals" element={<Deals />} />
           <Route path="renewal" element={<PageNotFound />} />
           <Route path="sales-reports" element={<PageNotFound />} />
           <Route path="calendar" element={<PageNotFound />} />
+
+          <Route path="deals-progress" element={<DealsProgress />} />
         </Route>
       </Routes>
     </BrowserRouter>
