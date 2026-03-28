@@ -5,7 +5,6 @@ import {
   ChevronDown,
   LayoutGrid,
   List,
-  Plus,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
@@ -113,11 +112,8 @@ export const LeadDashboard: React.FC = () => {
             <div className="mt-14 mb-14 flex justify-center">
               <button
                 onClick={handleLoadMore}
-                className="flex items-center justify-center gap-3 w-full max-w-[280px] py-3.5 text-[#584FF7] font-bold rounded-xl border-2 bg-white border-[#584FF7]"
+                className="flex  items-center justify-center px-10 transition-all cursor-pointer hover:bg-[#f1f1ff] py-3.5 text-[#6C66D2] font-bold rounded-xl border-2 bg-[#F9F9FF] border-[#ECECEF]"
               >
-                <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#584FF7]">
-                  <Plus size={16} className="text-white" strokeWidth={3} />
-                </div>
                 <span className="text-sm">Load More</span>
               </button>
             </div>
