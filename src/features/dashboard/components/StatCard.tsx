@@ -1,53 +1,46 @@
 import React from "react";
 import type { StatData } from "../types/types";
 import { TrendingDown, TrendingUp } from "lucide-react";
+// import { BRAND_COLOR, DIVIDER_COLOR } from "../constants/GlobalConst";
 
 const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
   React.memo(({ data, showDivider }) => {
     const { title, value, trend, label, icon: Icon } = data;
-    const isPositive = trend > 0;
-
     return (
       <div className="flex items-center flex-shrink-0">
-        <div
-          style={{ width: "160px", height: "130px" }}
-          className="relative bg-white rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col items-center justify-between py-4 px-2"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#584FF7] rounded-t-xl" />
+        <div className="relative bg-white rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col items-center justify-between py-4 px-2 w-[140px] h-[120px] sm:w-[160px] sm:h-[130px]">
+          <div className="absolute top-0 left-0 right-0 h-1.5 rounded-t-xl bg-[#584FF7]" />
           <div className="text-[#584FF7]">
             <Icon size={20} />
           </div>
           <div className="text-center w-full px-1">
-            <h3 className="text-[#584FF7] font-medium text-[11px] mb-0.5 whitespace-nowrap overflow-hidden text-ellipsis">
+            <h3 className="font-medium text-[10px] sm:text-[11px] mb-0.5 text-[#584FF7]">
               {title}
             </h3>
-            <p className="text-[#584FF7] font-bold text-lg leading-none">
+            <p className="text-[#584FF7] font-bold text-base sm:text-lg leading-none">
               {value}
             </p>
           </div>
           <div className="flex flex-col items-center">
             <div
-              className={`flex items-center gap-1 font-bold text-[10px] ${isPositive ? "text-[#14AE5C]" : "text-[#EC221F]"}`}
+              className={`flex items-center gap-1 font-bold text-[9px] sm:text-[10px] ${trend > 0 ? "text-emerald-500" : "text-rose-500"}`}
             >
-              {isPositive ? (
+              {trend > 0 ? (
                 <TrendingUp size={12} />
               ) : (
                 <TrendingDown size={12} />
               )}
-              <span>
-                {isPositive ? `+${Math.abs(trend)}%` : `-${Math.abs(trend)}%`}
-              </span>
+              <span>{trend > 0 ? `+${trend}%` : `${trend}%`}</span>
             </div>
-            <span className="text-[#757575] text-[10px] whitespace-nowrap">
+            <span className="text-slate-400 text-[9px] sm:text-[10px]">
               {label}
             </span>
           </div>
         </div>
         {showDivider && (
-          <div
-            className="h-16 w-[1.5px] mx-5 flex-shrink-0 rounded-full"
-            style={{ backgroundColor: "#D1D1D6" }}
-          />
+          <div className="px-3 sm:px-5">
+            <div className="h-14 w-[1.5px] rounded-full bg-[#D1D1D6]" />
+          </div>
         )}
       </div>
     );
