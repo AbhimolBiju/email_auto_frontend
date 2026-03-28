@@ -1,18 +1,25 @@
 import React from "react";
 import type { StatData } from "../types/types";
 import { TrendingDown, TrendingUp } from "lucide-react";
-// import { BRAND_COLOR, DIVIDER_COLOR } from "../constants/GlobalConst";
 
-export const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
-  React.memo(({ data, showDivider }) => {
+interface StatCardProps {
+  data: StatData;
+  showDivider?: boolean;
+}
+
+export const StatCard: React.FC<StatCardProps> = React.memo(
+  ({ data, showDivider }) => {
     const { title, value, trend, label, icon: Icon } = data;
+
     return (
-      <div className="flex items-center flex-shrink-0">
-        <div className="relative bg-white rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col items-center justify-between py-4 px-2 w-[140px] h-[120px] sm:w-[160px] sm:h-[130px]">
+      <React.Fragment>
+        <div className="relative bg-white rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-slate-100 flex flex-col items-center justify-between py-4 px-2 w-[140px] h-[120px] sm:w-[160px] sm:h-[130px] flex-shrink-0">
           <div className="absolute top-0 left-0 right-0 h-1.5 rounded-t-xl bg-[#584FF7]" />
+
           <div className="text-[#584FF7]">
             <Icon size={20} />
           </div>
+
           <div className="text-center w-full px-1">
             <h3 className="font-medium text-[10px] sm:text-[11px] mb-0.5 text-[#584FF7]">
               {title}
@@ -21,9 +28,12 @@ export const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
               {value}
             </p>
           </div>
+
           <div className="flex flex-col items-center">
             <div
-              className={`flex items-center gap-1 font-bold text-[9px] sm:text-[10px] ${trend > 0 ? "text-emerald-500" : "text-rose-500"}`}
+              className={`flex items-center gap-1 font-bold text-[9px] sm:text-[10px] ${
+                trend > 0 ? "text-emerald-500" : "text-rose-500"
+              }`}
             >
               {trend > 0 ? (
                 <TrendingUp size={12} />
@@ -37,12 +47,14 @@ export const StatCard: React.FC<{ data: StatData; showDivider?: boolean }> =
             </span>
           </div>
         </div>
+
         {showDivider && (
-          <div className="px-3 sm:px-5">
+          <div className="hidden md:flex flex-1 items-center justify-center min-w-5 max-w-15">
             <div className="h-14 w-[1.5px] rounded-full bg-[#D1D1D6]" />
           </div>
         )}
-      </div>
+      </React.Fragment>
     );
-  });
+  },
+);
 export default StatCard;
