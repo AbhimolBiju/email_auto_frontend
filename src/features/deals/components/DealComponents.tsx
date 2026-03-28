@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import phoneIcon from "../../../assets/phone.svg";
+import emailIcon from "../../../assets/email.svg";
+import chatbotIcon from "../../../assets/chatbot.svg";
 
 // --- Local Type Definitions ---
 interface Card {
@@ -8,7 +11,7 @@ interface Card {
   description: string;
   category: string;
   value: string;
-  colorClass: string;
+  colorClass: string; // Change this to any Tailwind color class (e.g., "bg-emerald-500", "bg-rose-600")
   count: number;
   responsiblePerson: {
     name: string;
@@ -24,9 +27,9 @@ const LeadSource = ({ card }: { card: Card }) => {
   return (
     <div className="w-full h-full p-2">
       <div className="bg-slate-50 rounded-xl shadow-sm border border-gray-200 p-3 h-full flex flex-col">
-        {/* Header Ribbon */}
+        {/* Header Ribbon - Controlled by colorClass */}
         <div
-          className={`${card.colorClass} text-white h-[40px] px-4 flex items-center text-sm font-bold mb-4`}
+          className={`${card.colorClass} text-white h-[40px] px-4 flex items-center text-sm font-bold mb-4 transition-colors duration-300`}
           style={{
             clipPath:
               "polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%)",
@@ -45,9 +48,50 @@ const LeadSource = ({ card }: { card: Card }) => {
         </button>
 
         {/* Inner Content Card */}
-        <div className="bg-white rounded-xl shadow-md border-l-4 border-red-600 p-4 relative flex-1 overflow-y-auto no-scrollbar">
+        <div
+          className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-y-auto no-scrollbar"
+          style={{
+            borderLeftColor:
+              card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
+          }}
+        >
           <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
             0
+          </div>
+
+          {/* Action Icons Stack */}
+          <div className="absolute top-12 right-3 flex flex-col gap-2">
+            {/* Phone Icon */}
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
+            </button>
+
+            {/* Email Icon */}
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={emailIcon} alt="Email" className="w-4 h-4" />
+            </button>
+
+            {/* Chat Icon */}
+            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+              <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
+            </button>
+
+            {/* More Icon */}
+            {/* <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
+              <svg
+                className="w-4 h-4 text-indigo-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
+                />
+              </svg>
+            </button> */}
           </div>
 
           <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
@@ -106,27 +150,6 @@ const LeadSource = ({ card }: { card: Card }) => {
 
 // --- Main App Logic ---
 
-const MOCK_DATA: Card[] = Array.from({ length: 17 }).map((_, i) => ({
-  id: 83700 + i,
-  title: `Website Enquiry "Form ${i + 1}"`,
-  description: `Description for form ${i + 1}`,
-  category: i % 2 === 0 ? "Potential Customer" : "Awaiting Docs",
-  value: Math.floor(Math.random() * 200000).toString(),
-  colorClass:
-    i % 3 === 0
-      ? "bg-orange-600"
-      : i % 3 === 1
-        ? "bg-red-800"
-        : "bg-orange-500",
-  count: 49,
-  responsiblePerson: {
-    name: "Jibin Joseph",
-    avatar: "https://i.pravatar.cc/40",
-  },
-  source: "Website Enquiry New",
-  modifiedDate: "01/03/2026 10:30:57 am",
-}));
-
 const STAGES = [
   "Potential Customer",
   "Awaiting Additional Documents",
@@ -145,18 +168,55 @@ const STAGES = [
   "Lost Cases & Future Prospects",
 ];
 
+const MOCK_DATA: Card[] = STAGES.map((category, i) => {
+  // MANUAL COLOR MAPPING:
+  // You can set these to any Tailwind color class (e.g. "bg-blue-600") or a Custom Hex (e.g. "bg-[#FF5733]")
+  let colorClass = "bg-gray-500"; // default fallback
+
+  if (category === "Potential Customer") colorClass = "bg-[#AE2600]";
+  if (category === "Awaiting Additional Documents") colorClass = "bg-[#C82F04]";
+  if (category === "Quotation") colorClass = "bg-[#E53900]";
+  if (category === "Follow up") colorClass = "bg-[#F85700]";
+  if (category === "High Value Leads") colorClass = "bg-[#F87400]";
+  if (category === "Hot/Responded") colorClass = "bg-[#F8A900]";
+  if (category === "Documentation Request") colorClass = "bg-[#C9A700]";
+  if (category === "Insurer Submission") colorClass = "bg-[#A1B600]";
+  if (category === "Pending with Insurer") colorClass = "bg-[#5FB502]";
+  if (category === "Payment Collection") colorClass = "bg-[#049F5E]";
+  if (category === "Payment Pending") colorClass = "bg-[#09B7B4]";
+  if (category === "Payment Done") colorClass = "bg-[#0160C5]";
+  if (category === "Policy Issuance") colorClass = "bg-[#58069C]";
+  if (category === "Billing") colorClass = "bg-[#58069C]";
+  if (category === "Lost Cases & Future Prospects") colorClass = "bg-[#58069C]";
+
+  return {
+    id: 83700 + i,
+    title: `Website Enquiry "Form ${i + 1}"`,
+    description: `Description for form ${i + 1}`,
+    category: category,
+    value: Math.floor(Math.random() * 200000).toString(),
+    colorClass: colorClass, // This is applied to the ribbon
+    count: 49,
+    responsiblePerson: {
+      name: "Jibin Joseph",
+      avatar: "https://i.pravatar.cc/40",
+    },
+    source: "Website Enquiry New",
+    modifiedDate: "01/03/2026 10:30:57 am",
+  };
+});
+
 const BREADCRUMBS = [
+  { label: "Home", href: "#" },
   { label: "Dashboard", href: "#" },
-  { label: "Lead Source", href: "#" },
-  { label: "Lead Source", href: "#" },
-  { label: "Website Enquiry “Quick Enquiry Form - Health Insurance”" },
+  { label: "Deals", href: "#" },
 ];
 
 const DealComponents = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentStep, setCurrentStep] = useState(1);
   const itemsToShow = 5;
-  const cardWidth = 240;
+  const cardWidth = 320;
 
   const next = () => {
     if (currentIndex < MOCK_DATA.length - itemsToShow) {
@@ -200,16 +260,6 @@ const DealComponents = () => {
               </div>
               <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
             </div>
-
-            {/* <div className="flex items-center gap-4 ml-6">
-              <span className="text-gray-300 text-lg font-light">||</span>
-              <h1 className="text-[#4A4A4A] text-[15px] font-normal tracking-tight">
-                Website Enquiry{" "}
-                <span className="font-semibold text-gray-800">
-                  “Quick Enquiry Form - Health Insurance”
-                </span>
-              </h1>
-            </div> */}
           </div>
 
           {/* Stepper Implementation */}
@@ -217,7 +267,7 @@ const DealComponents = () => {
             <div className="flex items-start min-w-max relative px-10">
               {/* Horizontal Connecting Line */}
               <div
-                className="absolute top-[18px] left-[60px] right-[60px] h-[3px] bg-[#7a78ff]"
+                className="absolute top-[18px] left-[120px] right-[120px] h-[3px] bg-[#7a78ff]"
                 aria-hidden="true"
               />
 
@@ -257,7 +307,6 @@ const DealComponents = () => {
             className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
           >
             <ChevronLeft className="w-5 h-5 text-indigo-600" />
-            <span className="text-[10px] text-gray-500 uppercase">Prev</span>
           </button>
 
           <button
@@ -266,12 +315,11 @@ const DealComponents = () => {
             className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
           >
             <ChevronRight className="w-5 h-5 text-indigo-600" />
-            <span className="text-[10px] text-gray-500 uppercase">Next</span>
           </button>
         </div>
 
-        {/* 4. Carousel Container (Bottom Cards - Intact) */}
-        <div className="w-full overflow-x-auto mb-4 pb-2">
+        {/* 4. Carousel Container */}
+        <div className="w-full overflow-x-auto mb-4 pb-2 no-scrollbar">
           <div
             className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
             style={{
