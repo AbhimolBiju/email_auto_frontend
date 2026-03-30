@@ -321,9 +321,10 @@ const DealComponents = () => {
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const itemsToShow = 5;
   const cardWidth = 320;
+  const cardGap = 8; // gap-2 in Tailwind = 0.5rem = 8px
 
   const next = () => {
-    if (currentIndex < MOCK_DATA.length - itemsToShow) {
+    if (currentIndex < MOCK_DATA.length - itemsToShow + 1) {
       setCurrentIndex((prev) => prev + 1);
     }
   };
@@ -379,15 +380,15 @@ const DealComponents = () => {
               <button
                 onClick={prev}
                 disabled={currentIndex === 0}
-                className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
+                className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronLeft className="w-5 h-5 text-indigo-600" />
               </button>
 
               <button
                 onClick={next}
-                disabled={currentIndex >= MOCK_DATA.length - itemsToShow}
-                className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm disabled:opacity-40 hover:bg-indigo-50 transition"
+                disabled={currentIndex >= MOCK_DATA.length - itemsToShow + 1}
+                className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
               >
                 <ChevronRight className="w-5 h-5 text-indigo-600" />
               </button>
@@ -428,8 +429,8 @@ const DealComponents = () => {
               <div
                 className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
                 style={{
-                  minWidth: `${itemsToShow * cardWidth + 40}px`,
-                  transform: `translateX(-${currentIndex * cardWidth}px)`,
+                  minWidth: `${itemsToShow * (cardWidth + cardGap) - cardGap}px`,
+                  transform: `translateX(-${currentIndex * (cardWidth + cardGap)}px)`,
                 }}
               >
                 {MOCK_DATA.map((card) => (
