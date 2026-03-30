@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronDown,
   ClipboardCheck,
+  MoreHorizontal,
   Clock,
   CreditCard,
   FileSearch,
@@ -31,6 +32,7 @@ import {
 // import React, { useState } from "react";
 
 import { WorkflowSidebar } from "../components/WorkFlowSidebar";
+import { CardSeparator } from "../components/SummaryCard";
 
 // import { Bell, CheckCircle, CheckCircle2, ChevronRight, ClipboardCheck, Clock, CreditCard, FileSearch, FileText, FileUp, Filter, Grid, Heart, LinkIcon, List, Menu, MoreHorizontal, Search, Settings, ShieldAlert, SlidersHorizontal, User, UserCheck, Users, XCircle } from "lucide-react";
 import { FilterSelect } from "../components/FilterSelect";
@@ -136,8 +138,15 @@ export function Workflow() {
     setSidebarState((prev) => ({ ...prev, isOpen: false }));
   };
 
+  function setActiveHistoryId(arg0: any): void {
+    throw new Error("Function not implemented.");
+  }
+
   return (
-    <div className="bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100">
+    <div className="bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100" style={{
+      marginRight: sidebarState.isOpen ? '220px' : '0px',
+      transition: 'margin-right 0.5s ease-in-out'
+    }}>
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 mb-2">
           <span>Home</span>
@@ -193,13 +202,13 @@ export function Workflow() {
               >
                 <FilterSelect
                   label="Select Department"
-                  options={["Motor", "Medical", "Travel"]}
+                  options={["All","Motor", "Medical", "Travel"]}
                   paddingRight={"10px"}
                   width="160px"
                 />
                 <FilterSelect
                   label="Select Priority"
-                  options={["High", "Medium", "Low"]}
+                  options={["All","High", "Medium", "Low"]}
                   width="109px"
                   paddingRight="14px"
                 />
@@ -387,7 +396,7 @@ export function Workflow() {
                       <div className="text-[11px] font-semibold text-slate-500 mb-1">
                         Lead Source
                       </div>
-                      <div className="text-indigo-600 hover:underline cursor-pointer text-[12px] font-semibold leading-snug">
+                      <div className="text-[#007AFF] hover:underline cursor-pointer text-[12px] font-semibold leading-snug">
                         {row.leadSource.title}
                       </div>
                       <div className="text-slate-400 text-[10px] mt-1">
@@ -552,12 +561,17 @@ export function Workflow() {
 
                         {/* History Icon with Pop-up Message */}
                         <div className="relative group/tooltip">
-                          <button
+                          { <button
                             onClick={() => openSidebar(row.firstName)}
                             className="p-1 text-slate-300 hover:text-indigo-600 transition-colors"
                           >
                             <History size={18} />
-                          </button>
+                          </button> }
+
+
+
+                             {/* --- CRITICAL INTERACTION POINT --- */}
+                   
 
                           {/* Modern Pop-up Tooltip */}
                           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/tooltip:block z-[50]">
@@ -627,6 +641,9 @@ export function Workflow() {
           animation: fadeIn 0.2s ease-out forwards;
         }
       `}</style>
+
+
+      
       </div>
     </div>
   );
