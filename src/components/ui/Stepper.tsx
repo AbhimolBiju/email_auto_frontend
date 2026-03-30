@@ -46,9 +46,10 @@ const Stepper: React.FC<StepperProps> = ({
           }}
         />
 
-        {steps.map((step) => {
+        {steps.map((step, index) => {
           const isActive = currentStep === step.id;
           const isCompleted = currentStep > step.id;
+          const isLastStep = index === steps.length - 1;
 
           return (
             <div
@@ -62,12 +63,13 @@ const Stepper: React.FC<StepperProps> = ({
                   isActive={isActive}
                   isCompleted={isCompleted}
                   activeColor={activeColor}
+                  isLastStep={isLastStep}
                 />
               </div>
 
               <span
                 className={cn(
-                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-[100px] uppercase tracking-tight",
+                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-[100px] tracking-tight",
                   isActive
                     ? "text-[#333333] font-bold"
                     : "text-[#707070] font-medium",
