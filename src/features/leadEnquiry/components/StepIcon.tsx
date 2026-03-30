@@ -18,21 +18,21 @@ const StepIcon: React.FC<Props> = ({
   innerActiveColor = "#6B6EF9",
   isLastStep = false,
 }) => {
-  const showCheckmark = (isCompleted && !isActive) || isLastStep;
+  const showCheckmark = (isCompleted && !isActive) || (isLastStep && isActive);
 
   return (
     <div
       className={cn(
         "relative z-10 flex items-center justify-center rounded-full border-[1.5px] bg-white transition-all duration-300",
         isActive ? "shadow-sm" : "border-[#E0E0E0]",
-        (isCompleted && !isActive) || isLastStep ? "border-[#5D5FEF]" : "",
+        (isCompleted && !isActive) || (isLastStep && isActive) ? "border-[#5D5FEF]" : "",
       )}
       style={{
         width: "36px",
         height: "36px",
         borderColor: isActive
           ? activeColor
-          : (isCompleted && !isActive) || isLastStep
+          : (isCompleted && !isActive) || (isLastStep && isActive)
             ? "#5D5FEF"
             : undefined,
       }}
@@ -40,10 +40,10 @@ const StepIcon: React.FC<Props> = ({
       <div
         className={cn(
           "flex items-center justify-center rounded-full text-white text-[14px] font-bold transition-all duration-300",
-          (!isActive && isCompleted) || (isLastStep && !isActive)
+          (!isActive && isCompleted) || (isLastStep && isActive)
             ? "bg-[#6B6EF9]"
             : "",
-          !isActive && !isCompleted && !isLastStep ? "bg-[#D1D3FE]" : "",
+          (!isActive && !isCompleted) || (isLastStep && !isActive) ? "bg-[#D1D3FE]" : "",
         )}
         style={{
           width: "24px",
