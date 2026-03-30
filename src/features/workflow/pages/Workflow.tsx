@@ -2,8 +2,8 @@
 // import { StatusBadge } from "../components/StatusBadge";
 // import { MOCK_DATA } from "../constants/data";
 // import StatCard from "../components/StatCard";
-import { useState } from "react";
-import { History } from 'lucide-react';
+import { useMemo, useState } from "react";
+import { History, Plus } from 'lucide-react';
 // import { Search } from "lucide-react";
 // import { FileSearch } from "lucide-react";
 import {
@@ -27,6 +27,10 @@ import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
 // import filter from "react-icons/fa/filter";
+ import { LeadGridCard } from "../components/GridCard";
+import { useLeadData } from "../hooks/useLeadData";
+import { ListView } from "@/features/dashboard/components/ListView";
+ 
 type TableRowData = {
   id: string;
   startDate: string;
@@ -39,10 +43,20 @@ type TableRowData = {
 };
 export function Workflow() {
   const [activeTab, setActiveTab] = useState('7 days');
-  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>('grid');
   const [visibleRows, setVisibleRows] = useState(10);
   const [sidebarState, setSidebarState] = useState({ isOpen: false, leadName: "" });
 
+
+  // const LeadDashboard: React.FC = () => {
+  // // const { stats, leads } = useLeadData();
+  // const [viewMode, setViewMode] = useState<"list" | "grid">("grid");
+  // const [visibleCount, setVisibleCount] = useState(6);
+ const [visibleCount, setVisibleCount] = useState(6);
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + 6);
+  };
 
 
 
@@ -88,6 +102,26 @@ export function Workflow() {
   ].slice(0, 10);
 const tabs = ['7 days', '30 days', '90 days', 'This Year'];
 
+  const mappedLeads = useMemo(() => {
+    return tableData.map(lead => ({
+      ...lead,
+      progress: lead.stage.progress,
+      stage: lead.stage.label,
+      stageIndex: Math.floor(lead.stage.progress / 20),
+      sourceUrl: lead.leadSource.url,
+      leadSource: lead.leadSource.title,
+    }));
+  }, [tableData]);
+
+  // ✅ 3. THEN use mappedLeads
+  // const visibleLeads = useMemo(
+  //   () => mappedLeads.slice(0, visibleCount),
+  //   [mappedLeads, visibleCount]
+  // );
+
+  // const hasMore = visibleCount < mappedLeads.length;
+
+
   const stages = [
     { id: 1, label: "Leads", icon: Users, count: 2 },
     { id: 2, label: "Documents", icon: FileSearch, count: 6 },
@@ -107,11 +141,24 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
     setSidebarState(prev => ({ ...prev, isOpen: false }));
   };
 
- 
+  // const hasMore = visibleCount < mappedLeads.length;
+
+
+// const visibleLeads = useMemo(
+//   () => tableData.slice(0, visibleCount),
+//   [tableData, visibleCount]
+// );  
+  const visibleLeads = useMemo(
+  () => mappedLeads.slice(0, visibleCount),
+  [mappedLeads, visibleCount]
+);
+
+  const hasMore = visibleCount < tableData.length;
+
   return (
     
 
-    <div className="min-h-screen bg-[#ffffff] p-6 md:p-10 font-sans selection:bg-indigo-100">
+    <div className=" bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100">
       <div className="max-w-7xl mx-auto space-y-6">
 
         <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 mb-2">
@@ -168,7 +215,7 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
               >
                 <FilterSelect 
                   label="Select Department" 
-                  options={["Motor", "Medical", "Travel"]} 
+                  options={["All","Motor", "Medical", "Travel"]} 
 
 
                   paddingRight={'10px'}
@@ -176,7 +223,7 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
                 />
                 <FilterSelect 
                   label="Select Priority" 
-                  options={["High", "Medium", "Low"]} 
+                  options={["All","High", "Medium", "Low"]} 
                   width="109px" 
                   paddingRight="14px"
                 />
@@ -210,7 +257,8 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
           </div>
         </div>
 
- <div className="flex items-center bg-re justify-between pt-4">
+        {/* Search Bar and View Toggle Section */}
+        <div className="flex items-center justify-between pt-6 pb-4 bg-white rounded-xl border border-slate-100 px-8 py-6 mb-6">
           <div className="text-slate-500 text-[13px] font-bold">10 results found</div>
           <div className="flex items-center gap-4 flex-1 max-w-[600px] justify-center">
             <div className="relative w-full max-w-[400px]">
@@ -225,15 +273,51 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
               Leads <ChevronDown size={16} className="text-[#6366f1]" />
             </div>
           </div>
-          <div className="flex items-center gap-4 text-slate-400">
-             <SlidersHorizontal size={20} className="text-[#6366f1] cursor-pointer" />
-             <div className="w-px h-6 bg-slate-200 mx-1" />
-             <List size={22} className={viewMode === 'list' ? 'text-[#6366f1]' : ''} onClick={() => setViewMode('list')} />
-             <LayoutGrid size={22} className={viewMode === 'grid' ? 'text-[#6366f1]' : ''} onClick={() => setViewMode('grid')} />
+          <div className="flex bg-slate-100 p-1 rounded-xl">
+            <button
+              onClick={() => setViewMode("list")}
+              className={`p-2 rounded-lg ${viewMode === "list" ? "bg-white text-[#584FF7]" : "text-[#94A3B8]"}`}
+            >
+              <List size={20} />
+            </button>
+            <button
+              onClick={() => setViewMode("grid")}
+              className={`p-2 rounded-lg ${viewMode === "grid" ? "bg-white text-[#584FF7]" : "text-[#94A3B8]"}`}
+            >
+              <LayoutGrid size={20} />
+            </button>
           </div>
-        </div> 
+        </div>
 
-           {/* Main Table */}
+        {/* Grid/List View Content - Only for Grid View */}
+        {viewMode === "grid" && (
+        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="p-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in">
+              {visibleLeads.map((lead) => (
+                <LeadGridCard key={lead.id} lead={lead} />
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="mt-14 mb-14 flex justify-center">
+                <button
+                  onClick={handleLoadMore}
+                  className="flex items-center justify-center gap-3 w-full max-w-[280px] py-3.5 text-[#584FF7] font-bold rounded-xl border-2 bg-white border-[#584FF7]"
+                >
+                  <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#584FF7]">
+                    <Plus size={16} className="text-white" strokeWidth={3} />
+                  </div>
+                  <span className="text-sm">Load More</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+        )}
+      
+        {/* Main Table */}
+        {viewMode === 'list' && (
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[1100px]">
@@ -325,9 +409,9 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
             </table>
           </div>
         </div>
-      </div>
+        )}
 
-      
+         {viewMode === 'list' && (
          <div className="mt-12 flex justify-center pb-4">
               <button 
                 onClick={() => setVisibleRows(v => v + 5)}
@@ -337,28 +421,16 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
                 <ChevronDown className="w-5 h-5" />
               </button>
             </div>
+        )}
+      </div>
 
-
-            {/* Connected Sidebar */}
+      {/* Connected Sidebar */}
       <WorkflowSidebar 
         isOpen={sidebarState.isOpen} 
         onClose={closeSidebar} 
         leadName={sidebarState.leadName} 
       />
 
-      
-
-
-
-
-           
-      
-      {/* <style>{`
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style> */}
-
-         
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
