@@ -258,7 +258,62 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
         </div>
 
         {/* Search Bar and View Toggle Section */}
-        <div className="flex items-center justify-between pt-6 pb-4 bg-white rounded-xl border border-slate-100 px-8 py-6 mb-6">
+          <div className="flex items-center bg-re justify-between pt-4">
+          <div className="text-slate-500 text-[13px] font-bold">
+            10 results found
+          </div>
+          <div className="flex items-center gap-4 flex-1 max-w-[600px] justify-center">
+            <div className="relative w-full max-w-[400px]">
+              <Search
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6366f1]"
+                size={18}
+              />
+              <input
+                type="text"
+                placeholder="Search"
+                className="w-full pl-12 pr-4 py-2 bg-white border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 shadow-sm"
+              />
+            </div>
+            <div className="flex items-center gap-1 text-slate-500 text-sm font-bold cursor-pointer whitespace-nowrap">
+              Leads <ChevronDown size={16} className="text-[#6366f1]" />
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-slate-400">
+            <SlidersHorizontal
+              size={20}
+              className="text-[#6366f1] cursor-pointer"
+            />
+            <div className="w-px h-6 bg-slate-200 mx-1" />
+            <List
+              size={22}
+              className={viewMode === "list" ? "text-[#6366f1]" : ""}
+              onClick={() => setViewMode("list")}
+            />
+            <LayoutGrid
+              size={22}
+              className={viewMode === "grid" ? "text-[#6366f1]" : ""}
+              onClick={() => setViewMode("grid")}
+            />
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {/* <div className="flex items-center justify-between pt-6 pb-4 bg-white rounded-xl border border-slate-100 px-8 py-6 mb-6">
           <div className="text-slate-500 text-[13px] font-bold">10 results found</div>
           <div className="flex items-center gap-4 flex-1 max-w-[600px] justify-center">
             <div className="relative w-full max-w-[400px]">
@@ -288,7 +343,7 @@ const tabs = ['7 days', '30 days', '90 days', 'This Year'];
             </button>
           </div>
         </div>
-
+ */}
         {/* Grid/List View Content - Only for Grid View */}
         {viewMode === "grid" && (
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
