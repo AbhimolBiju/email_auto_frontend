@@ -1,11 +1,9 @@
-﻿﻿import type { SummaryCardProps } from "../types";
-
-// import { Bell, CheckCircle, ChevronRight, Clock, Eye, FileCheck, FileText, FileX, Heart, Menu, MoreHorizontal, Search, Settings, SlidersHorizontal, User, Users, XCircle } from "lucide-react";
+﻿﻿// import { Bell, CheckCircle, ChevronRight, Clock, Eye, FileCheck, FileText, FileX, Heart, Menu, MoreHorizontal, Search, Settings, SlidersHorizontal, User, Users, XCircle } from "lucide-react";
 // import { StatusBadge } from "../components/StatusBadge";
 // import { MOCK_DATA } from "../constants/data";
 // import StatCard from "../components/StatCard";
-import { useMemo, useState } from "react";
-import { History, Plus } from 'lucide-react';
+import { useState } from "react";
+import { History } from 'lucide-react';
 // import { Search } from "lucide-react";
 // import { FileSearch } from "lucide-react";
 import {
@@ -38,10 +36,6 @@ import { WorkflowSidebar } from "../components/WorkFlowSidebar";
 import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
-// import filter from "react-icons/fa/filter";
- import { LeadGridCard } from "../components/GridCard";
-import { useLeadData } from "../hooks/useLeadData";
-import { ListView } from "@/features/dashboard/components/ListView";
  
 type TableRowData = {
   id: string;
@@ -132,36 +126,6 @@ export function Workflow() {
     }),
   ].slice(0, 10);
   const tabs = ["7 days", "30 days", "90 days", "This Year"];
-
-  const mappedLeads = useMemo(() => {
-    return tableData.map(lead => ({
-      ...lead,
-      progress: lead.stage.progress,
-      stage: lead.stage.label,
-      stageIndex: Math.floor(lead.stage.progress / 20),
-      sourceUrl: lead.leadSource.url,
-      leadSource: lead.leadSource.title,
-    }));
-  }, [tableData]);
-
-  // ✅ 3. THEN use mappedLeads
-  // const visibleLeads = useMemo(
-  //   () => mappedLeads.slice(0, visibleCount),
-  //   [mappedLeads, visibleCount]
-  // );
-
-  // const hasMore = visibleCount < mappedLeads.length;
-
-
-  const stages = [
-    { id: 1, label: "Leads", icon: Users, count: 2 },
-    { id: 2, label: "Documents", icon: FileSearch, count: 6 },
-    { id: 3, label: "Quotation", icon: FileText, count: 4 },
-    { id: 4, label: "Acceptance", icon: UserCheck, count: 1 },
-    { id: 5, label: "Issuance", icon: FileUp, count: 0 },
-    { id: 6, label: "Billing", icon: CreditCard, count: 4 },
-    { id: 7, label: "Claims", icon: ShieldAlert, count: 8 },
-  ];
 
   const openSidebar = (firstName: string) => {
     setSidebarState({ isOpen: true, leadName: firstName });
@@ -361,33 +325,6 @@ export function Workflow() {
           </div>
         </div>
  */}
-        {/* Grid/List View Content - Only for Grid View */}
-        {viewMode === "grid" && (
-        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in">
-              {visibleLeads.map((lead) => (
-                <LeadGridCard key={lead.id} lead={lead} />
-              ))}
-            </div>
-
-            {hasMore && (
-              <div className="mt-14 mb-14 flex justify-center">
-                <button
-                  onClick={handleLoadMore}
-                  className="flex items-center justify-center gap-3 w-full max-w-[280px] py-3.5 text-[#584FF7] font-bold rounded-xl border-2 bg-white border-[#584FF7]"
-                >
-                  <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#584FF7]">
-                    <Plus size={16} className="text-white" strokeWidth={3} />
-                  </div>
-                  <span className="text-sm">Load More</span>
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-        )}
-      
         {/* Main Table */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
           <div className="overflow-x-auto">
@@ -515,7 +452,6 @@ export function Workflow() {
             </table>
           </div>
         </div>
-        )}
 
       <div className="mt-12 flex justify-center pb-4">
         <button
@@ -562,6 +498,7 @@ export function Workflow() {
           animation: fadeIn 0.2s ease-out forwards;
         }
       `}</style>
+      </div>
     </div>
   );
 }
