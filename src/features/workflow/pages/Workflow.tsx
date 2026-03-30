@@ -2,8 +2,8 @@
 // import { StatusBadge } from "../components/StatusBadge";
 // import { MOCK_DATA } from "../constants/data";
 // import StatCard from "../components/StatCard";
-import { useState } from "react";
-import { History } from "lucide-react";
+import { useMemo, useState } from "react";
+import { History, Plus } from 'lucide-react';
 // import { Search } from "lucide-react";
 // import { FileSearch } from "lucide-react";
 import {
@@ -37,6 +37,10 @@ import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
 // import filter from "react-icons/fa/filter";
+ import { LeadGridCard } from "../components/GridCard";
+import { useLeadData } from "../hooks/useLeadData";
+import { ListView } from "@/features/dashboard/components/ListView";
+ 
 type TableRowData = {
   id: string;
   startDate: string;
@@ -126,6 +130,26 @@ export function Workflow() {
     }),
   ].slice(0, 10);
   const tabs = ["7 days", "30 days", "90 days", "This Year"];
+
+  const mappedLeads = useMemo(() => {
+    return tableData.map(lead => ({
+      ...lead,
+      progress: lead.stage.progress,
+      stage: lead.stage.label,
+      stageIndex: Math.floor(lead.stage.progress / 20),
+      sourceUrl: lead.leadSource.url,
+      leadSource: lead.leadSource.title,
+    }));
+  }, [tableData]);
+
+  // ✅ 3. THEN use mappedLeads
+  // const visibleLeads = useMemo(
+  //   () => mappedLeads.slice(0, visibleCount),
+  //   [mappedLeads, visibleCount]
+  // );
+
+  // const hasMore = visibleCount < mappedLeads.length;
+
 
   const stages = [
     { id: 1, label: "Leads", icon: Users, count: 2 },
@@ -408,7 +432,7 @@ export function Workflow() {
             </table>
           </div>
         </div>
-      </div>
+        )}
 
       <div className="mt-12 flex justify-center pb-4">
         <button

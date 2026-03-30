@@ -275,13 +275,15 @@ export const WorkflowSidebar = ({
 
       {/* Overlay */}
       <div 
-        className={`fixed inset-0 bg-black/20 backdrop-blur-[2px] z-[100] transition-opacity duration-300 ${
+        className={`fixed inset- z-[100] transition-opacity duration-300 ${
           isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`} 
         onClick={onClose}
       />
 
       {/* Sidebar Container */}
+      
+        
       <div className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[110] shadow-2xl transition-transform duration-500 ease-in-out transform ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       } flex flex-col font-sans text-slate-700`}>
@@ -400,6 +402,7 @@ export const WorkflowSidebar = ({
           </div>
         </div>
       </div>
+      
     </>
   );
 };
