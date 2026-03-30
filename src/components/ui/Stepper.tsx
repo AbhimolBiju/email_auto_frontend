@@ -67,7 +67,7 @@ const Stepper: React.FC<StepperProps> = ({
 
               <span
                 className={cn(
-                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-[100px] uppercase tracking-tight",
+                  "mt-4 text-center text-[12px] leading-tight transition-colors duration-200 px-1 max-w-[100px] tracking-tight",
                   isActive
                     ? "text-[#333333] font-bold"
                     : "text-[#707070] font-medium",

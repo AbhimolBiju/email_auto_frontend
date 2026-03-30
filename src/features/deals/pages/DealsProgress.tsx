@@ -93,7 +93,7 @@ const DealsProgress: React.FC = () => {
         </section>
 
         {/* Sub Navigation */}
-        <nav className="px-8 flex gap-8 items-center h-12 border-b border-[#CCCCCC] bg-white rounded-t-2xl">
+        <nav className="px-8 flex gap-8 items-center h-12 border-b border-[#CCCCCC] rounded-t-2xl">
           {globalTabs.map((item) => (
             <button
               key={item}
