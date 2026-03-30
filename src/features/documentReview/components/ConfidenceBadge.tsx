@@ -1,13 +1,15 @@
-export const ConfidenceBadge = ({ value }: { value: number }) => {
-  let colorClass = "bg-[#22c55e]";
-  if (value < 75) colorClass = "bg-[#ef4444]";
-  else if (value < 90) colorClass = "bg-[#f59e0b]";
+import type { ConfidenceBadgeProps } from "../types/types";
+
+export const ConfidenceBadge: React.FC<ConfidenceBadgeProps> = ({ score }) => {
+  let bgColor = "bg-[#3CCB6B]";
+  if (score < 70) bgColor = "bg-[#FF5C5C]";
+  else if (score < 90) bgColor = "bg-[#FFB84D]";
 
   return (
-    <span
-      className={`${colorClass} text-white px-3 py-1 rounded-full text-[11px] font-bold inline-flex items-center justify-center min-w-[50px] shadow-sm`}
+    <div
+      className={`${bgColor} text-white px-3 py-0.5 rounded-full inline-flex items-center justify-center`}
     >
-      {value}%
-    </span>
+      <span className="text-[11px] font-bold tracking-tight">{score}%</span>
+    </div>
   );
 };

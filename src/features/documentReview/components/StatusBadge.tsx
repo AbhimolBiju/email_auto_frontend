@@ -14,9 +14,9 @@ export const StatusBadge = ({
 
   return (
     <span
-      className={`px-4 py-1 rounded-full text-[11px] font-semibold capitalize inline-block min-w-[100px] text-center shadow-sm ${styles[status]}`}
+      className={`px-4 py-0.5 rounded-full text-[11px] font-semibold capitalize inline-block min-w-[90px] text-center ${styles[status]}`}
     >
-      {status}
+      {status === "low-confidence" ? "Low-confidence" : status}
     </span>
   );
 };
