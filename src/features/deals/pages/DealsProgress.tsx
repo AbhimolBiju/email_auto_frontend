@@ -40,7 +40,7 @@ const DealsProgress: React.FC = () => {
   );
 
   const breadcrumbs: BreadcrumbStep[] = [
-    { label: "Home", href: "#" },
+    // { label: "Home", href: "#" },
     { label: "Dashboard", href: "#" },
     { label: "Deals", href: "#" },
     {
@@ -61,7 +61,7 @@ const DealsProgress: React.FC = () => {
 
   return (
     <div className="bg-[#F0F2F5] p-6 font-sans ">
-      <div className="max-w-[1600px] mx-auto space-y-4">
+      <div className="max-w-7xl mx-auto space-y-4">
         {/* Breadcrumb */}
         <AppBreadcrumb items={breadcrumbs} />
 

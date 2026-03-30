@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Check, Info, MessageSquare, Plus, User } from "lucide-react";
+import { Info, MessageSquare, Plus, User } from "lucide-react";
 import { MessagesSquare, Eye, Zap } from "lucide-react";
 import { useState } from "react";
 
