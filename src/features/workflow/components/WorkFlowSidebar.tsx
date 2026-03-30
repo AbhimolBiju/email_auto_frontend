@@ -87,23 +87,51 @@ export const WorkflowSidebar = ({
       {/* Sidebar Container */}
       
         
-       <div className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[110] shadow-2xl transition-transform duration-500 ease-in-out transform ${
+       {/* <div className={`fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white z-[110] shadow-2xl transition-transform duration-500 ease-in-out transform ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
-      } flex flex-col font-sans text-slate-700`}> 
+      } flex flex-col font-sans text-slate-700`}>  */}
 
-      {/* <div className={`fixed bg-white z-[110] shadow-2xl transition-transform duration-500 ease-in-out transform ${
-    isOpen ? 'translate-x-0' : 'translate-x-full'
-  } flex flex-col font-sans text-slate-700`}
-  style={{
-    width: "220px",
-    height: "982px",
-    top: "79px",
-    left: "1220px"
-  }}
-> */}
+            {/* Sidebar Container with Fixed Specs */}
+                {/* Sidebar - Updated to be dynamic and responsive */}
+    
+
+
+            <div 
+        className={`fixed top-0 right-0 h-full bg-white z-[110] shadow-[-10px_0_30px_-15px_rgba(0,0,0,0.1)] transition-transform duration-500 ease-in-out flex flex-col font-sans text-slate-700 border-l border-slate-100 ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+        style={{
+          width: "220px",
+          height: "982px",
+          top: "79px",
+          left: "1220px",
+        }}
+      >
+        {/* Header */}
+        <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-20">
+          <div className="flex flex-col">
+            <h2 className="text-[14px] font-bold text-[#5c67f2] leading-none">Work Flow</h2>
+            <span className="text-[12px] font-bold text-[#5c67f2] opacity-70">(Lead)</span>
+          </div>
+          {/* Fixed Close Button */}
+          <button 
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }} 
+            className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors text-slate-400 hover:text-slate-600 cursor-pointer"
+            aria-label="Close sidebar"
+          >
+            <X size={18} />
+          </button>
+        </div>
+    
+
+      
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-20">
+        {/* <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-20">
           <div className="flex items-center gap-1">
             <h2 className="text-[18px] font-bold text-[#5c67f2]">Work Flow</h2>
             <span className="text-[18px] font-bold text-[#5c67f2] opacity-90">(Lead)</span>
@@ -111,7 +139,7 @@ export const WorkflowSidebar = ({
           <button onClick={onClose} className="p-1 hover:bg-slate-100 rounded-lg transition-colors text-slate-500">
             <X size={22} />
           </button>
-        </div>
+        </div> */}
 
         {/* Content Area - Scrollbar Hidden */}
         <div className="flex-1 overflow-y-auto px-6 py-6 bg-[#fcfcfd] no-scrollbar">
