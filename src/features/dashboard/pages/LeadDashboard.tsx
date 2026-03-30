@@ -5,6 +5,7 @@ import {
   ChevronDown,
   LayoutGrid,
   List,
+  Plus,
   Search,
   SlidersHorizontal,
 } from "lucide-react";
@@ -13,7 +14,7 @@ import { ListView } from "../components/ListView";
 import { LeadGridCard } from "../components/GridCard";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
 
-export const LeadDashboard: React.FC = () => {
+const LeadDashboard: React.FC = () => {
   const { stats, leads } = useLeadData();
   const [viewMode, setViewMode] = useState<"list" | "grid">("grid");
   const [visibleCount, setVisibleCount] = useState(6);
@@ -29,25 +30,24 @@ export const LeadDashboard: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F8FAFC] p-4 sm:p-8">
-      <div className="max-w-350 mx-auto">
-        <div className="flex overflow-x-auto pb-8 scrollbar-hide justify-between">
-          {stats.map((stat, idx) => (
-            <StatCard
-              key={stat.id}
-              data={stat}
-              showDivider={idx !== stats.length - 1}
-            />
-          ))}
+    <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8">
+      <div className="max-w-[1400px] mx-auto">
+        <div className="flex overflow-x-auto pb-8 scrollbar-hide">
+          <div className="flex flex-nowrap items-stretch justify-center mx-auto">
+            {stats.map((stat, idx) => (
+              <StatCard
+                key={stat.id}
+                data={stat}
+                showDivider={idx !== stats.length - 1}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="mb-8">
           <div className="flex items-center gap-6 border-b border-slate-200">
             <span className="font-bold text-sm border-b-2 pb-3 cursor-pointer text-[#584FF7] border-[#584FF7]">
               Leads
-            </span>
-            <span className="text-slate-400 font-semibold text-sm pb-3 cursor-pointer">
-              Tasks
             </span>
           </div>
 
@@ -112,8 +112,11 @@ export const LeadDashboard: React.FC = () => {
             <div className="mt-14 mb-14 flex justify-center">
               <button
                 onClick={handleLoadMore}
-                className="flex  items-center justify-center px-10 transition-all cursor-pointer hover:bg-[#f1f1ff] py-3.5 text-[#6C66D2] font-bold rounded-xl border-2 bg-[#F9F9FF] border-[#ECECEF]"
+                className="flex items-center justify-center gap-3 w-full max-w-[280px] py-3.5 text-[#584FF7] font-bold rounded-xl border-2 bg-white border-[#584FF7]"
               >
+                <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#584FF7]">
+                  <Plus size={16} className="text-white" strokeWidth={3} />
+                </div>
                 <span className="text-sm">Load More</span>
               </button>
             </div>
