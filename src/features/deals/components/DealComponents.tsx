@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
 import emailIcon from "../../../assets/email.svg";
 import chatbotIcon from "../../../assets/chatbot.svg";
@@ -19,6 +20,12 @@ interface Card {
   };
   source: string;
   modifiedDate: string;
+}
+
+interface Step {
+  id: number;
+  label: string;
+  color: string;
 }
 
 // --- Components ---
@@ -168,6 +175,24 @@ const STAGES = [
   "Lost Cases & Future Prospects",
 ];
 
+const dealSteps: Step[] = [
+  { id: 1, label: "Potential Customer", color: "#AE2600" },
+  { id: 2, label: "Awaiting Additional Documents", color: "#C82F04" },
+  { id: 3, label: "Quotation", color: "#E53900" },
+  { id: 4, label: "Follow up", color: "#F85700" },
+  { id: 5, label: "High Value Leads", color: "#F87400" },
+  { id: 6, label: "Hot/Responded", color: "#F8A900" },
+  { id: 7, label: "Documentation Request", color: "#C9A700" },
+  { id: 8, label: "Insurer Submission", color: "#A1B600" },
+  { id: 9, label: "Pending with Insurer", color: "#5FB502" },
+  { id: 10, label: "Payment Collection", color: "#049F5E" },
+  { id: 11, label: "Payment Pending", color: "#09B7B4" },
+  { id: 12, label: "Payment Done", color: "#0160C5" },
+  { id: 13, label: "Policy Issuance", color: "#58069C" },
+  { id: 14, label: "Billing", color: "#58069C" },
+  { id: 15, label: "Lost Cases & Future Prospects", color: "#58069C" },
+];
+
 const MOCK_DATA: Card[] = STAGES.map((category, i) => {
   // MANUAL COLOR MAPPING:
   // You can set these to any Tailwind color class (e.g. "bg-blue-600") or a Custom Hex (e.g. "bg-[#FF5733]")
@@ -250,53 +275,21 @@ const DealComponents = () => {
           ))}
         </nav>
 
-        {/* 2. Header & Numerical Stepper Section */}
-        <section className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-          {/* Back Button & Title Bar */}
-          <div className="px-6 py-4 flex items-center border-b border-gray-50">
+        {/* 2. Stepper Section */}
+        <section className="py-4 mt-2 rounded-2xl bg-white shadow-sm border border-gray-100">
+          <div className="flex pl-10 pt-2 items-center">
             <div className="flex items-center gap-3 group cursor-pointer">
-              <div className="w-8 h-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-all group-hover:bg-[#F5F5FF]">
-                <ChevronLeft size={18} className="text-[#5D5FEF]" />
+              <div className="size-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-transform group-active:scale-90">
+                <ChevronLeft size={20} className="text-[#5D5FEF]" />
               </div>
               <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
             </div>
           </div>
-
-          {/* Stepper Implementation */}
-          <div className="w-full bg-white pt-8 pb-6 px-4 overflow-x-auto no-scrollbar">
-            <div className="flex items-start min-w-max relative px-10">
-              {/* Horizontal Connecting Line */}
-              <div
-                className="absolute top-[18px] left-[120px] right-[120px] h-[3px] bg-[#7a78ff]"
-                aria-hidden="true"
-              />
-
-              {STAGES.map((stage, idx) => {
-                const stepNumber = idx + 1;
-                return (
-                  <div
-                    key={idx}
-                    className="flex flex-col items-center z-10 w-[140px] cursor-pointer group"
-                    onClick={() => setCurrentStep(stepNumber)}
-                  >
-                    <div
-                      className={`
-                      w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm border-[3px] border-white shadow-sm mb-3 transition-all
-                      ${stepNumber === currentStep ? "bg-[#7a78ff] text-white scale-110" : stepNumber < currentStep ? "bg-[#5D5FEF] text-white" : "bg-gray-200 text-gray-500"}
-                    `}
-                    >
-                      {stepNumber}
-                    </div>
-                    <span
-                      className={`text-[11px] font-bold text-center leading-[1.2] px-2 ${stepNumber === currentStep ? "text-[#7a78ff]" : "text-[#666]"}`}
-                    >
-                      {stage}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <Stepper
+            steps={dealSteps}
+            currentStep={currentStep}
+            onStepClick={setCurrentStep}
+          />
         </section>
 
         {/* 3. Navigation Controls for Cards */}
