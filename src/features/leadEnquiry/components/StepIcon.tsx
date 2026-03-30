@@ -25,7 +25,9 @@ const StepIcon: React.FC<Props> = ({
       className={cn(
         "relative z-10 flex items-center justify-center rounded-full border-[1.5px] bg-white transition-all duration-300",
         isActive ? "shadow-sm" : "border-[#E0E0E0]",
-        (isCompleted && !isActive) || (isLastStep && isActive) ? "border-[#5D5FEF]" : "",
+        (isCompleted && !isActive) || (isLastStep && isActive)
+          ? "border-[#5D5FEF]"
+          : "",
       )}
       style={{
         width: "36px",
@@ -43,7 +45,9 @@ const StepIcon: React.FC<Props> = ({
           (!isActive && isCompleted) || (isLastStep && isActive)
             ? "bg-[#6B6EF9]"
             : "",
-          (!isActive && !isCompleted) || (isLastStep && !isActive) ? "bg-[#D1D3FE]" : "",
+          (!isActive && !isCompleted) || (isLastStep && !isActive)
+            ? "bg-[#D1D3FE]"
+            : "",
         )}
         style={{
           width: "24px",
