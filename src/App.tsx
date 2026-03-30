@@ -2,13 +2,13 @@ import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AdminLayout from "./layouts/AdminLayout";
 import PageNotFound from "./pages/PageNotFound";
-import { Workflow } from "./features/workflow/pages/Workflow";
+// import { Workflow } from "./features/workflow/pages/Workflow";
 
 import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
 import DealsProgress from "./features/deals/pages/DealsProgress";
-// import GridCard from "./features/workflow/components/GridCard";   
+// import GridCard from "./features/workflow/components/GridCard";
 
 function App() {
   return (
@@ -26,7 +26,7 @@ function App() {
           <Route path="attendance" element={<PageNotFound />} />
           <Route path="reports" element={<PageNotFound />} />
           <Route path="analytics" element={<PageNotFound />} />
-          <Route path="workflow" element={<Workflow/>} />
+          {/* <Route path="workflow" element={<Workflow/>} /> */}
           <Route path="logout" element={<PageNotFound />} />
           {/* Lead Management submenu */}
           <Route path="leads" element={<LeadEnquiry />} />
