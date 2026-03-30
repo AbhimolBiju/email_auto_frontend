@@ -51,6 +51,7 @@ export function Workflow() {
   const [activeTab, setActiveTab] = useState("7 days");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [visibleRows, setVisibleRows] = useState(10);
+  const [visibleGridCards, setVisibleGridCards] = useState(6);
   const [sidebarState, setSidebarState] = useState({
     isOpen: false,
     leadName: "",
@@ -325,10 +326,133 @@ export function Workflow() {
           </div>
         </div>
  */}
-        {/* Main Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1100px]">
+
+        {/* Grid View */}
+        {viewMode === "grid" && (
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {tableData.slice(0, visibleGridCards).map((row, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow"
+                  >
+                    {/* Header with ID and Actions */}
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="inline-flex items-center gap-2 bg-indigo-900 text-white px-2.5 py-1 rounded-md text-[11px] font-bold">
+                        <span>ID: {row.id}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-slate-300">
+                        <Heart
+                          size={18}
+                          className="cursor-pointer hover:text-rose-500 transition-colors"
+                        />
+                        <button className="p-0 hover:text-slate-600 transition-colors">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                            <circle cx="5" cy="12" r="1" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* First Name */}
+                    <div className="mb-3">
+                      <h3 className="text-[15px] font-bold text-slate-800">
+                        {row.firstName}
+                      </h3>
+                    </div>
+
+                    {/* Dates and Phone */}
+                    <div className="space-y-2 mb-4 text-[12px] text-slate-600">
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Start Date</span>
+                        <span>{row.startDate}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Modified</span>
+                        <span>{row.modified}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Phone</span>
+                        <span className="text-indigo-600 font-semibold">
+                          {row.phone}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Lead Source */}
+                    <div className="mb-4 pb-4 border-b border-slate-200">
+                      <div className="text-[11px] font-semibold text-slate-500 mb-1">
+                        Lead Source
+                      </div>
+                      <div className="text-indigo-600 hover:underline cursor-pointer text-[12px] font-semibold leading-snug">
+                        {row.leadSource.title}
+                      </div>
+                      <div className="text-slate-400 text-[10px] mt-1">
+                        {row.leadSource.url}
+                      </div>
+                    </div>
+
+                    {/* Responsible */}
+                    <div className="mb-4">
+                      <div className="flex items-center gap-2">
+                        <div className="p-1.5 bg-indigo-50 rounded-full text-indigo-500 flex-shrink-0">
+                          <Users size={12} />
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-slate-500 font-semibold">
+                            Responsible
+                          </div>
+                          <div className="text-[12px] font-semibold text-slate-700">
+                            {row.responsible}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Stage Progress */}
+                    <div>
+                      <div className="text-[10px] font-semibold text-slate-500 mb-2">
+                        Stage
+                      </div>
+                      <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-1">
+                        <div
+                          className={`h-full ${row.stage.color}`}
+                          style={{ width: `${row.stage.progress}%` }}
+                        />
+                      </div>
+                      <div className="text-[10px] text-slate-500 font-bold uppercase">
+                        {row.stage.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Load More Button for Grid */}
+              {visibleGridCards < tableData.length && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    onClick={() => setVisibleGridCards((v) => v + 6)}
+                    className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
+                  >
+                    <span>Load More</span>
+                    <ChevronDown className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* MainTable - Only for List View */}
+        {viewMode === "list" && 
+        <div className="space-y-6">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr className="bg-[#2e346b] text-white text-[11px] font-bold uppercase tracking-wider">
                   <th className="px-6 py-4 text-center w-12">
@@ -449,19 +573,24 @@ export function Workflow() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
-        </div>
 
-      <div className="mt-12 flex justify-center pb-4">
-        <button
-          onClick={() => setVisibleRows((v) => v + 5)}
-          className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
-        >
-          <span>Load More</span>
-          <ChevronDown className="w-5 h-5" />
-        </button>
-      </div>
+          {/* Load More Button for List View */}
+          {visibleRows < tableData.length && (
+            <div className="flex justify-center pb-4">
+              <button
+                onClick={() => setVisibleRows((v) => v + 5)}
+                className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
+              >
+                <span>Load More</span>
+                <ChevronDown className="w-5 h-5" />
+              </button>
+            </div>
+          )}
+        </div>
+        }
 
       {/* Connected Sidebar */}
       <WorkflowSidebar
