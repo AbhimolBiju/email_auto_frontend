@@ -99,3 +99,19 @@ export interface WorkFlowSidebarProps{
   onClose:()=>void;
   LeadName:string;
 }
+
+export interface LeadRecord{
+  id: string;
+  firstName: string;
+  startDate: string;
+  modified: string;
+  phone: string;
+  responsible: string;
+
+  // ❗ Missing in your TableRowData
+  progress: number;
+  sourceUrl: string;
+  stageIndex: number;
+  stage: string;
+
+}
