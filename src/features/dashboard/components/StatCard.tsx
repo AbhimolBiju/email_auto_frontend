@@ -1,5 +1,5 @@
 import React from "react";
-import type { StatData } from "../types/types";
+import type { StatData } from "../types/type";
 import { TrendingDown, TrendingUp } from "lucide-react";
 // import { BRAND_COLOR, DIVIDER_COLOR } from "../constants/GlobalConst";
 

@@ -1,5 +1,5 @@
 import { Heart, MoreHorizontal, User } from "lucide-react";
-import type { LeadRecord } from "../types/types";
+import type { LeadRecord } from "../types/type";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
 
 export const LeadGridCard: React.FC<{ lead: LeadRecord }> = ({ lead }) => (

@@ -5,6 +5,9 @@ import PageNotFound from "./pages/PageNotFound";
 import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
+import DocumenttReview from "./features/documentReview/pages/DocumentReview";
+
+//  import { DocumentWorkflowPage } from "./features/documentReview/pages/DocumentReview";
 
 function App() {
   return (
@@ -16,7 +19,7 @@ function App() {
           <Route path="sales" element={<PageNotFound />} />
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
-          <Route path="projects" element={<PageNotFound />} />
+          <Route path="projects" element={<DocumenttReview />} />
           <Route path="tasks" element={<PageNotFound />} />
           <Route path="employees" element={<PageNotFound />} />
           <Route path="attendance" element={<PageNotFound />} />
