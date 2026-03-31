@@ -72,7 +72,7 @@ const BillingPage = () => {
       {/* Summary Cards Section */}
       <div
         className="flex mb-2.5 items-center"
-        style={{ width: '810px', height: '90px', gap: '0px', paddingRight: '76px' }}
+        style={{ width: '810px', height: '90px', gap: '0px' }}
       >
         {stats.map((stat, idx) => (
           <div key={`${stat.type}-${idx}`} className="contents">
@@ -109,10 +109,11 @@ const BillingPage = () => {
               Create Invoice
             </button>
           </div> */}
-              <div className="flex flex-col md:flex-row md:items-center justify-end gap-4 mb-8">
+              {/* <div className="flex flex-col md:flex-row md:items-center justify-end gap-4 mb-8"> */}
+
             {/* SEARCH BAR - UPDATED TO EXACT SPECIFICATIONS */}
-            <div 
-              className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden"
+            {/* <div 
+            //   className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden"
               style={{ 
                 width: '353px', 
                 height: '34px',
@@ -122,6 +123,35 @@ const BillingPage = () => {
                 paddingBottom: '12px', // Space/300 approx
                 paddingLeft: '16px', // Space/400 approx
                 paddingRight: '16px' // Space/400 approx
+              }}
+            >
+              <Search className="w-4 h-4 text-[#7472CC] shrink-0" />
+              <input 
+                type="text" 
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search" 
+                className="w-full h-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
+              />
+            </div> */}
+                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            {/* Empty space/placeholder to balance the right-side buttons if needed, 
+                but using justify-between and centering the search bar in the middle */}
+            
+            <div className="hidden md:block flex-1"></div>
+
+            {/* SEARCH BAR - CENTERED & EXACT SPECIFICATIONS */}
+            <div 
+              className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden shrink-0 mx-auto"
+              style={{ 
+                width: '353px', 
+                height: '34px',
+                opacity: 1,
+                gap: '8px',
+                paddingTop: '12px', 
+                paddingBottom: '12px', 
+                paddingLeft: '16px', 
+                paddingRight: '16px' 
               }}
             >
               <Search className="w-4 h-4 text-[#7472CC] shrink-0" />

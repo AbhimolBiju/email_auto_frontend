@@ -26,7 +26,7 @@ export function SummaryCard({ stat }: { stat: StatCard }) {
 
 export function CardSeparator() {
   return (
-    <div className="flex items-center justify-center mx-3.75 shrink-0">
+    <div className="flex items-center justify-center  shrink-0">
       <div
         style={{
           width: '44.00000000000016px',
