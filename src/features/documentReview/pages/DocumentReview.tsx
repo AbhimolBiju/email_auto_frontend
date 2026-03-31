@@ -1,6 +1,5 @@
 import {
   CheckCircle2,
-  ChevronDown,
   Clock,
   Eye,
   FileCheck,
@@ -17,12 +16,12 @@ import {
 } from "../validation/SearchSchema";
 import { INITIAL_DOCUMENTS } from "../constants/mockdata";
 import { DocumentModal } from "../components/DocumentModal";
-import { StatsCard } from "../components/StatsCard";
 import { StatusBadge } from "../components/StatusBadge";
 import { ConfidenceBadge } from "../components/ConfidenceBadge";
 import type { DocumentData } from "../types/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import StatCard from "@/components/ui/StatCard";
 
 export default function DocumentReview() {
   const [visibleCount, setVisibleCount] = useState<number>(5);
@@ -57,6 +56,10 @@ export default function DocumentReview() {
     () => filteredDocs.slice(0, visibleCount),
     [filteredDocs, visibleCount],
   );
+
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => prev + 5);
+  };
 
   return (
     <div className=" bg-[#F8FAFC] p-10 font-sans text-slate-900">
@@ -95,30 +98,34 @@ export default function DocumentReview() {
           ))}
         </div>
 
-        <div className="flex gap-6 mb-12 overflow-x-auto pb-2 no-scrollbar">
-          <StatsCard
+        <div className="flex overflow-x-auto pb-8 scrollbar-hide">
+          <StatCard
             title="Total Documents"
             value={INITIAL_DOCUMENTS.length.toString()}
             icon={FileText}
             iconColor="text-[#584FF7]"
+            showDivider={true}
           />
-          <StatsCard
+          <StatCard
             title="Verified"
             value="6"
             icon={CheckCircle2}
             iconColor="text-[#3CCB6B]"
+            showDivider={true}
           />
-          <StatsCard
+          <StatCard
             title="Pending Review"
             value="4"
             icon={Clock}
             iconColor="text-[#FFB84D]"
+            showDivider={true}
           />
-          <StatsCard
+          <StatCard
             title="Rejected"
             value="2"
             icon={XCircle}
             iconColor="text-[#FF5C5C]"
+            showDivider={false}
           />
         </div>
 
@@ -265,13 +272,12 @@ export default function DocumentReview() {
             </div>
 
             {visibleCount < filteredDocs.length && (
-              <div className="mt-12 flex justify-center">
+              <div className="mt-14 mb-14 flex justify-center">
                 <button
-                  onClick={() => setVisibleCount((prev) => prev + 5)}
-                  className="flex items-center gap-2 px-14 py-3.5 bg-white border border-slate-200 rounded-full text-[15px] font-bold text-[#584FF7] shadow-sm hover:border-[#584FF7]/40 hover:shadow-md transition-all group"
+                  onClick={handleLoadMore}
+                  className="flex  items-center justify-center px-10 transition-all cursor-pointer hover:bg-[#f1f1ff] py-3.5 text-[#6C66D2] font-bold rounded-xl border-2 bg-[#F9F9FF] border-[#ECECEF]"
                 >
-                  Load More
-                  <ChevronDown className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
+                  <span className="text-sm">Load More</span>
                 </button>
               </div>
             )}

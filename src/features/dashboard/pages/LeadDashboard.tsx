@@ -3,20 +3,12 @@ import { useLeadData } from "../hooks/useLeadData";
 import StatCard from "../components/StatCard";
 import {
   ChevronDown,
-  Heart,
   LayoutGrid,
   List,
-  Menu,
-  MoreHorizontal,
   Plus,
   Search,
-  Settings,
   SlidersHorizontal,
-  User,
-  Users,
 } from "lucide-react";
-import { LeadCard } from "../components/LeadCard";
-import { GridView } from "../components/GridView";
 import { ListView } from "../components/ListView";
 import { LeadGridCard } from "../components/GridCard";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
