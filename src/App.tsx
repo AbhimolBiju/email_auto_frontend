@@ -8,7 +8,8 @@ import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
 import DealsProgress from "./features/deals/pages/DealsProgress";
-// import GridCard from "./features/workflow/components/GridCard";   
+// import GridCard from "./features/workflow/components/GridCard";
+import Quotation from "./features/quotation/pages/quotation";
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
           {/* <Route path="GridCard" element={<GridCard />} /> */}
 
           <Route path="deals-progress" element={<DealsProgress />} />
+          <Route path="quotation" element={<Quotation />} />
         </Route>
       </Routes>
     </BrowserRouter>
