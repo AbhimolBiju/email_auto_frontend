@@ -32,12 +32,13 @@ import {
 // import React, { useState } from "react";
 
 import { WorkflowSidebar } from "../components/WorkFlowSidebar";
-import { CardSeparator } from "../components/SummaryCard";
+// import { CardSeparator } from "../components/SummaryCard";
 
 // import { Bell, CheckCircle, CheckCircle2, ChevronRight, ClipboardCheck, Clock, CreditCard, FileSearch, FileText, FileUp, Filter, Grid, Heart, LinkIcon, List, Menu, MoreHorizontal, Search, Settings, ShieldAlert, SlidersHorizontal, User, UserCheck, Users, XCircle } from "lucide-react";
 import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
+// import React from "react";
  
 type TableRowData = {
   id: string;
@@ -85,6 +86,9 @@ export function Workflow() {
       colorClass: { bg: "bg-[#f0fdf4]", text: "text-[#22c55e]" },
     },
   ];
+
+
+
 
   const workflowStages = [
     { id: 1, label: "Leads", icon: Users, count: 2 },
@@ -143,6 +147,21 @@ export function Workflow() {
   }
 
   return (
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div className="bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100" style={{
       marginRight: sidebarState.isOpen ? '220px' : '0px',
       transition: 'margin-right 0.5s ease-in-out'
@@ -180,6 +199,28 @@ export function Workflow() {
             <SummaryCard key={idx} {...item} />
           ))}
         </div>
+
+      {/* <div className="min-h-screen bg-slate-50 p-10">
+      <div className="flex items-center">
+        {summaryData.map((item, index) => (
+          <React.Fragment key={index}>
+            <SummaryCard 
+              label={item.label}
+              value={item.value}
+              icon={item.icon}
+              colorClass={item.colorClass}
+            />
+            {/* Show separator if it's not the last card */}
+            {/* {index < summaryData.length - 1 && <CardSeparator />}
+          </React.Fragment>
+        ))}
+      </div>
+    </div> */} 
+
+     
+
+
+
 
         {/* Main Workflow Container */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-8">
