@@ -5,10 +5,16 @@ import {
   FileX,
   Maximize2,
   RefreshCcw,
-  X,
 } from "lucide-react";
-import { ConfidenceBadge } from "./ConfidenceBadge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import type { DocumentModalProps } from "../types/types";
+import ConfidenceBadge from "./ConfidenceBadge";
+import { Button } from "@/components/ui/button";
 
 export const DocumentModal: React.FC<DocumentModalProps> = ({
   document,
@@ -17,37 +23,23 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
   if (!document) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px]">
-      <div
-        className="absolute bg-white rounded-[24px] shadow-2xl overflow-hidden flex flex-col"
-        style={{
-          width: "763px",
-          height: "516px",
-          top: "236px",
-          left: "338px",
-          transform: "rotate(0deg)",
-          opacity: 1,
-        }}
-      >
-        {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-[16px] font-bold text-slate-800">
+    <Dialog open={!!document} onOpenChange={(open) => !open && onClose()}>
+      {/* Main Container: rounded-xl = 12px 
+        Applied to DialogContent and internal elements for consistency
+      */}
+      <DialogContent className="sm:max-w-[850px] p-0 overflow-hidden gap-0 rounded-xl border-none shadow-2xl">
+        {/* Header Section */}
+        <DialogHeader className="px-6 py-4 border-b border-slate-100 flex-shrink-0 flex flex-row items-center justify-between space-y-0">
+          <DialogTitle className="text-[15px] sm:text-[16px] font-bold text-slate-800">
             Document Details - {document.id}
-          </h2>
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+          </DialogTitle>
+        </DialogHeader>
 
-        {/* Modal Content */}
-        <div className="flex flex-1 p-6 gap-6 overflow-hidden">
-          {/* Left Side: Document Preview */}
-          <div className="flex-1 flex flex-col gap-4">
+        {/* Main Body Section */}
+        <div className="flex flex-col md:flex-row flex-1 overflow-y-auto md:overflow-hidden p-4 sm:p-6 gap-6 md:h-[516px]">
+          {/* Left Side: Document Preview Area */}
+          <div className="flex-1 flex flex-col gap-4 min-h-[300px] md:min-h-0">
             <div className="flex-1 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden flex flex-col p-4">
-              {/* Mock Document Preview Content */}
               <div className="w-full flex-1 border-2 border-dashed border-slate-200 rounded-lg flex flex-col items-center justify-center text-slate-300 opacity-60">
                 <FileText className="w-10 h-10 mb-2" />
                 <span className="text-[10px] font-bold tracking-widest uppercase">
@@ -56,23 +48,34 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
               </div>
             </div>
 
-            {/* Preview Footer Actions */}
-            <div className="flex gap-2">
-              <button className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+            {/* Preview Action Buttons */}
+            <div className="grid grid-cols-2 sm:flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+              >
                 <Download className="w-3.5 h-3.5" /> Download
-              </button>
-              <button className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors">
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+              >
                 <Maximize2 className="w-3.5 h-3.5" /> Full View
-              </button>
-              <button className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg border border-slate-200 text-[11px] font-bold text-slate-600 hover:bg-slate-50 transition-colors whitespace-nowrap px-1">
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="col-span-2 sm:flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 whitespace-nowrap rounded-xl"
+              >
                 <RefreshCcw className="w-3.5 h-3.5" /> Re-Upload
-              </button>
+              </Button>
             </div>
           </div>
 
           {/* Right Side: Data Panels */}
-          <div className="w-[280px] flex flex-col gap-5 overflow-y-auto pr-1">
-            {/* Document Info */}
+          <div className="w-full md:w-[300px] flex flex-col gap-5 md:overflow-y-auto md:pr-2">
             <section>
               <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Document Information
@@ -97,7 +100,6 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
               </div>
             </section>
 
-            {/* Extracted Data */}
             <section>
               <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                 Extracted Data
@@ -130,18 +132,21 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
               </div>
             </section>
 
-            {/* Footer Actions */}
-            <div className="mt-auto pt-4 flex gap-2">
-              <button className="flex-1 py-2.5 bg-[#6B63E4] text-white rounded-lg text-[13px] font-bold shadow-sm hover:bg-[#584FF7] transition-all flex items-center justify-center gap-1.5">
+            {/* Sticky/Bottom Footer Actions */}
+            <div className="mt-auto pt-4 flex gap-3 border-t border-slate-100 md:border-t-0">
+              <Button className="flex-1 py-6 bg-[#584FF7] hover:bg-[#473ecf] text-white rounded-xl text-[13px] font-bold shadow-md gap-1.5">
                 <FileCheck className="w-4 h-4" /> Approve
-              </button>
-              <button className="flex-1 py-2.5 bg-white border border-slate-200 text-slate-600 rounded-lg text-[13px] font-bold hover:bg-slate-50 transition-all flex items-center justify-center gap-1.5">
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 py-6 border-slate-200 text-slate-600 rounded-xl text-[13px] font-bold hover:bg-slate-50 gap-1.5"
+              >
                 <FileX className="w-4 h-4" /> Reject
-              </button>
+              </Button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };

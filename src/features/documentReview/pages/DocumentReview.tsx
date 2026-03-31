@@ -17,11 +17,11 @@ import {
 import { INITIAL_DOCUMENTS } from "../constants/mockdata";
 import { DocumentModal } from "../components/DocumentModal";
 import { StatusBadge } from "../components/StatusBadge";
-import { ConfidenceBadge } from "../components/ConfidenceBadge";
 import type { DocumentData } from "../types/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import StatCard from "@/components/ui/StatCard";
+import ConfidenceBadge from "../components/ConfidenceBadge";
 
 export default function DocumentReview() {
   const [visibleCount, setVisibleCount] = useState<number>(5);

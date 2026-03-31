@@ -1,15 +1,21 @@
-import type { ConfidenceBadgeProps } from "../types/types";
+import { Badge } from "@/components/ui/badge";
 
-export const ConfidenceBadge: React.FC<ConfidenceBadgeProps> = ({ score }) => {
-  let bgColor = "bg-[#3CCB6B]";
-  if (score < 70) bgColor = "bg-[#FF5C5C]";
-  else if (score < 90) bgColor = "bg-[#FFB84D]";
+const ConfidenceBadge: React.FC<{ score: number }> = ({ score }) => {
+  const getBadgeStyles = (val: number) => {
+    if (val >= 90) return "bg-[#5EBF61] hover:bg-[#5EBF61]"; // Green
+    if (val >= 80) return "bg-[#EAB13F] hover:bg-[#EAB13F]"; // Orange/Yellow
+    return "bg-[#E55F54] hover:bg-[#E55F54]"; // Red
+  };
 
   return (
-    <div
-      className={`${bgColor} text-white px-3 py-0.5 rounded-full inline-flex items-center justify-center`}
+    <Badge
+      className={`
+        ${getBadgeStyles(score)} text-white text-[12px] font-medium rounded-full px-3 py-1 border-none min-w-[54px] justify-center
+      `}
     >
-      <span className="text-[11px] font-bold tracking-tight">{score}%</span>
-    </div>
+      {score}%
+    </Badge>
   );
 };
+
+export default ConfidenceBadge;
