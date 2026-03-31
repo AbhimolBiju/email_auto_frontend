@@ -134,15 +134,9 @@ const BillingPage = () => {
                 className="w-full h-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
               />
             </div> */}
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            {/* Empty space/placeholder to balance the right-side buttons if needed, 
-                but using justify-between and centering the search bar in the middle */}
-            
-            <div className="hidden md:block flex-1"></div>
-
-            {/* SEARCH BAR - CENTERED & EXACT SPECIFICATIONS */}
+          <div className="relative mb-8 flex flex-col gap-4 md:min-h-[42px] md:justify-center">
             <div 
-              className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden shrink-0 mx-auto"
+              className="relative mx-auto flex w-full max-w-[353px] items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden shrink-0 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
               style={{ 
                 width: '353px', 
                 height: '34px',
@@ -160,17 +154,19 @@ const BillingPage = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search" 
-                className="w-full h-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
+                className="h-full w-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
               />
             </div>
 
-            <button className="p-2.5 text-[#7472CC] bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors">
-              <SlidersHorizontal className="w-5 h-5" />
-            </button>
-            <button className="flex items-center gap-2 bg-[#7472CC] text-white px-6 py-2.5 rounded-xl text-[14px] font-bold hover:bg-[#6361B5] transition-all hover:shadow-lg active:scale-95">
-              <Plus className="w-4 h-4 stroke-[3px]" />
-              Create Invoice
-            </button>
+            <div className="flex items-center gap-3 self-end">
+              <button className="p-2.5 text-[#7472CC] bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors">
+                <SlidersHorizontal className="w-5 h-5" />
+              </button>
+              <button className="flex items-center gap-2 bg-[#7472CC] text-white px-6 py-2.5 rounded-xl text-[14px] font-bold hover:bg-[#6361B5] transition-all hover:shadow-lg active:scale-95">
+                <Plus className="w-4 h-4 stroke-[3px]" />
+                Create Invoice
+              </button>
+            </div>
           </div>
 
           <div className="overflow-x-auto rounded-xl border border-slate-100">

@@ -38,7 +38,7 @@ import { WorkflowSidebar } from "../components/WorkFlowSidebar";
 import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
-// import React from "react";
+import React from "react";
  
 type TableRowData = {
   id: string;
@@ -199,28 +199,6 @@ export function Workflow() {
             <SummaryCard key={idx} {...item} />
           ))}
         </div>
-
-      {/* <div className="min-h-screen bg-slate-50 p-10">
-      <div className="flex items-center">
-        {summaryData.map((item, index) => (
-          <React.Fragment key={index}>
-            <SummaryCard 
-              label={item.label}
-              value={item.value}
-              icon={item.icon}
-              colorClass={item.colorClass}
-            />
-            {/* Show separator if it's not the last card */}
-            {/* {index < summaryData.length - 1 && <CardSeparator />}
-          </React.Fragment>
-        ))}
-      </div>
-    </div> */} 
-
-     
-
-
-
 
         {/* Main Workflow Container */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-8">
