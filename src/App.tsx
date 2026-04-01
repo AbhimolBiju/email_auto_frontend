@@ -9,7 +9,6 @@ import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
 import DocumentReview from "./features/documentReview/pages/DocumentReview";
 
-//  import { DocumentWorkflowPage } from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
 // import GridCard from "./features/workflow/components/GridCard";
 
@@ -34,6 +33,7 @@ function App() {
           {/* Lead Management submenu */}
           <Route path="leads" element={<LeadEnquiry />} />
           <Route path="deals" element={<Deals />} />
+          <Route path="document-review" element={<DocumentReview />} />
           <Route path="renewal" element={<PageNotFound />} />
           <Route path="sales-reports" element={<PageNotFound />} />
           <Route path="calendar" element={<PageNotFound />} />
