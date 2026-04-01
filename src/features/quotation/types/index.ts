@@ -20,3 +20,29 @@ export interface QuoteRequest {
   bestPremium: string;
   status: "Approved" | "Pending" | "Sent";
 }
+
+
+export interface InsuranceCompany {
+  id: string;
+  name: string;
+  logoUrl: string;
+  planName: string;
+  grossPrice: number;
+  vat: number;
+  total: number;
+}
+
+export interface DataRow {
+  label: string;
+  values: string[];
+}
+
+export interface Section {
+  title: string;
+  rows: DataRow[];
+}
+
+export interface BreadcrumbStep {
+  label: string;
+  href?: string;
+}
