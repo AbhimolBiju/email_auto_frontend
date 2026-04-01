@@ -1,5 +1,5 @@
 import { Heart, Menu, MoreHorizontal, Settings, User } from "lucide-react";
-import type { LeadRecord } from "../types/types";
+import type { LeadRecord } from "../types/type";
 import { LeadTableRow } from "./LeadTableRow";
 import { StageProgressBar } from "./StageBarProgress";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
