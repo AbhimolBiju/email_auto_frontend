@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock, DollarSign } from 'lucide-react';
-import type { Invoice, StatCard } from '../types';
+import type { Invoice, StatCard, Timeframe } from '../types';
 
 export const useBillingData = () => {
   const [activeTab, setActiveTab] = useState<'Invoices' | 'Reconciliation' | 'Reports'>('Invoices');
@@ -49,3 +49,43 @@ export const useBillingData = () => {
     invoices: filteredInvoices,
   };
 };
+
+export const useBillingDashboard = () => {
+  const [activeTab, setActiveTab] = useState<'Invoices' | 'Reconciliation' | 'Reports'>('Reports');
+  const [activeTimeframe, setActiveTimeframe] = useState<Timeframe>('7 days');
+
+  const reports = useMemo(() => [
+    {
+      id: 'revenue',
+      title: 'Revenue Report',
+      metrics: [
+        { label: 'This Month', value: 'AED 245,200' },
+        { label: 'Last Month', value: 'AED 213,400' },
+        { label: 'YTD', value: 'AED 2,456,800' },
+      ],
+    },
+    {
+      id: 'reconciliation',
+      title: 'Reconciliation Report',
+      metrics: [
+        { label: 'Match Rate', value: '87%', colorClass: 'text-[#22c55e]' },
+        { label: 'Total Variance', value: 'AED 600', colorClass: 'text-[#ef4444]' },
+        { label: 'Pending Review', value: '2 items' },
+      ],
+    },
+    {
+      id: 'pending',
+      title: 'Pending Bills Report',
+      metrics: [
+        { label: 'This Month', value: 'AED 2,200' },
+        { label: 'Last Month', value: 'AED 13,400' },
+        { label: 'YTD', value: 'AED 24,800' },
+      ],
+    },
+  ], []);
+
+  return { activeTab, setActiveTab, activeTimeframe, setActiveTimeframe, reports };
+};
+
+
+

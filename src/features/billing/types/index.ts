@@ -16,3 +16,16 @@ export interface StatCard {
   icon: ElementType;
   type: string;
 }
+
+export type Timeframe = '7 days' | '30 days' | '90 days' | 'This Year';
+
+export interface MetricItem {
+  label: string;
+  value: string;
+  colorClass?: string;
+}
+
+export interface ReportCardProps {
+  title: string;
+  metrics: MetricItem[];
+}
