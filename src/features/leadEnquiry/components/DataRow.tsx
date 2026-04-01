@@ -1,10 +1,12 @@
 import { cn } from "@/lib/utils";
 
 interface DataRowProps {
-  label: string;
+  label?: string;
   value: string;
   highlight?: boolean;
   fullWidth?: boolean;
+  isLarge?: boolean;
+  subValue?: string;
 }
 
 const DataRow: React.FC<DataRowProps> = ({
@@ -12,6 +14,8 @@ const DataRow: React.FC<DataRowProps> = ({
   value,
   highlight,
   fullWidth,
+  isLarge,
+  subValue,
 }) => (
   <div
     className={cn(
@@ -19,18 +23,32 @@ const DataRow: React.FC<DataRowProps> = ({
       fullWidth ? "col-span-2" : "col-span-1",
     )}
   >
-    <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wide">
-      {label}
-    </span>
-    <span
-      className={cn(
-        "text-[13px] font-semibold transition-colors",
-        highlight ? "text-[#5D5FEF] underline cursor-pointer" : "text-gray-800",
-        value === "field is empty" && "text-gray-300 italic font-normal",
+    {label && (
+      <span className="text-[12px] text-gray-400 font-medium">{label}</span>
+    )}
+    <div className="flex flex-col">
+      <span
+        className={cn(
+          "font-bold transition-colors leading-tight",
+          isLarge ? "text-[18px] text-black" : "text-[15px]",
+          highlight
+            ? "text-[#3B82F6] underline cursor-pointer"
+            : "text-gray-800",
+          value === "field is empty" && "text-gray-300 font-normal italic",
+        )}
+      >
+        {value}
+      </span>
+      {subValue && (
+        <span
+          className={cn(
+            "text-[15px] font-bold text-[#3B82F6] underline cursor-pointer leading-tight mt-1",
+          )}
+        >
+          {subValue}
+        </span>
       )}
-    >
-      {value}
-    </span>
+    </div>
   </div>
 );
 

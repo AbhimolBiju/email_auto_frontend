@@ -46,9 +46,10 @@ const Stepper: React.FC<StepperProps> = ({
           }}
         />
 
-        {steps.map((step) => {
+        {steps.map((step, index) => {
           const isActive = currentStep === step.id;
           const isCompleted = currentStep > step.id;
+          const isLastStep = index === steps.length - 1;
 
           return (
             <div
@@ -62,6 +63,7 @@ const Stepper: React.FC<StepperProps> = ({
                   isActive={isActive}
                   isCompleted={isCompleted}
                   activeColor={activeColor}
+                  isLastStep={isLastStep}
                 />
               </div>
 
