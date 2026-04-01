@@ -7,6 +7,8 @@ import PageNotFound from "./pages/PageNotFound";
 import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
 import Deals from "./features/deals/pages/Deals";
+import DocumentReview from "./features/documentReview/pages/DocumentReview";
+
 import DealsProgress from "./features/deals/pages/DealsProgress";
 // import GridCard from "./features/workflow/components/GridCard";
 
@@ -20,7 +22,7 @@ function App() {
           <Route path="sales" element={<PageNotFound />} />
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
-          <Route path="projects" element={<PageNotFound />} />
+          <Route path="projects" element={<DocumentReview />} />
           <Route path="tasks" element={<PageNotFound />} />
           <Route path="employees" element={<PageNotFound />} />
           <Route path="attendance" element={<PageNotFound />} />
@@ -31,6 +33,7 @@ function App() {
           {/* Lead Management submenu */}
           <Route path="leads" element={<LeadEnquiry />} />
           <Route path="deals" element={<Deals />} />
+          <Route path="document-review" element={<DocumentReview />} />
           <Route path="renewal" element={<PageNotFound />} />
           <Route path="sales-reports" element={<PageNotFound />} />
           <Route path="calendar" element={<PageNotFound />} />

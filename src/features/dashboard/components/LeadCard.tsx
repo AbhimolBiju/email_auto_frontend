@@ -1,5 +1,5 @@
 import { Heart, MoreHorizontal, User } from "lucide-react";
-import type { LeadRecord } from "../types/types";
+import type { LeadRecord } from "../types/type";
 
 export const LeadCard: React.FC<{ lead: LeadRecord }> = ({ lead }) => {
   return (

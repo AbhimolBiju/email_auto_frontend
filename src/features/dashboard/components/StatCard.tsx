@@ -1,5 +1,5 @@
 import React from "react";
-import type { StatData } from "../types/types";
+import type { StatData } from "../types/type";
 import { TrendingDown, TrendingUp } from "lucide-react";
 
 interface StatCardProps {
