@@ -29,8 +29,9 @@ const Stepper: React.FC<StepperProps> = ({
       <div className="relative flex items-start justify-between min-w-[950px]">
         {/* Background Track */}
         <div
-          className="absolute top-5 h-[3.5px] bg-[#E0E0E0] z-0 transition-all"
+          className="absolute h-[3.5px] bg-[#E0E0E0] z-0 transition-all"
           style={{
+            top: "18px",
             left: `${offsetPercentage}%`,
             right: `${offsetPercentage}%`,
           }}
@@ -38,8 +39,9 @@ const Stepper: React.FC<StepperProps> = ({
 
         {/* Active Progress Fill */}
         <div
-          className="absolute top-5 h-[3.5px] z-0 transition-all duration-500 ease-in-out"
+          className="absolute h-[3.5px] z-0 transition-all duration-500 ease-in-out"
           style={{
+            top: "18px",
             left: `${offsetPercentage}%`,
             width: `${progressWidth}%`,
             backgroundColor: progressColor,

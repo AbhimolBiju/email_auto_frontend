@@ -11,6 +11,8 @@ import DocumentReview from "./features/documentReview/pages/DocumentReview";
 
 import DealsProgress from "./features/deals/pages/DealsProgress";
 // import GridCard from "./features/workflow/components/GridCard";
+import Quotation from "./features/quotation/pages/quotation";
+import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 
 function App() {
   return (
@@ -40,6 +42,7 @@ function App() {
           {/* <Route path="GridCard" element={<GridCard />} /> */}
 
           <Route path="deals-progress" element={<DealsProgress />} />
+          <Route path="quotation" element={<Quotation />} />
         </Route>
       </Routes>
     </BrowserRouter>

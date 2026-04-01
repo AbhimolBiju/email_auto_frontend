@@ -11,12 +11,12 @@ const Deals = () => {
 
   return (
     <div className="w-full h-full overflow-x-auto overflow-y-auto">
-      <div className="bg-[#F0F2F5] p-6 font-sans">
-        <div className="max-w-[1600px] mx-auto space-y-4">
+      <div className="bg-[#F0F2F5] font-sans">
+        <div className="max-w-[1600px] mx-auto px-4 md:px-8 pt-6 pb-0">
           {/* Breadcrumb */}
           <AppBreadcrumb items={breadcrumbs} />
-          <DealComponents />
         </div>
+        <DealComponents />
       </div>
     </div>
   );
