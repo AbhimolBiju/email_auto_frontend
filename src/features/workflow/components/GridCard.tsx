@@ -6,8 +6,12 @@ import { Heart, MoreHorizontal, User } from "lucide-react";
 // import { BRAND_COLOR } from "../constants/GlobalConst";
 
 export const LeadGridCard: React.FC<{ lead: LeadRecord }> = ({ lead }) => (
-  <div className="bg-white rounded-[20px] p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col gap-4">
-    <div className="flex justify-between items-center">
+  // <div className="bg-white rounded-[20px] p-4 s">
+     <div className="bg-white rounded-[20px] p-4 
+                shadow-md transition-all duration-300 
+                hover:shadow-xl hover:-translate-y-1 
+                border border-slate-100 flex flex-col gap-4">
+  <div className="flex justify-between items-center">
       <div className="bg-[#2D336B] text-white px-3 py-1 rounded-full text-[10px] font-bold">
         ID: {lead.id}
       </div>
