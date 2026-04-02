@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { X, CheckCircle2, Star, User } from "lucide-react";
+import { Link } from "react-router-dom";
 
 interface Quote {
   id: string;
@@ -340,9 +341,11 @@ const Comparison: React.FC<ComparisonProps> = ({
               <button className="px-6 py-2 bg-[#6b66e3] text-white font-bold rounded-lg shadow-lg shadow-[#6b66e3]/20 hover:bg-[#5b56d3] transition-all text-[12px]">
                 Proceed to Issuance
               </button>
-              <button className="px-6 py-2 bg-white border border-slate-200 text-slate-600 font-bold rounded-lg hover:bg-slate-50 transition-all text-[12px]">
-                View Detailed Quotes
-              </button>
+              <Link to="/tasks">
+                <button className="px-6 py-2 bg-white border border-slate-200 text-slate-600 font-bold rounded-lg hover:bg-slate-50 transition-all text-[12px]">
+                  View Detailed Quotes
+                </button>
+              </Link>
             </div>
           </div>
 
