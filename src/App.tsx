@@ -12,6 +12,7 @@ import DocumentReview from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
 // import GridCard from "./features/workflow/components/GridCard";
 import Quotation from "./features/quotation/pages/quotation";
+import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 
 function App() {
   return (
@@ -24,7 +25,7 @@ function App() {
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
           <Route path="projects" element={<DocumentReview />} />
-          <Route path="tasks" element={<PageNotFound />} />
+          
           <Route path="employees" element={<PageNotFound />} />
           <Route path="attendance" element={<PageNotFound />} />
           <Route path="reports" element={<PageNotFound />} />
@@ -42,6 +43,7 @@ function App() {
 
           <Route path="deals-progress" element={<DealsProgress />} />
           <Route path="quotations" element={<Quotation />} />
+          <Route path="tasks" element={<ComparisonTablePage />} />
         </Route>
       </Routes>
     </BrowserRouter>
