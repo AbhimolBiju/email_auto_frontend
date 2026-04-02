@@ -1,13 +1,10 @@
-
-
-
 import { ChevronRight, Download, Plus, Search, SlidersHorizontal, Upload } from "lucide-react";
 import { StatusBadge } from "../components/StatusBadge";
-import { SummaryCard } from "../components/SummaryCard";
-import { ReportsView } from "../components/ReportView";
 import { ReconciliationSubTabs } from "../components/ReconciliationSubTabs";
+import { ReportsView } from "../components/ReportView";
+import { SummaryCard } from "../components/SummaryCard";
 import { useBillingData } from "../hooks/useBillingdata";
-
+import { useRef } from "react";
 
 const BillingPage: React.FC = () => {
   const { 
@@ -15,16 +12,38 @@ const BillingPage: React.FC = () => {
     recSubTab, setRecSubTab,
     activeTimeframe, setActiveTimeframe,
     searchQuery, setSearchQuery,
-    isExplorerOpen, setIsExplorerOpen,
     stats, invoices, reconciliationData 
   } = useBillingData();
+
+  // Reference for the hidden file input
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const isReconciliation = activeTab === 'Reconciliation';
   const isReports = activeTab === 'Reports';
 
+  // Handler for file selection
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      console.log("File selected:", file.name);
+      // Logic for processing file would go here
+    }
+  };
+
+  const triggerFileInput = () => {
+    fileInputRef.current?.click();
+  };
+
   return (
     <div className="min-h-screen bg-[#E9EEF5] p-8 font-sans text-slate-700 antialiased">
-      {/* <FileExplorerModal isOpen={isExplorerOpen} onClose={() => setIsExplorerOpen(false)} /> */}
+      {/* Hidden Native File Input */}
+      <input 
+        type="file" 
+        ref={fileInputRef} 
+        onChange={handleFileChange} 
+        className="hidden" 
+        accept=".csv,.xlsx,.xls,.xml,.txt"
+      />
 
       {/* Breadcrumbs */}
       <nav className="flex items-center text-[12px] text-slate-500 mb-6">
@@ -122,7 +141,7 @@ const BillingPage: React.FC = () => {
                   </button>
                   {isReconciliation ? (
                     <button 
-                      onClick={() => setIsExplorerOpen(true)}
+                      onClick={triggerFileInput}
                       className="flex items-center gap-2 bg-white text-slate-700 border border-slate-300 px-4 py-2 rounded-lg text-[13px] font-bold hover:bg-slate-50 shadow-sm transition-all"
                     >
                       <Upload className="w-4 h-4" />
