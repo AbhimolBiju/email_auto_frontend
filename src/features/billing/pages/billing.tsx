@@ -1,42 +1,46 @@
-import {
-  Search,
-  Download,
-  Plus,
-  SlidersHorizontal,
-  ChevronRight,
-} from 'lucide-react';
-import { CardSeparator, SummaryCard, StatusBadge } from '../components/summeryCard';
-import { useBillingData } from '../hooks/data';
 
-const BillingPage = () => {
-  const {
-    activeTab,
-    setActiveTab,
-    activeTimeframe,
-    setActiveTimeframe,
-    searchQuery,
-    setSearchQuery,
-    stats,
-    invoices,
+
+
+import { ChevronRight, Download, Plus, Search, SlidersHorizontal, Upload } from "lucide-react";
+import { StatusBadge } from "../components/StatusBadge";
+import { SummaryCard } from "../components/SummaryCard";
+import { ReportsView } from "../components/ReportView";
+import { ReconciliationSubTabs } from "../components/ReconciliationSubTabs";
+import { useBillingData } from "../hooks/useBillingdata";
+
+
+const BillingPage: React.FC = () => {
+  const { 
+    activeTab, setActiveTab,
+    recSubTab, setRecSubTab,
+    activeTimeframe, setActiveTimeframe,
+    searchQuery, setSearchQuery,
+    isExplorerOpen, setIsExplorerOpen,
+    stats, invoices, reconciliationData 
   } = useBillingData();
+
+  const isReconciliation = activeTab === 'Reconciliation';
+  const isReports = activeTab === 'Reports';
 
   return (
     <div className="min-h-screen bg-[#E9EEF5] p-8 font-sans text-slate-700 antialiased">
+      {/* <FileExplorerModal isOpen={isExplorerOpen} onClose={() => setIsExplorerOpen(false)} /> */}
+
       {/* Breadcrumbs */}
-      <nav className="flex items-center text-[13px] text-slate-500 mb-6" aria-label="Breadcrumb">
-        <span className="hover:text-[#7472CC] cursor-pointer transition-colors">Home</span>
-        <ChevronRight className="w-4 h-4 mx-1" />
+      <nav className="flex items-center text-[12px] text-slate-500 mb-6">
+        <span className="hover:text-[#7472CC] cursor-pointer">Home</span>
+        <ChevronRight className="w-3.5 h-3.5 mx-1" />
         <span className="text-slate-800 font-medium">Billing & Reconciliation</span>
       </nav>
 
       {/* Header */}
       <header className="mb-8">
-        <h1 className="text-2xl font-bold text-[#333333] mb-1 tracking-tight">Billing & Reconciliation</h1>
-        <p className="text-slate-500 text-[14px]">Manage invoices and reconcile with insurer statements</p>
+        <h1 className="text-2xl font-bold text-[#333333] mb-1">Billing & Reconciliation</h1>
+        <p className="text-slate-500 text-[13px]">Manage invoices and reconcile with insurer statements</p>
       </header>
 
-      {/* Navigation & Controls */}
-      <div className="flex flex-wrap items-center gap-6 mb-2.5">
+      {/* Main Tab Switcher */}
+      <div className="flex flex-wrap items-center gap-6 mb-4">
         <div className="flex items-center bg-[#7472CC] p-1.5 rounded-[10px] shadow-sm">
           {(['Invoices', 'Reconciliation', 'Reports'] as const).map((tab) => (
             <button
@@ -44,23 +48,24 @@ const BillingPage = () => {
               onClick={() => setActiveTab(tab)}
               style={{ width: tab === 'Reconciliation' ? '134px' : tab === 'Invoices' ? '110px' : '100px', height: '30px' }}
               className={`flex items-center justify-center text-[13px] font-semibold rounded-[6px] transition-all duration-200 ${
-                activeTab === tab ? 'bg-white text-[#7472CC] shadow-sm' : 'text-white/90 hover:text-white hover:bg-white/10'
+                activeTab === tab ? 'bg-white text-[#7472CC] shadow-sm' : 'text-white/90 hover:bg-white/10'
               }`}
             >
-              {tab}
+              {tab === 'Reports' ? 'Report' : tab}
             </button>
           ))}
         </div>
 
-        <div className="flex gap-2" role="group" aria-label="Timeframe selection">
+        {/* Timeframe selector */}
+        <div className="flex gap-2">
           {['7 days', '30 days', '90 days', 'This Year'].map((time) => (
             <button
               key={time}
               onClick={() => setActiveTimeframe(time)}
-              className={`px-4 py-1.5 rounded-[8px] text-[13px] font-semibold border transition-all duration-200 ${
-                activeTimeframe === time
-                  ? 'bg-[#7472CC] text-white border-[#7472CC] shadow-sm'
-                  : 'bg-white text-[#7472CC] border-slate-200 hover:border-[#7472CC] hover:bg-slate-50'
+              className={`px-4 py-1.5 rounded-[8px] text-[12px] font-semibold border transition-all duration-200 ${
+                activeTimeframe === time 
+                ? 'bg-[#7472CC] text-white border-[#7472CC] shadow-sm' 
+                : 'bg-white text-[#7472CC] border-slate-200 hover:bg-slate-50'
               }`}
             >
               {time}
@@ -69,162 +74,125 @@ const BillingPage = () => {
         </div>
       </div>
 
-      {/* Summary Cards Section */}
-      <div
-        className="flex mb-2.5 items-center"
-        style={{ width: '810px', height: '90px', gap: '0px' }}
-      >
-        {stats.map((stat, idx) => (
-          <div key={`${stat.type}-${idx}`} className="contents">
-            <SummaryCard stat={stat} />
-            {idx < stats.length - 1 && <CardSeparator />}
-          </div>
-        ))}
-      </div>
+      {/* Summary Cards */}
+      {!isReports && (
+        <div className="flex mb-4" style={{ width: '810px', height: '90px', gap: '15px' }}>
+          {stats.map((stat, idx) => <SummaryCard key={idx} stat={stat} />)}
+        </div>
+      )}
 
-      {/* Main Table Content */}
-      <div className="bg-white rounded-[16px] shadow-[0_2px_15px_rgba(0,0,0,0.03)] overflow-hidden border border-slate-100">
-        <div className="p-8">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-[#333333]">Invoices</h2>
-            <div className="text-[14px] text-slate-400 font-medium">{invoices.length} results found</div>
-          </div>
-
-          {/* <div className="flex flex-col md:flex-row md:items-center justify-end gap-4 mb-8">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7472CC]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by ID or customer..."
-                className="w-full pl-12 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[14px] focus:outline-none focus:ring-2 focus:ring-[#7472CC]/20 focus:bg-white transition-all shadow-inner"
-              />
-            </div>
-            <button className="p-2.5 text-[#7472CC] bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors">
-              <SlidersHorizontal className="w-5 h-5" />
-            </button>
-            <button className="flex items-center gap-2 bg-[#7472CC] text-white px-6 py-2.5 rounded-xl text-[14px] font-bold hover:bg-[#6361B5] transition-all hover:shadow-lg active:scale-95">
-              <Plus className="w-4 h-4 stroke-[3px]" />
-              Create Invoice
-            </button>
-          </div> */}
-              {/* <div className="flex flex-col md:flex-row md:items-center justify-end gap-4 mb-8"> */}
-
-            {/* SEARCH BAR - UPDATED TO EXACT SPECIFICATIONS */}
-            {/* <div 
-            //   className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden"
-              style={{ 
-                width: '353px', 
-                height: '34px',
-                opacity: 1,
-                gap: '8px',
-                paddingTop: '12px', // Space/300 approx
-                paddingBottom: '12px', // Space/300 approx
-                paddingLeft: '16px', // Space/400 approx
-                paddingRight: '16px' // Space/400 approx
-              }}
-            >
-              <Search className="w-4 h-4 text-[#7472CC] shrink-0" />
-              <input 
-                type="text" 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search" 
-                className="w-full h-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
-              />
-            </div> */}
-          <div className="relative mb-8 flex flex-col gap-4 md:min-h-[42px] md:justify-center">
-            <div 
-              className="relative mx-auto flex w-full max-w-[353px] items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden shrink-0 md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2"
-              style={{ 
-                width: '353px', 
-                height: '34px',
-                opacity: 1,
-                gap: '8px',
-                paddingTop: '12px', 
-                paddingBottom: '12px', 
-                paddingLeft: '16px', 
-                paddingRight: '16px' 
-              }}
-            >
-              <Search className="w-4 h-4 text-[#7472CC] shrink-0" />
-              <input 
-                type="text" 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search" 
-                className="h-full w-full bg-transparent text-[14px] focus:outline-none placeholder:text-slate-400"
-              />
-            </div>
-
-            <div className="flex items-center gap-3 self-end">
-              <button className="p-2.5 text-[#7472CC] bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-colors">
-                <SlidersHorizontal className="w-5 h-5" />
-              </button>
-              <button className="flex items-center gap-2 bg-[#7472CC] text-white px-6 py-2.5 rounded-xl text-[14px] font-bold hover:bg-[#6361B5] transition-all hover:shadow-lg active:scale-95">
-                <Plus className="w-4 h-4 stroke-[3px]" />
-                Create Invoice
-              </button>
-            </div>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-slate-100">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-[#2E2C6B] text-white">
-                  <th className="p-5 w-12">
-                    <input type="checkbox" className="w-4 h-4 rounded border-white/20 bg-transparent cursor-pointer" />
-                  </th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Invoice-ID</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Policy Number</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Customer</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Premium</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Issue Date</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Due Date</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider">Status</th>
-                  <th className="p-5 font-semibold text-[12px] uppercase tracking-wider text-center">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {invoices.map((inv, idx) => (
-                  <tr key={inv.id} className={`hover:bg-slate-50/80 transition-colors ${idx % 2 !== 0 ? 'bg-slate-50/30' : ''}`}>
-                    <td className="p-5">
-                      <input type="checkbox" className="w-4 h-4 rounded border-slate-300 cursor-pointer" />
-                    </td>
-                    <td className="p-5 text-[14px] font-semibold text-slate-800">{inv.id}</td>
-                    <td className="p-5 text-[14px] text-slate-600 font-medium">{inv.policyNumber}</td>
-                    <td className="p-5 text-[14px] text-slate-600">{inv.customerName}</td>
-                    <td className="p-5 text-[14px] font-bold text-[#2E2C6B]">{inv.premium}</td>
-                    <td className="p-5 text-[14px] text-slate-500">{inv.issueDate}</td>
-                    <td className="p-5 text-[14px] text-slate-500">{inv.dueDate}</td>
-                    <td className="p-5">
-                      <StatusBadge status={inv.status} />
-                    </td>
-                    <td className="p-5">
-                      <div className="flex items-center justify-center gap-3">
-                        <button className="flex items-center gap-2 text-slate-400 hover:text-[#7472CC] transition-colors p-1" title="Download Invoice">
-                          <Download className="w-5 h-5" />
-                        </button>
-                        {inv.status !== 'Paid' && (
-                          <button className="text-[12px] font-bold text-[#7472CC] hover:underline whitespace-nowrap">
-                            Send Reminder
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {invoices.length === 0 && (
-              <div className="p-20 text-center text-slate-400 font-medium">
-                No invoices found matching your criteria.
+      {/* Main Content Area */}
+      {isReports ? (
+        <div className="mt-8">
+          <ReportsView />
+        </div>
+      ) : (
+        <div className="bg-white rounded-[16px] shadow-[0_2px_15px_rgba(0,0,0,0.03)] overflow-hidden border border-slate-100">
+          <div className="p-8">
+            <div className="flex flex-col gap-6">
+              <div>
+                <h2 className="text-xl font-bold text-[#333333] mb-4">
+                  {isReconciliation ? 'Reconciliation Queue' : 'Invoices'}
+                </h2>
+                {isReconciliation && (
+                  <ReconciliationSubTabs active={recSubTab} onChange={setRecSubTab} />
+                )}
               </div>
-            )}
+
+              <div className="flex items-center justify-between gap-4">
+                <div className="text-[13px] text-slate-400 font-medium">5 results found</div>
+
+                <div 
+                  className="relative flex items-center bg-slate-50 border border-slate-200 rounded-full overflow-hidden"
+                  style={{ width: '353px', height: '34px', paddingLeft: '16px', paddingRight: '16px' }}
+                >
+                  <Search className="w-4 h-4 text-[#7472CC] mr-2 shrink-0" />
+                  <input 
+                    type="text" 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search" 
+                    className="w-full bg-transparent text-[13px] focus:outline-none placeholder:text-slate-400"
+                  />
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <button className="p-2 text-[#7472CC] bg-white border border-slate-200 rounded-lg hover:bg-slate-50">
+                    <SlidersHorizontal className="w-4 h-4" />
+                  </button>
+                  {isReconciliation ? (
+                    <button 
+                      onClick={() => setIsExplorerOpen(true)}
+                      className="flex items-center gap-2 bg-white text-slate-700 border border-slate-300 px-4 py-2 rounded-lg text-[13px] font-bold hover:bg-slate-50 shadow-sm transition-all"
+                    >
+                      <Upload className="w-4 h-4" />
+                      Import Insurer Statement
+                    </button>
+                  ) : (
+                    <button className="flex items-center gap-2 bg-[#7472CC] text-white px-5 py-2 rounded-lg text-[13px] font-bold hover:bg-[#6361B5] shadow-md transition-all">
+                      <Plus className="w-4 h-4" />
+                      Create Invoice
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Table */}
+              <div className="overflow-hidden rounded-xl border border-slate-100">
+                <table className="w-full text-left">
+                  <thead>
+                    <tr className="bg-[#2E2C6B] text-white">
+                      {!isReconciliation && <th className="p-4 w-10"><input type="checkbox" className="rounded" /></th>}
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">{isReconciliation ? 'Rec-ID' : 'Invoice-ID'}</th>
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Policy Number</th>
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Customer</th>
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">{isReconciliation ? 'Billed Amount' : 'Premium'}</th>
+                      {isReconciliation && (
+                        <>
+                          <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Insurer Amount</th>
+                          <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Difference</th>
+                        </>
+                      )}
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Due Date</th>
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Status</th>
+                      <th className="p-4 font-semibold text-[11px] uppercase tracking-wider">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {(isReconciliation ? reconciliationData : invoices).map((row: any, idx: number) => (
+                      <tr key={row.id} className={idx % 2 !== 0 ? 'bg-slate-50/50' : ''}>
+                        {!isReconciliation && <td className="p-4"><input type="checkbox" className="rounded" /></td>}
+                        <td className="p-4 text-[13px] font-semibold">{row.id}</td>
+                        <td className="p-4 text-[13px] text-slate-600">{row.policyNumber}</td>
+                        <td className="p-4 text-[13px] text-slate-600">{row.customerName}</td>
+                        <td className="p-4 text-[13px] font-bold text-[#2E2C6B]">{isReconciliation ? row.billedAmount : row.premium}</td>
+                        {isReconciliation && (
+                          <>
+                            <td className="p-4 text-[13px] text-slate-600">{row.insurerAmount}</td>
+                            <td className={`p-4 text-[13px] font-bold ${row.diffType === 'Match' ? 'text-emerald-500' : 'text-rose-400'}`}>
+                              {row.difference}
+                            </td>
+                          </>
+                        )}
+                        <td className="p-4 text-[13px] text-slate-500">{row.dueDate}</td>
+                        <td className="p-4"><StatusBadge status={row.status} /></td>
+                        <td className="p-4">
+                          <div className="flex items-center gap-2">
+                             <Download className="w-4 h-4 text-slate-300 cursor-pointer hover:text-[#7472CC]" />
+                             {isReconciliation && row.status !== 'Matched' && (
+                               <button className="px-2 py-1 text-[10px] font-bold border border-slate-200 rounded hover:bg-slate-50">Resolve</button>
+                             )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

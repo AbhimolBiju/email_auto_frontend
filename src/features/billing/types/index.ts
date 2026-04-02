@@ -1,5 +1,3 @@
-import type { ElementType } from 'react';
-
 export interface Invoice {
   id: string;
   policyNumber: string;
@@ -10,22 +8,20 @@ export interface Invoice {
   status: 'Paid' | 'Pending' | 'Overdue';
 }
 
-export interface StatCard {
-  title: string;
-  value: string;
-  icon: ElementType;
-  type: string;
+export interface ReconciliationItem {
+  id: string;
+  policyNumber: string;
+  customerName: string;
+  billedAmount: string;
+  insurerAmount: string;
+  difference: string;
+  diffType: 'Match' | 'Mismatch';
+  dueDate: string;
+  status: 'Matched' | 'Mismatch' | 'Partial Match';
 }
 
-export type Timeframe = '7 days' | '30 days' | '90 days' | 'This Year';
-
-export interface MetricItem {
-  label: string;
-  value: string;
-  colorClass?: string;
-}
-
-export interface ReportCardProps {
+export interface StatData {
   title: string;
-  metrics: MetricItem[];
+  value: string;
+  type: 'revenue' | 'paid' | 'pending' | 'overdue';
 }

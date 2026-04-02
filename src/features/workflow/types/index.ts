@@ -19,12 +19,9 @@ export interface StatCardProps {
 }
 
 export interface StatData {
-  id: string;
   title: string;
   value: string;
-  trend: number;
-  label: string;
-  icon: React.ElementType;
+  type: 'revenue' | 'paid' | 'pending' | 'overdue';
 }
 
 

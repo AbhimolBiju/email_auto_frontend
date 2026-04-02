@@ -11,7 +11,6 @@ import DealsProgress from "./features/deals/pages/DealsProgress";
 // import GridCard from "./features/workflow/components/GridCard";
  
 import Billing from "./features/billing/pages/billing";
-import Report from "./features/billing/pages/Report";
 
 function App() {
   return (
@@ -27,7 +26,7 @@ function App() {
           <Route path="tasks" element={<PageNotFound />} />
           <Route path="employees" element={<PageNotFound />} />
           <Route path="attendance" element={<PageNotFound />} />
-          <Route path="reports" element={<Report />} />
+          <Route path="billing" element={<Billing />} />
         </Route>
       </Routes>
     </BrowserRouter>
