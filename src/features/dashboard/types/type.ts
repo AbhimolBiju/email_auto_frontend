@@ -6,6 +6,7 @@ export interface StatData {
   label: string;
   icon: React.ElementType;
 }
+
 export interface LeadRecord {
   progress: any;
   id: string;

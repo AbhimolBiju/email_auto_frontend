@@ -7,6 +7,7 @@ interface Props {
   isCompleted: boolean;
   activeColor?: string;
   innerActiveColor?: string;
+  isLastStep?: boolean;
 }
 
 const StepIcon: React.FC<Props> = ({
@@ -15,24 +16,42 @@ const StepIcon: React.FC<Props> = ({
   isCompleted,
   activeColor = "#6B6EF9",
   innerActiveColor = "#6B6EF9",
+  isLastStep = false,
 }) => {
+  const shouldShowTick = isCompleted || (isLastStep && isActive);
+
   return (
     <div
       className={cn(
-        "relative z-10 flex items-center justify-center w-11 h-11 rounded-full border-[1.5px] bg-white transition-all duration-300",
+        "relative z-10 flex items-center justify-center size-9 rounded-full border-[1.5px] bg-white transition-all duration-300",
         isActive ? "shadow-sm" : "border-[#E0E0E0]",
+        (isCompleted && !isActive) || (isLastStep && isActive)
+          ? "border-[#5D5FEF]"
+          : "",
       )}
-      style={{ borderColor: isActive ? activeColor : undefined }}
+      style={{
+        width: "36px",
+        height: "36px",
+        borderColor: isActive
+          ? activeColor
+          : (isCompleted && !isActive) || (isLastStep && isActive)
+            ? "#5D5FEF"
+            : undefined,
+      }}
     >
       <div
         className={cn(
-          "flex items-center justify-center w-9 h-9 rounded-full text-white text-[15px] font-bold transition-all duration-300",
+          "flex items-center justify-center size-6 rounded-full text-white text-[14px] font-bold transition-all duration-300",
           !isActive && isCompleted && "bg-[#6B6EF9]",
           !isActive && !isCompleted && "bg-[#D1D3FE]",
         )}
-        style={{ backgroundColor: isActive ? innerActiveColor : undefined }}
+        style={{
+          width: "24px",
+          height: "24px",
+          backgroundColor: isActive ? innerActiveColor : undefined,
+        }}
       >
-        {isCompleted && !isActive ? <Check size={18} strokeWidth={4} /> : step}
+        {shouldShowTick ? <Check size={16} strokeWidth={4} /> : step}
       </div>
     </div>
   );

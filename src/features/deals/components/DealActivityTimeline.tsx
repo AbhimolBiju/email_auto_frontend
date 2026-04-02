@@ -150,7 +150,7 @@ const DealActivityTimeline: React.FC = () => {
         {/* Separator */}
         <div className="relative py-2 flex justify-center">
           <div className="h-[2px] bg-[#DDE2E8] absolute left-0 right-0 top-1/2 -translate-y-1/2" />
-          <div className="bg-[#ffffff] text-black text-[11px] font-bold px-6 py-2 rounded-full z-10 shadow-md uppercase tracking-widest relative">
+          <div className="bg-[#ffffff] text-black text-[11px] font-bold px-6 py-2 rounded-full z-10 shadow-md tracking-widest relative">
             August 20
           </div>
         </div>
