@@ -67,7 +67,7 @@ const PolicyIssue: React.FC = () => {
                       Math.min(prev + itemsPerPage, filteredData.length),
                     )
                   }
-                  className="inline-flex items-center justify-center rounded-full bg-[#2F318F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#25276f] transition-colors"
+                  className="inline-flex items-center justify-center rounded-full bg-[#F9F9FF] px-5 py-2.5 text-sm font-semibold text-[#6C66D2] shadow-sm hover:bg-[#25276f] hover:text-white transition-colors"
                 >
                   Load more
                 </button>
