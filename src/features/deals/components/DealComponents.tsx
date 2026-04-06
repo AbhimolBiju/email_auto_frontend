@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Grid3x3, List } from "lucide-react";
+import { ChevronLeft, ChevronRight, Grid3x3, List, Search } from "lucide-react";
 import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
 import emailIcon from "../../../assets/email.svg";
@@ -342,31 +342,16 @@ const DealComponents = () => {
       <div className="bg-[#F0F2F5] font-sans">
         <div className="max-w-[1600px] mx-auto px-4 md:px-8 py-4">
           <div className="space-y-6">
-            {/* 1. Breadcrumbs */}
-            {/* <nav className="flex items-center gap-2 text-[13px] text-gray-500 mb-2">
-          {BREADCRUMBS.map((item, idx) => (
-            <React.Fragment key={idx}>
-              <a
-                href={item.href || "#"}
-                className={`${item.href ? "hover:text-[#5D5FEF] transition-colors" : "text-gray-400 cursor-default"}`}
-              >
-                {item.label}
-              </a>
-              {idx < BREADCRUMBS.length - 1 && (
-                <span className="text-gray-300">/</span>
-              )}
-            </React.Fragment>
-          ))}
-        </nav> */}
-
-            {/* 2. Stepper Section */}
+            {/* Stepper Section */}
             <section className="py-6 rounded-2xl bg-white shadow-sm border border-gray-100">
               <div className="flex pl-10 pt-1 items-center">
                 <div className="flex items-center gap-3 group cursor-pointer">
                   <div className="size-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-transform group-active:scale-90">
                     <ChevronLeft size={20} className="text-[#5D5FEF]" />
                   </div>
-                  <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
+                  <span className="text-[#5D5FEF] text-sm font-bold">
+                    &lt;&lt; prev
+                  </span>
                 </div>
               </div>
               <Stepper
@@ -376,59 +361,94 @@ const DealComponents = () => {
               />
             </section>
 
-            {/* 3. Navigation Controls for Cards */}
-            <div className="flex justify-between items-center py-4">
-              {/* Left: Carousel Navigation */}
-              {viewMode === "grid" && (
-                <div className="flex justify-center items-center gap-4 flex-1">
-                  <button
-                    onClick={prev}
-                    disabled={currentIndex === 0}
-                    className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
-                  >
-                    <ChevronLeft className="w-5 h-5 text-indigo-600" />
-                  </button>
+            {/* Deals Section with Cards */}
+            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+              {/* Deals Header Tab */}
+              <div className="mb-4 pb-4 border-b border-gray-100">
+                <h2 className="text-sm font-bold text-indigo-600">Deals</h2>
+              </div>
 
+              {/* Controls Row */}
+              <div className="flex justify-between items-center mb-6 gap-4">
+                {viewMode === "grid" && (
+                  <>
+                    {/* Navigation and Search */}
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={prev}
+                        disabled={currentIndex === 0}
+                        className="flex items-center justify-center p-2 rounded-full border border-indigo-200 bg-white hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                      >
+                        <ChevronLeft className="w-5 h-5 text-indigo-600" />
+                      </button>
+
+                      <button
+                        onClick={next}
+                        disabled={
+                          currentIndex >= MOCK_DATA.length - itemsToShow + 1
+                        }
+                        className="flex items-center justify-center p-2 rounded-full border border-indigo-200 bg-white hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                      >
+                        <ChevronRight className="w-5 h-5 text-indigo-600" />
+                      </button>
+                    </div>
+
+                    {/* Search Input */}
+                    <div className="flex-1 max-w-xs">
+                      <input
+                        type="text"
+                        placeholder="Search"
+                        className="w-full px-4 py-2 rounded-full border border-gray-200 bg-white text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                      />
+                    </div>
+
+                    {/* Pagination */}
+                    <div className="flex items-center gap-2 text-xs text-gray-600">
+                      <span className="font-medium">&lt;&lt; prev</span>
+                      <div className="flex gap-1">
+                        <button className="w-6 h-6 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-xs">
+                          ‹
+                        </button>
+                        <button className="w-6 h-6 rounded-full border border-indigo-600 bg-indigo-600 text-white flex items-center justify-center text-xs font-semibold">
+                          1
+                        </button>
+                        <button className="w-6 h-6 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-xs">
+                          ›
+                        </button>
+                      </div>
+                      <span className="font-medium">next &gt;&gt;</span>
+                    </div>
+                  </>
+                )}
+
+                {/* View Mode Buttons */}
+                <div className="flex gap-2 ml-auto">
                   <button
-                    onClick={next}
-                    disabled={
-                      currentIndex >= MOCK_DATA.length - itemsToShow + 1
-                    }
-                    className="flex flex-col items-center p-2 rounded-full border border-indigo-200 bg-white shadow-sm hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    onClick={() => setViewMode("grid")}
+                    className={`flex items-center justify-center p-2 rounded-lg border transition ${
+                      viewMode === "grid"
+                        ? "border-indigo-600 bg-indigo-50 text-indigo-600"
+                        : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
+                    }`}
+                    title="Grid View"
                   >
-                    <ChevronRight className="w-5 h-5 text-indigo-600" />
+                    <Grid3x3 className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={() => setViewMode("list")}
+                    className={`flex items-center justify-center p-2 rounded-lg border transition ${
+                      viewMode === "list"
+                        ? "border-indigo-600 bg-indigo-50 text-indigo-600"
+                        : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
+                    }`}
+                    title="List View"
+                  >
+                    <List className="w-5 h-5" />
                   </button>
                 </div>
-              )}
-
-              {/* Right: View Toggle Buttons */}
-              <div className="flex justify-end items-center gap-2">
-                <button
-                  onClick={() => setViewMode("grid")}
-                  className={`flex items-center justify-center p-2 rounded-lg border transition ${
-                    viewMode === "grid"
-                      ? "border-indigo-600 bg-indigo-50 text-indigo-600"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
-                  }`}
-                  title="Grid View"
-                >
-                  <Grid3x3 className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => setViewMode("list")}
-                  className={`flex items-center justify-center p-2 rounded-lg border transition ${
-                    viewMode === "list"
-                      ? "border-indigo-600 bg-indigo-50 text-indigo-600"
-                      : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
-                  }`}
-                  title="List View"
-                >
-                  <List className="w-5 h-5" />
-                </button>
               </div>
-            </div>
 
-            {/* 4. Carousel Container or List View */}
+            {/* Carousel Container or List View */}
             {viewMode === "grid" ? (
               <>
                 <div className="w-full overflow-x-auto mb-6 pb-3 no-scrollbar">
@@ -436,7 +456,9 @@ const DealComponents = () => {
                     className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
                     style={{
                       minWidth: `${itemsToShow * (cardWidth + cardGap) - cardGap}px`,
-                      transform: `translateX(-${currentIndex * (cardWidth + cardGap)}px)`,
+                      transform: `translateX(-${
+                        currentIndex * (cardWidth + cardGap)
+                      }px)`,
                     }}
                   >
                     {MOCK_DATA.map((card) => (
@@ -461,52 +483,51 @@ const DealComponents = () => {
             ) : (
               <>
                 {/* List View Table */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mt-2">
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
-                        <tr>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Category
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            ID
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Title
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Value
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Responsible Person
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Source
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Modified Date
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Actions
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-200">
-                        {MOCK_DATA.map((card) => (
-                          <ListViewRow key={card.id} card={card} />
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
+                      <tr>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Category
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          ID
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Title
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Value
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Responsible Person
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Source
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Modified Date
+                        </th>
+                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200">
+                      {MOCK_DATA.map((card) => (
+                        <ListViewRow key={card.id} card={card} />
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
-                  {/* Table Footer */}
-                  <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-xs text-gray-600 font-medium">
-                    Showing {MOCK_DATA.length} deals
-                  </div>
+                {/* Table Footer */}
+                <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-xs text-gray-600 font-medium">
+                  Showing {MOCK_DATA.length} deals
                 </div>
               </>
             )}
+            </section>
           </div>
         </div>
       </div>
