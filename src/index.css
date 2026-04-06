@@ -14,10 +14,59 @@ h1 {
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-primary-blue: #584ff7;
-  --color-primary-blue2: #6c66d2;
+  /*Primary Colors*/
+  --color-primary-blue-1: #584ff7;
+  --color-primary-blue-2: #6c66d2;
+  --color-primary-gray-1: #57585d;
+  --color-primary-dark-gray: #27272a;
   --color-primary-white: #ffffff;
-  --color-mint-500: oklch(0.72 0.11 178);
+
+  /*Secondary Colors*/
+  --color-secondary-blue-01: #2e2e71;
+  --color-secondary-blue-02: #3d388d;
+
+  --color-tertiary-blue-01: #007aff;
+  --color-orange: #e6ab2c;
+  --color-brown: #ac895f;
+
+  /*Background Colors*/
+  --color-bg-primary: #e4e9f1;
+  --color-bg-secondary: #f0eff8;
+  --color-bg-grey-1: #d9d9d9;
+  --color-bg-gray-2: #efeff0;
+  --color-bg-gray-3: #f1f1f2;
+  --color-bg-gray-4: #f1f1f2;
+  --color-bg-gray-5: #f6f8fa;
+
+  /*Semantic colors*/
+  --color-critical: #f9504a;
+  --color-critical-bg: #ffeee6;
+  --color-warning: #ffc852;
+  --color-warning-bg: #fff2e0;
+  --color-good: #42d98b;
+  --color-good-bg: #d9f9e9;
+
+  /*Deal color varients*/
+  --color-deal-1: #42d98b;
+  --color-deal-2: #dd341a;
+  --color-deal-3: #fe4023;
+  --color-deal-4: #f83200;
+  --color-deal-5: #f85700;
+  --color-deal-6: #f87400;
+  --color-deal-7: #f8a900;
+  --color-deal-8: #d2c400;
+  --color-deal-9: #b1c900;
+  --color-deal-10: #66c501;
+  --color-deal-11: #01c51e;
+  --color-deal-12: #049f5e;
+  --color-deal-13: #008080;
+  --color-deal-14: #0197c5;
+  --color-deal-15: #0160c5;
+  --color-deal-16: #013fc5;
+  --color-deal-17: #063dac;
+  --color-deal-18: #0511b2;
+  --color-deal-19: #6d01c5;
+  --color-deal-20: #7b00a7;
 }
 
 @theme inline {
