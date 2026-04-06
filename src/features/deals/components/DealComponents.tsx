@@ -448,85 +448,85 @@ const DealComponents = () => {
                 </div>
               </div>
 
-            {/* Carousel Container or List View */}
-            {viewMode === "grid" ? (
-              <>
-                <div className="w-full overflow-x-auto mb-6 pb-3 no-scrollbar">
-                  <div
-                    className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
-                    style={{
-                      minWidth: `${itemsToShow * (cardWidth + cardGap) - cardGap}px`,
-                      transform: `translateX(-${
-                        currentIndex * (cardWidth + cardGap)
-                      }px)`,
-                    }}
-                  >
-                    {MOCK_DATA.map((card) => (
-                      <div
-                        key={card.id}
-                        className="shrink-0"
-                        style={{ width: `${cardWidth}px` }}
-                      >
-                        <LeadSource card={card} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Paging Info */}
-                <div className="text-center mt-2 mb-2 text-xs text-gray-600">
-                  Showing{" "}
-                  {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
-                  {MOCK_DATA.length} deals (starting at {currentIndex + 1})
-                </div>
-              </>
-            ) : (
-              <>
-                {/* List View Table */}
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
-                      <tr>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Category
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          ID
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Title
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Value
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Responsible Person
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Source
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Modified Date
-                        </th>
-                        <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                          Actions
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-200">
+              {/* Carousel Container or List View */}
+              {viewMode === "grid" ? (
+                <>
+                  <div className="w-full overflow-x-auto mb-6 pb-3 no-scrollbar">
+                    <div
+                      className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
+                      style={{
+                        minWidth: `${itemsToShow * (cardWidth + cardGap) - cardGap}px`,
+                        transform: `translateX(-${
+                          currentIndex * (cardWidth + cardGap)
+                        }px)`,
+                      }}
+                    >
                       {MOCK_DATA.map((card) => (
-                        <ListViewRow key={card.id} card={card} />
+                        <div
+                          key={card.id}
+                          className="shrink-0"
+                          style={{ width: `${cardWidth}px` }}
+                        >
+                          <LeadSource card={card} />
+                        </div>
                       ))}
-                    </tbody>
-                  </table>
-                </div>
+                    </div>
+                  </div>
 
-                {/* Table Footer */}
-                <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-xs text-gray-600 font-medium">
-                  Showing {MOCK_DATA.length} deals
-                </div>
-              </>
-            )}
+                  {/* Paging Info */}
+                  <div className="text-center mt-2 mb-2 text-xs text-gray-600">
+                    Showing{" "}
+                    {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
+                    {MOCK_DATA.length} deals (starting at {currentIndex + 1})
+                  </div>
+                </>
+              ) : (
+                <>
+                  {/* List View Table */}
+                  <div className="overflow-x-auto">
+                    <table className="w-full">
+                      <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
+                        <tr>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Category
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            ID
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Title
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Value
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Responsible Person
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Source
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Modified Date
+                          </th>
+                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
+                            Actions
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-gray-200">
+                        {MOCK_DATA.map((card) => (
+                          <ListViewRow key={card.id} card={card} />
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Table Footer */}
+                  <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-xs text-gray-600 font-medium">
+                    Showing {MOCK_DATA.length} deals
+                  </div>
+                </>
+              )}
             </section>
           </div>
         </div>
