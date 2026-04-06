@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import PolicyHeader from "../components/PolicyHeader";
 import FilterButtons from "../components/FilterButtons";
 import PolicyStatCard from "../components/PolicyStatCard";
@@ -10,6 +10,8 @@ import type { PolicyRecord } from "../types";
 const PolicyIssue: React.FC = () => {
   const [selectedFilter, setSelectedFilter] = useState("7 days");
   const [searchQuery, setSearchQuery] = useState("");
+  const [itemsToShow, setItemsToShow] = useState(3);
+  const itemsPerPage = 3;
 
   const filteredData = policyQueue.filter((item: PolicyRecord) =>
     [item.policyId, item.customer, item.productType, item.insurer, item.method]
@@ -17,6 +19,12 @@ const PolicyIssue: React.FC = () => {
       .toLowerCase()
       .includes(searchQuery.toLowerCase()),
   );
+
+  useEffect(() => {
+    setItemsToShow(itemsPerPage);
+  }, [searchQuery]);
+
+  const visibleData = filteredData.slice(0, itemsToShow);
 
   return (
     <div className="bg-[#E4E9F1] p-4 sm:p-6 lg:p-8">
@@ -49,7 +57,22 @@ const PolicyIssue: React.FC = () => {
               resultCount={filteredData.length}
               onSearch={setSearchQuery}
             />
-            <PolicyTable data={filteredData} />
+            <PolicyTable data={visibleData} />
+            {itemsToShow < filteredData.length && (
+              <div className="mt-4 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setItemsToShow((prev) =>
+                      Math.min(prev + itemsPerPage, filteredData.length),
+                    )
+                  }
+                  className="inline-flex items-center justify-center rounded-full bg-[#2F318F] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#25276f] transition-colors"
+                >
+                  Load more
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
