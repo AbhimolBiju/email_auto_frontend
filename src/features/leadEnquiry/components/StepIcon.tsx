@@ -18,12 +18,12 @@ const StepIcon: React.FC<Props> = ({
   innerActiveColor = "#6B6EF9",
   isLastStep = false,
 }) => {
-  const showCheckmark = (isCompleted && !isActive) || (isLastStep && isActive);
+  const shouldShowTick = isCompleted || (isLastStep && isActive);
 
   return (
     <div
       className={cn(
-        "relative z-10 flex items-center justify-center rounded-full border-[1.5px] bg-white transition-all duration-300",
+        "relative z-10 flex items-center justify-center size-9 rounded-full border-[1.5px] bg-white transition-all duration-300",
         isActive ? "shadow-sm" : "border-[#E0E0E0]",
         (isCompleted && !isActive) || (isLastStep && isActive)
           ? "border-[#5D5FEF]"
@@ -41,13 +41,9 @@ const StepIcon: React.FC<Props> = ({
     >
       <div
         className={cn(
-          "flex items-center justify-center rounded-full text-white text-[14px] font-bold transition-all duration-300",
-          (!isActive && isCompleted) || (isLastStep && isActive)
-            ? "bg-[#6B6EF9]"
-            : "",
-          (!isActive && !isCompleted) || (isLastStep && !isActive)
-            ? "bg-[#D1D3FE]"
-            : "",
+          "flex items-center justify-center size-6 rounded-full text-white text-[14px] font-bold transition-all duration-300",
+          !isActive && isCompleted && "bg-[#6B6EF9]",
+          !isActive && !isCompleted && "bg-[#D1D3FE]",
         )}
         style={{
           width: "24px",
@@ -55,7 +51,7 @@ const StepIcon: React.FC<Props> = ({
           backgroundColor: isActive ? innerActiveColor : undefined,
         }}
       >
-        {showCheckmark ? <Check size={18} strokeWidth={4} /> : step}
+        {shouldShowTick ? <Check size={16} strokeWidth={4} /> : step}
       </div>
     </div>
   );

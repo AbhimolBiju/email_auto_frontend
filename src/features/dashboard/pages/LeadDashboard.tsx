@@ -46,9 +46,6 @@ export const LeadDashboard: React.FC = () => {
             <span className="font-bold text-sm border-b-2 pb-3 cursor-pointer text-[#584FF7] border-[#584FF7]">
               Leads
             </span>
-            <span className="text-slate-400 font-semibold text-sm pb-3 cursor-pointer">
-              Tasks
-            </span>
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between mt-6 gap-6">

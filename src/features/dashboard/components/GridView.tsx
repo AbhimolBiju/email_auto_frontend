@@ -1,4 +1,4 @@
-import type { LeadRecord } from "../types/types";
+import type { LeadRecord } from "../types/type";
 import { LeadGridCard } from "./GridCard";
 
 export const GridView: React.FC<{ leads: LeadRecord[] }> = ({ leads }) => (

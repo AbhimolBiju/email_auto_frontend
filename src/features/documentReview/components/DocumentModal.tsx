@@ -1,0 +1,152 @@
+import {
+  Download,
+  FileCheck,
+  FileText,
+  FileX,
+  Maximize2,
+  RefreshCcw,
+} from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import type { DocumentModalProps } from "../types/types";
+import ConfidenceBadge from "./ConfidenceBadge";
+import { Button } from "@/components/ui/button";
+
+export const DocumentModal: React.FC<DocumentModalProps> = ({
+  document,
+  onClose,
+}) => {
+  if (!document) return null;
+
+  return (
+    <Dialog open={!!document} onOpenChange={(open) => !open && onClose()}>
+      {/* Main Container: rounded-xl = 12px 
+        Applied to DialogContent and internal elements for consistency
+      */}
+      <DialogContent className="sm:max-w-[850px] p-0 overflow-hidden gap-0 rounded-xl border-none shadow-2xl">
+        {/* Header Section */}
+        <DialogHeader className="px-6 py-4 border-b border-slate-100 flex-shrink-0 flex flex-row items-center justify-between space-y-0">
+          <DialogTitle className="text-[15px] sm:text-[16px] font-bold text-slate-800">
+            Document Details - {document.id}
+          </DialogTitle>
+        </DialogHeader>
+
+        {/* Main Body Section */}
+        <div className="flex flex-col md:flex-row flex-1 overflow-y-auto md:overflow-hidden p-4 sm:p-6 gap-6 md:h-[516px]">
+          {/* Left Side: Document Preview Area */}
+          <div className="flex-1 flex flex-col gap-4 min-h-[300px] md:min-h-0">
+            <div className="flex-1 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden flex flex-col p-4">
+              <div className="w-full flex-1 border-2 border-dashed border-slate-200 rounded-lg flex flex-col items-center justify-center text-slate-300 opacity-60">
+                <FileText className="w-10 h-10 mb-2" />
+                <span className="text-[10px] font-bold tracking-widest uppercase">
+                  PREVIEW UNAVAILABLE
+                </span>
+              </div>
+            </div>
+
+            {/* Preview Action Buttons */}
+            <div className="grid grid-cols-2 sm:flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+              >
+                <Download className="w-3.5 h-3.5" /> Download
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+              >
+                <Maximize2 className="w-3.5 h-3.5" /> Full View
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="col-span-2 sm:flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 whitespace-nowrap rounded-xl"
+              >
+                <RefreshCcw className="w-3.5 h-3.5" /> Re-Upload
+              </Button>
+            </div>
+          </div>
+
+          {/* Right Side: Data Panels */}
+          <div className="w-full md:w-[300px] flex flex-col gap-5 md:overflow-y-auto md:pr-2">
+            <section>
+              <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                Document Information
+              </h3>
+              <div className="bg-slate-50 rounded-xl p-4 space-y-2.5">
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">Lead ID:</span>
+                  <span className="text-slate-700 font-bold">
+                    {document.leadId}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">Customer:</span>
+                  <span className="text-slate-700 font-bold truncate ml-2 text-right">
+                    {document.name}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">OCR Confidence:</span>
+                  <ConfidenceBadge score={document.confidence} />
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                Extracted Data
+              </h3>
+              <div className="bg-slate-50 rounded-xl p-4 space-y-3">
+                <div className="space-y-0.5">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    Licence Number
+                  </span>
+                  <p className="text-[12px] text-slate-700 font-bold">
+                    TL-123456
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    Company Name
+                  </span>
+                  <p className="text-[12px] text-slate-700 font-bold">
+                    Tech Solutions LLC
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase">
+                    Expiry Date
+                  </span>
+                  <p className="text-[12px] text-slate-700 font-bold">
+                    2025-06-15
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Sticky/Bottom Footer Actions */}
+            <div className="mt-auto pt-4 flex gap-3 border-t border-slate-100 md:border-t-0">
+              <Button className="flex-1 py-6 bg-[#584FF7] hover:bg-[#473ecf] text-white rounded-xl text-[13px] font-bold shadow-md gap-1.5">
+                <FileCheck className="w-4 h-4" /> Approve
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 py-6 border-slate-200 text-slate-600 rounded-xl text-[13px] font-bold hover:bg-slate-50 gap-1.5"
+              >
+                <FileX className="w-4 h-4" /> Reject
+              </Button>
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};

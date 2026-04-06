@@ -1,0 +1,92 @@
+import { FileText, CheckCircle, Clock, RefreshCcw } from "lucide-react";
+import type { PolicyRecord, PolicyStat } from "../types";
+
+export const policyStats: PolicyStat[] = [
+  {
+    id: "total",
+    title: "Total Policies",
+    value: 6,
+    icon: FileText,
+  },
+  {
+    id: "active",
+    title: "Active",
+    value: 6,
+    icon: CheckCircle,
+  },
+  {
+    id: "pendingPayment",
+    title: "Pending Payment",
+    value: 4,
+    icon: Clock,
+  },
+  {
+    id: "processing",
+    title: "Processing",
+    value: 2,
+    icon: RefreshCcw,
+  },
+];
+
+export const policyQueue: PolicyRecord[] = [
+  {
+    id: "1",
+    policyId: "POL-001 MED-2024-12345",
+    customer: "Fatima Ali",
+    productType: "Individual Medical",
+    insurer: "Al Wathba NIC",
+    premium: "AED 3,800",
+    issueDate: "2024-11-22",
+    paymentStatus: "Paid",
+    status: "Active",
+    method: "API",
+  },
+  {
+    id: "2",
+    policyId: "POL-003 GRP-2024-11111",
+    customer: "Sara Ahmed",
+    productType: "Individual Motor",
+    insurer: "Sukoon",
+    premium: "AED 2,400",
+    issueDate: "2024-11-22",
+    paymentStatus: "Pending",
+    status: "Payment Pending",
+    method: "API",
+  },
+  {
+    id: "3",
+    policyId: "POL-005 MED-2024-12345",
+    customer: "Ali Hassan",
+    productType: "Trade License",
+    insurer: "RAK",
+    premium: "AED 78,000",
+    issueDate: "2024-11-22",
+    paymentStatus: "Pending",
+    status: "Issued",
+    method: "API",
+  },
+  {
+    id: "4",
+    policyId: "POL-006 MED-2024-12346",
+    customer: "Ali Hassan",
+    productType: "Trade License",
+    insurer: "Al Wathba NIC",
+    premium: "AED 78,000",
+    issueDate: "2024-11-22",
+    paymentStatus: "Pending",
+    status: "Email-Flow",
+    method: "Email",
+  },
+  {
+    id: "5",
+    policyId: "POL-007 MED-2024-12347",
+    customer: "Mohammed Khalid",
+    productType: "Individual Motor",
+    insurer: "GIG Gulf",
+    premium: "AED 4,200",
+    issueDate: "2024-11-22",
+    paymentStatus: "Paid",
+    status: "Active",
+    method: "API",
+  },
+];

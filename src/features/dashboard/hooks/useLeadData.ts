@@ -10,7 +10,7 @@ import {
   Briefcase
 } from 'lucide-react';
 import { useMemo } from "react";
-import type { LeadRecord, StatData } from "../types/types";
+import type { LeadRecord, StatData } from "../types/type";
 
 export const useLeadData = () => {
   const stats = useMemo((): StatData[] => [
