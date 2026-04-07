@@ -1,6 +1,7 @@
 import React from "react";
 import type { PolicyRecord } from "../types";
-import { Eye, Download, MoreHorizontal } from "lucide-react";
+import { Eye, Download } from "lucide-react";
+import ActionMenuIcon from "@/assets/icons/ActionMenuIcon";
 
 interface PolicyTableProps {
   data: PolicyRecord[];
@@ -122,7 +123,7 @@ export const PolicyTable: React.FC<PolicyTableProps> = ({ data }) => {
               <td className="px-4 py-3 text-slate-600 text-xs">{row.method}</td>
               <td className="px-4 py-3">
                 <button className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">
-                  <MoreHorizontal size={16} />
+                  <ActionMenuIcon size={16} />
                 </button>
               </td>
             </tr>

@@ -1,4 +1,4 @@
-import { FileText, CheckCircle, Clock, RefreshCcw } from "lucide-react";
+import PolicyIcon from "@/assets/icons/PolicyIcon";
 import type { PolicyRecord, PolicyStat } from "../types";
 
 export const policyStats: PolicyStat[] = [
@@ -6,25 +6,25 @@ export const policyStats: PolicyStat[] = [
     id: "total",
     title: "Total Policies",
     value: 6,
-    icon: FileText,
+    icon: PolicyIcon,
   },
   {
     id: "active",
     title: "Active",
     value: 6,
-    icon: CheckCircle,
+    icon: PolicyIcon,
   },
   {
     id: "pendingPayment",
     title: "Pending Payment",
     value: 4,
-    icon: Clock,
+    icon: PolicyIcon,
   },
   {
     id: "processing",
     title: "Processing",
     value: 2,
-    icon: RefreshCcw,
+    icon: PolicyIcon,
   },
 ];
 
