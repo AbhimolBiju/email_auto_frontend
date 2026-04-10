@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Grid3x3, List, Search } from "lucide-react";
 import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
@@ -379,7 +379,9 @@ const DealComponents = () => {
                   <div className="size-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-transform group-active:scale-90">
                     <ChevronLeft size={20} className="text-[#5D5FEF]" />
                   </div>
-                  <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
+                  <span className="text-[#5D5FEF] text-sm font-bold">
+                    &lt;&lt; prev
+                  </span>
                 </div>
               </div>
               <Stepper

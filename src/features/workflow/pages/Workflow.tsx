@@ -2,8 +2,8 @@
 // import { StatusBadge } from "../components/StatusBadge";
 // import { MOCK_DATA } from "../constants/data";
 // import StatCard from "../components/StatCard";
-import { useMemo, useState } from "react";
-import { History, Plus } from 'lucide-react';
+import { useState } from "react";
+import { History } from 'lucide-react';
 // import { Search } from "lucide-react";
 // import { FileSearch } from "lucide-react";
 import {
@@ -11,6 +11,7 @@ import {
   ChevronRight,
   ChevronDown,
   ClipboardCheck,
+  MoreHorizontal,
   Clock,
   CreditCard,
   FileSearch,
@@ -31,15 +32,13 @@ import {
 // import React, { useState } from "react";
 
 import { WorkflowSidebar } from "../components/WorkFlowSidebar";
+// import { CardSeparator } from "../components/SummaryCard";
 
 // import { Bell, CheckCircle, CheckCircle2, ChevronRight, ClipboardCheck, Clock, CreditCard, FileSearch, FileText, FileUp, Filter, Grid, Heart, LinkIcon, List, Menu, MoreHorizontal, Search, Settings, ShieldAlert, SlidersHorizontal, User, UserCheck, Users, XCircle } from "lucide-react";
 import { FilterSelect } from "../components/FilterSelect";
 import { SummaryCard } from "../components/SummaryCard";
 import { WorkflowStep } from "../components/WorkflowStep";
-// import filter from "react-icons/fa/filter";
- import { LeadGridCard } from "../components/GridCard";
-import { useLeadData } from "../hooks/useLeadData";
-import { ListView } from "@/features/dashboard/components/ListView";
+import React from "react";
  
 type TableRowData = {
   id: string;
@@ -55,6 +54,7 @@ export function Workflow() {
   const [activeTab, setActiveTab] = useState("7 days");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [visibleRows, setVisibleRows] = useState(10);
+  const [visibleGridCards, setVisibleGridCards] = useState(6);
   const [sidebarState, setSidebarState] = useState({
     isOpen: false,
     leadName: "",
@@ -86,6 +86,9 @@ export function Workflow() {
       colorClass: { bg: "bg-[#f0fdf4]", text: "text-[#22c55e]" },
     },
   ];
+
+
+
 
   const workflowStages = [
     { id: 1, label: "Leads", icon: Users, count: 2 },
@@ -131,36 +134,6 @@ export function Workflow() {
   ].slice(0, 10);
   const tabs = ["7 days", "30 days", "90 days", "This Year"];
 
-  const mappedLeads = useMemo(() => {
-    return tableData.map(lead => ({
-      ...lead,
-      progress: lead.stage.progress,
-      stage: lead.stage.label,
-      stageIndex: Math.floor(lead.stage.progress / 20),
-      sourceUrl: lead.leadSource.url,
-      leadSource: lead.leadSource.title,
-    }));
-  }, [tableData]);
-
-  // ✅ 3. THEN use mappedLeads
-  // const visibleLeads = useMemo(
-  //   () => mappedLeads.slice(0, visibleCount),
-  //   [mappedLeads, visibleCount]
-  // );
-
-  // const hasMore = visibleCount < mappedLeads.length;
-
-
-  const stages = [
-    { id: 1, label: "Leads", icon: Users, count: 2 },
-    { id: 2, label: "Documents", icon: FileSearch, count: 6 },
-    { id: 3, label: "Quotation", icon: FileText, count: 4 },
-    { id: 4, label: "Acceptance", icon: UserCheck, count: 1 },
-    { id: 5, label: "Issuance", icon: FileUp, count: 0 },
-    { id: 6, label: "Billing", icon: CreditCard, count: 4 },
-    { id: 7, label: "Claims", icon: ShieldAlert, count: 8 },
-  ];
-
   const openSidebar = (firstName: string) => {
     setSidebarState({ isOpen: true, leadName: firstName });
   };
@@ -169,8 +142,30 @@ export function Workflow() {
     setSidebarState((prev) => ({ ...prev, isOpen: false }));
   };
 
+  function setActiveHistoryId(arg0: any): void {
+    throw new Error("Function not implemented.");
+  }
+
   return (
-    <div className="bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100">
+     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div className="bg-[#f1f2f6] p-6 md:p-10 font-sans selection:bg-indigo-100" style={{
+      marginRight: sidebarState.isOpen ? '220px' : '0px',
+      transition: 'margin-right 0.5s ease-in-out'
+    }}>
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="flex items-center gap-2 text-[11px] font-medium text-slate-500 mb-2">
           <span>Home</span>
@@ -226,13 +221,13 @@ export function Workflow() {
               >
                 <FilterSelect
                   label="Select Department"
-                  options={["Motor", "Medical", "Travel"]}
+                  options={["All","Motor", "Medical", "Travel"]}
                   paddingRight={"10px"}
                   width="160px"
                 />
                 <FilterSelect
                   label="Select Priority"
-                  options={["High", "Medium", "Low"]}
+                  options={["All","High", "Medium", "Low"]}
                   width="109px"
                   paddingRight="14px"
                 />
@@ -266,7 +261,8 @@ export function Workflow() {
           </div>
         </div>
 
-        <div className="flex items-center bg-re justify-between pt-4">
+        {/* Search Bar and View Toggle Section */}
+          <div className="flex items-center bg-re justify-between pt-4">
           <div className="text-slate-500 text-[13px] font-bold">
             10 results found
           </div>
@@ -305,10 +301,186 @@ export function Workflow() {
           </div>
         </div>
 
-        {/* Main Table */}
-        <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[1100px]">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {/* <div className="flex items-center justify-between pt-6 pb-4 bg-white rounded-xl border border-slate-100 px-8 py-6 mb-6">
+          <div className="text-slate-500 text-[13px] font-bold">10 results found</div>
+          <div className="flex items-center gap-4 flex-1 max-w-[600px] justify-center">
+            <div className="relative w-full max-w-[400px]">
+              <Search
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-[#6366f1]"
+                size={18}
+              />
+              <input
+                type="text"
+                placeholder="Search"
+                className="w-full pl-12 pr-4 py-2 bg-white border border-slate-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#6366f1]/10 shadow-sm"
+              />
+            </div>
+            <div className="flex items-center gap-1 text-slate-500 text-sm font-bold cursor-pointer whitespace-nowrap">
+              Leads <ChevronDown size={16} className="text-[#6366f1]" />
+            </div>
+          </div>
+          <div className="flex items-center gap-4 text-slate-400">
+            <SlidersHorizontal
+              size={20}
+              className="text-[#6366f1] cursor-pointer"
+            />
+            <div className="w-px h-6 bg-slate-200 mx-1" />
+            <List
+              size={22}
+              className={viewMode === "list" ? "text-[#6366f1]" : ""}
+              onClick={() => setViewMode("list")}
+            />
+            <LayoutGrid
+              size={22}
+              className={viewMode === "grid" ? "text-[#6366f1]" : ""}
+              onClick={() => setViewMode("grid")}
+            />
+          </div>
+        </div>
+ */}
+
+        {/* Grid View */}
+        {viewMode === "grid" && (
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden mt-6">
+            <div className="p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {tableData.slice(0, visibleGridCards).map((row, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm hover:shadow-md transition-shadow"
+                  >
+                    {/* Header with ID and Actions */}
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="inline-flex items-center gap-2 bg-indigo-900 text-white px-2.5 py-1 rounded-md text-[11px] font-bold">
+                        <span>ID: {row.id}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-slate-300">
+                        <Heart
+                          size={18}
+                          className="cursor-pointer hover:text-rose-500 transition-colors"
+                        />
+                        <button className="p-0 hover:text-slate-600 transition-colors">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="1" />
+                            <circle cx="19" cy="12" r="1" />
+                            <circle cx="5" cy="12" r="1" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* First Name */}
+                    <div className="mb-3">
+                      <h3 className="text-[15px] font-bold text-slate-800">
+                        {row.firstName}
+                      </h3>
+                    </div>
+
+                    {/* Dates and Phone */}
+                    <div className="space-y-2 mb-4 text-[12px] text-slate-600">
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Start Date</span>
+                        <span>{row.startDate}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Modified</span>
+                        <span>{row.modified}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-semibold">Phone</span>
+                        <span className="text-indigo-600 font-semibold">
+                          {row.phone}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Lead Source */}
+                    <div className="mb-4 pb-4 border-b border-slate-200">
+                      <div className="text-[11px] font-semibold text-slate-500 mb-1">
+                        Lead Source
+                      </div>
+                      <div className="text-[#007AFF] hover:underline cursor-pointer text-[12px] font-semibold leading-snug">
+                        {row.leadSource.title}
+                      </div>
+                      <div className="text-slate-400 text-[10px] mt-1">
+                        {row.leadSource.url}
+                      </div>
+                    </div>
+
+                    {/* Responsible */}
+                    <div className="mb-4">
+                      <div className="flex items-center gap-2">
+                        <div className="p-1.5 bg-indigo-50 rounded-full text-indigo-500 flex-shrink-0">
+                          <Users size={12} />
+                        </div>
+                        <div>
+                          <div className="text-[10px] text-slate-500 font-semibold">
+                            Responsible
+                          </div>
+                          <div className="text-[12px] font-semibold text-slate-700">
+                            {row.responsible}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Stage Progress */}
+                    <div>
+                      <div className="text-[10px] font-semibold text-slate-500 mb-2">
+                        Stage
+                      </div>
+                      <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-1">
+                        <div
+                          className={`h-full ${row.stage.color}`}
+                          style={{ width: `${row.stage.progress}%` }}
+                        />
+                      </div>
+                      <div className="text-[10px] text-slate-500 font-bold uppercase">
+                        {row.stage.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Load More Button for Grid */}
+              {visibleGridCards < tableData.length && (
+                <div className="mt-8 flex justify-center">
+                  <button
+                    onClick={() => setVisibleGridCards((v) => v + 6)}
+                    className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
+                  >
+                    <span>Load More</span>
+                    <ChevronDown className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* MainTable - Only for List View */}
+        {viewMode === "list" && 
+        <div className="space-y-6">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr className="bg-[#2e346b] text-white text-[11px] font-bold uppercase tracking-wider">
                   <th className="px-6 py-4 text-center w-12">
@@ -408,12 +580,17 @@ export function Workflow() {
 
                         {/* History Icon with Pop-up Message */}
                         <div className="relative group/tooltip">
-                          <button
+                          { <button
                             onClick={() => openSidebar(row.firstName)}
                             className="p-1 text-slate-300 hover:text-indigo-600 transition-colors"
                           >
                             <History size={18} />
-                          </button>
+                          </button> }
+
+
+
+                             {/* --- CRITICAL INTERACTION POINT --- */}
+                   
 
                           {/* Modern Pop-up Tooltip */}
                           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover/tooltip:block z-[50]">
@@ -429,20 +606,24 @@ export function Workflow() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
-        </div>
-        )}
 
-      <div className="mt-12 flex justify-center pb-4">
-        <button
-          onClick={() => setVisibleRows((v) => v + 5)}
-          className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
-        >
-          <span>Load More</span>
-          <ChevronDown className="w-5 h-5" />
-        </button>
-      </div>
+          {/* Load More Button for List View */}
+          {visibleRows < tableData.length && (
+            <div className="flex justify-center pb-4">
+              <button
+                onClick={() => setVisibleRows((v) => v + 5)}
+                className="flex items-center gap-3 px-12 py-4 border-2 border-slate-100 rounded-2xl text-[15px] font-extrabold text-[#5c67f2] bg-white hover:bg-[#5c67f2] hover:text-white transition-all duration-300"
+              >
+                <span>Load More</span>
+                <ChevronDown className="w-5 h-5" />
+              </button>
+            </div>
+          )}
+        </div>
+        }
 
       {/* Connected Sidebar */}
       <WorkflowSidebar
@@ -479,6 +660,10 @@ export function Workflow() {
           animation: fadeIn 0.2s ease-out forwards;
         }
       `}</style>
+
+
+      
+      </div>
     </div>
   );
 }

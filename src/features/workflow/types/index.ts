@@ -19,12 +19,9 @@ export interface StatCardProps {
 }
 
 export interface StatData {
-  id: string;
   title: string;
   value: string;
-  trend: number;
-  label: string;
-  icon: React.ElementType;
+  type: 'revenue' | 'paid' | 'pending' | 'overdue';
 }
 
 
@@ -115,3 +112,30 @@ export interface LeadRecord{
   stage: string;
 
 }
+
+
+// export interface StatData {
+//   id: string;
+//   title: string;
+//   value: string;
+//   trend: number;
+//   label: string;
+//   icon: React.ElementType;
+// }
+
+// export interface Invoice {
+//   id: string;
+//   policyNumber: string;
+//   customerName: string;
+//   premium: string;
+//   issueDate: string;
+//   dueDate: string;
+//   status: 'Paid' | 'Pending' | 'Overdue';
+// }
+
+// export interface StatCard {
+//   title: string;
+//   value: string;
+//   icon: ElementType;
+//   type: string;
+// }

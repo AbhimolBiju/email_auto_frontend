@@ -48,7 +48,7 @@ export const NAVIGATION_ITEMS: NavItem[] = [
   { title: "Email", icon: Mail, href: "#" },
   { title: "Document Review", icon: Search, href: "/document-review" },
   { title: "Quotations", icon: FileSignature, href: "/quotations" },
-  { title: "Policy Issuance", icon: FileText, href: "/policy#" },
+  { title: "Policy Issuance", icon: FileText, href: "/policy" },
   { title: "Billing & Reconciliation", icon: Coins, href: "/billing" },
   { title: "Claims Management", icon: ShieldCheck, href: "#" },
   { title: "Workflow Tasks", icon: Workflow, href: "#" },
