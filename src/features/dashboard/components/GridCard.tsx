@@ -1,7 +1,6 @@
 import { Heart, MoreHorizontal, User } from "lucide-react";
-import type { LeadRecord } from "../types/types";
 import { StageProgressBar } from "./StageBarProgress";
-// import { BRAND_COLOR } from "../constants/GlobalConst";
+import type { LeadRecord } from "../types/type";
 
 export const LeadGridCard: React.FC<{ lead: LeadRecord }> = ({ lead }) => (
   <div className="bg-white rounded-[20px] p-4 shadow-[0_4px_16px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col gap-4">
@@ -73,7 +72,7 @@ export const LeadGridCard: React.FC<{ lead: LeadRecord }> = ({ lead }) => (
         </div>
       </div>
 
-      <div className="flex flex-col items-end gap-1.5 w-[120px]">
+      <div className="flex flex-col items-end gap-1.5 w-30">
         <StageProgressBar stageIndex={lead.stageIndex} />
         <span className="text-[9px] text-slate-400 font-bold uppercase tracking-tight text-right w-full truncate">
           {lead.stage}
