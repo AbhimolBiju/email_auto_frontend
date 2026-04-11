@@ -6,6 +6,7 @@ import PageNotFound from "./pages/PageNotFound";
 
 import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
 import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
+import GmDashboard from "./features/dashboard/pages/GmDashboard";
 import Deals from "./features/deals/pages/Deals";
 import DocumentReview from "./features/documentReview/pages/DocumentReview";
 
@@ -28,6 +29,7 @@ function App() {
           <Route path="invoices" element={<PageNotFound />} />
           <Route path="payments" element={<PageNotFound />} />
           <Route path="projects" element={<DocumentReview />} />
+          <Route path="gm-dashboard" element={<GmDashboard />} />
 
           <Route path="employees" element={<PageNotFound />} />
           <Route path="attendance" element={<PageNotFound />} />
