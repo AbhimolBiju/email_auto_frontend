@@ -289,7 +289,7 @@ const GmDashboard: FC = () => {
   } as const;
 
   return (
-    <div className="bg-[#F8FAFC] px-4 py-6 sm:px-8 sm:py-8">
+    <div className="bg-[#F8FAFC] px-4 py-6 sm:px-6 lg:px-8 sm:py-8">
       <div className="mx-auto max-w-[1440px] space-y-8">
         <div className="rounded-[32px] bg-[#f7f8fa]">
           <div className="flex flex-col gap-3">
@@ -318,13 +318,13 @@ const GmDashboard: FC = () => {
           </div>
         </div>
 
-        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-8">
+        <div className="grid gap-4 grid-cols-2 md:grid-cols-4 xl:grid-cols-8">
           {stats.map((stat) => (
             <StatCard key={stat.id} data={stat} />
           ))}
         </div>
 
-        <div className="grid gap-6 xl:grid-cols-2">
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2">
           <section className="rounded-[32px] border border-slate-200 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -343,7 +343,7 @@ const GmDashboard: FC = () => {
 
             <div className="mt-8 grid gap-6 sm:grid-cols-[minmax(0,1fr)_260px]">
               <div className="rounded-[28px] border border-slate-100 bg-[#f8fafc] p-6">
-                <div className="relative h-[320px] w-full">
+                <div className="relative h-[240px] sm:h-[320px] w-full">
                   <Doughnut data={productMixData} options={productMixOptions} />
                 </div>
               </div>
@@ -403,7 +403,7 @@ const GmDashboard: FC = () => {
             </div>
 
             <div className="mt-8 rounded-[28px] border border-slate-100 bg-[#F8FAFC] p-5">
-              <div className="relative h-[360px] w-full">
+              <div className="relative h-[260px] sm:h-[360px] w-full">
                 <Bar data={salesTrendData} options={salesTrendOptions} />
               </div>
               <div className="mt-4 text-center text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
@@ -428,13 +428,16 @@ const GmDashboard: FC = () => {
             </div>
 
             <div className="mt-8 rounded-[28px] border border-slate-100 bg-[#F8FAFC] p-5">
-              <div className="h-64 rounded-[28px] bg-white p-5 shadow-sm">
+              <div className="h-[220px] rounded-[28px] bg-white p-5 shadow-sm md:h-64">
                 <Line data={funnelData} options={funnelOptions} />
               </div>
 
-              <div className="mt-6 grid grid-cols-5 gap-4 text-center text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
+              <div className="mt-6 grid grid-cols-2 gap-2 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 sm:grid-cols-5">
                 {funnelStages.map((item) => (
-                  <div key={item} className="rounded-3xl bg-slate-50 px-3 py-3">
+                  <div
+                    key={item}
+                    className="rounded-3xl bg-slate-50 px-2 py-2 sm:px-3 sm:py-3"
+                  >
                     {item}
                   </div>
                 ))}
@@ -463,7 +466,7 @@ const GmDashboard: FC = () => {
                 <div className="mb-4 text-sm font-semibold text-slate-500">
                   Avg. Conversion Rate: 52%
                 </div>
-                <div className="h-[300px] w-full">
+                <div className="h-[220px] sm:h-[300px] w-full">
                   <Bar
                     data={conversionRateData}
                     options={conversionRateOptions}
