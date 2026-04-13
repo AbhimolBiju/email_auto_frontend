@@ -1,0 +1,21 @@
+import React from "react";
+
+export interface PolicyStat {
+  id: string;
+  title: string;
+  value: number;
+  icon: React.ElementType;
+}
+
+export interface PolicyRecord {
+  id: string;
+  policyId: string;
+  customer: string;
+  productType: string;
+  insurer: string;
+  premium: string;
+  issueDate: string;
+  paymentStatus: string;
+  status: string;
+  method: string;
+}

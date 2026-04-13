@@ -5,10 +5,14 @@ import { Suspense } from "react";
 import AdminLayout from "./layouts/AdminLayout";
 import PageNotFound from "./pages/PageNotFound";
 
+import LeadEnquiry from "./features/leadEnquiry/pages/LeadEnquiry";
+import LeadDashboard from "./features/dashboard/pages/LeadDashboard";
+import GmDashboard from "./features/dashboard/pages/GmDashboard";
 import Deals from "./features/deals/pages/Deals";
 import DocumentReview from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
 import Billing from "./features/billing/pages/billing";
+import PolicyIssue from "./features/policy/pages/PolicyIssue";
 import Quotation from "./features/quotation/pages/quotation";
 import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 import LeadsPage from "./features/leads/pages/LeadsPage";
