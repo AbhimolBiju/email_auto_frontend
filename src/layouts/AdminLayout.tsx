@@ -133,7 +133,7 @@ function AdminLayout() {
         </header>
 
         {/* Routed Content */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto bg-bg-primary">
           <Outlet />
         </div>
       </main>
