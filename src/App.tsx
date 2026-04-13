@@ -1,9 +1,10 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import { Suspense } from "react";
 
 import AdminLayout from "./layouts/AdminLayout";
 import PageNotFound from "./pages/PageNotFound";
-// import LeadEnquiry from "./features/leadEnquiry/pages/LeadDetails";
+
 import Deals from "./features/deals/pages/Deals";
 import DocumentReview from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
@@ -12,42 +13,45 @@ import Quotation from "./features/quotation/pages/quotation";
 import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 import LeadsPage from "./features/leads/pages/LeadsPage";
 import LeadDetails from "./features/leads/pages/LeadDetails";
-// import LeadEnquiry from "./features/leadEnquiry/pages/LeadDetails";
+import { ErrorBoundary } from "react-error-boundary";
+import GlobalErrorPage from "./pages/errors/GlobalErrorPage";
+import GlobalLoader from "./pages/GlobalLoader";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<AdminLayout />}>
-          <Route index element={<PageNotFound />} />
-          <Route path="clients" element={<PageNotFound />} />
-          <Route path="sales" element={<PageNotFound />} />
-          <Route path="invoices" element={<PageNotFound />} />
-          <Route path="payments" element={<PageNotFound />} />
-          <Route path="projects" element={<DocumentReview />} />
+    <ErrorBoundary fallback={<GlobalErrorPage />}>
+      <Suspense fallback={<GlobalLoader />}>
+        <Routes>
+          <Route element={<AdminLayout />}>
+            <Route index element={<PageNotFound />} />
+            <Route path="clients" element={<PageNotFound />} />
+            <Route path="sales" element={<PageNotFound />} />
+            <Route path="invoices" element={<PageNotFound />} />
+            <Route path="payments" element={<PageNotFound />} />
+            <Route path="projects" element={<DocumentReview />} />
 
-          <Route path="employees" element={<PageNotFound />} />
-          <Route path="attendance" element={<PageNotFound />} />
-          <Route path="billing" element={<Billing />} />
-          <Route path="reports" element={<PageNotFound />} />
-          <Route path="analytics" element={<PageNotFound />} />
-          {/* <Route path="workflow" element={<Workflow/>} /> */}
-          <Route path="logout" element={<PageNotFound />} />
+            <Route path="employees" element={<PageNotFound />} />
+            <Route path="attendance" element={<PageNotFound />} />
+            <Route path="billing" element={<Billing />} />
+            <Route path="reports" element={<PageNotFound />} />
+            <Route path="analytics" element={<PageNotFound />} />
+            <Route path="logout" element={<PageNotFound />} />
 
-          {/* Lead Management submenu */}
-          <Route path="leads" element={<LeadsPage />} />
-          <Route path="/leads/:id" element={<LeadDetails />} />
-          <Route path="deals" element={<Deals />} />
-          <Route path="document-review" element={<DocumentReview />} />
-          <Route path="renewal" element={<PageNotFound />} />
-          <Route path="sales-reports" element={<PageNotFound />} />
-          <Route path="calendar" element={<PageNotFound />} />
-          <Route path="deals-progress" element={<DealsProgress />} />
-          <Route path="quotations" element={<Quotation />} />
-          <Route path="tasks" element={<ComparisonTablePage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+            {/* Lead Management submenu */}
+            <Route path="leads" element={<LeadsPage />} />
+            <Route path="/leads/:id" element={<LeadDetails />} />
+            <Route path="deals" element={<Deals />} />
+            <Route path="document-review" element={<DocumentReview />} />
+            <Route path="renewal" element={<PageNotFound />} />
+            <Route path="sales-reports" element={<PageNotFound />} />
+            <Route path="calendar" element={<PageNotFound />} />
+            <Route path="deals-progress" element={<DealsProgress />} />
+            <Route path="quotations" element={<Quotation />} />
+            <Route path="tasks" element={<ComparisonTablePage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 
