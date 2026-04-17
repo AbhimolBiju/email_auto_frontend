@@ -31,21 +31,21 @@ function App() {
             <Route path="payments" element={<PageNotFound />} />
             <Route path="projects" element={<DocumentReview />} />
 
-          <Route path="employees" element={<InvoicePage />} />
-          <Route path="attendance" element={<PageNotFound />} />
-          <Route path="billing" element={<Billing />} />
-          <Route path="reports" element={<PageNotFound />} />
-          <Route path="analytics" element={<PageNotFound />} />
-          {/* <Route path="workflow" element={<Workflow/>} /> */}
-          <Route path="logout" element={<PageNotFound />} />
-          {/* Lead Management submenu */}
-          <Route path="leads" element={<LeadEnquiry />} />
-          <Route path="deals" element={<Deals />} />
-          <Route path="document-review" element={<DocumentReview />} />
-          <Route path="renewal" element={<PageNotFound />} />
-          <Route path="sales-reports" element={<PageNotFound />} />
-          <Route path="calendar" element={<PageNotFound />} />
-          {/* <Route path="GridCard" element={<GridCard />} /> */}
+            <Route path="employees" element={<InvoicePage />} />
+            <Route path="attendance" element={<PageNotFound />} />
+            <Route path="billing" element={<Billing />} />
+            <Route path="reports" element={<PageNotFound />} />
+            <Route path="analytics" element={<PageNotFound />} />
+            {/* <Route path="workflow" element={<Workflow/>} /> */}
+            <Route path="logout" element={<PageNotFound />} />
+            {/* Lead Management submenu */}
+            <Route path="leads" element={<LeadsPage />} />
+            <Route path="deals" element={<Deals />} />
+            <Route path="document-review" element={<DocumentReview />} />
+            <Route path="renewal" element={<PageNotFound />} />
+            <Route path="sales-reports" element={<PageNotFound />} />
+            <Route path="calendar" element={<PageNotFound />} />
+            {/* <Route path="GridCard" element={<GridCard />} /> */}
 
             {/* Lead Management submenu */}
             <Route path="leads" element={<LeadsPage />} />
