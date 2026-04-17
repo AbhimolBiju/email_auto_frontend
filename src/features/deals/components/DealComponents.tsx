@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Grid3x3, List, Search } from "lucide-react";
 import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
 import emailIcon from "../../../assets/email.svg";
 import chatbotIcon from "../../../assets/chatbot.svg";
 
-// --- Local Type Definitions ---
 interface Card {
   id: number;
   title: string;
@@ -19,6 +18,7 @@ interface Card {
     avatar: string;
   };
   source: string;
+  sourceUrl?: string;
   modifiedDate: string;
 }
 
@@ -28,15 +28,55 @@ interface Step {
   color: string;
 }
 
-// --- Components ---
+const LeadSource = ({
+  card,
+  compact = false,
+}: {
+  card: Card;
+  compact?: boolean;
+}) => {
+  if (compact) {
+    return (
+      <div className="w-full h-full p-2">
+        <div
+          className={`bg-white rounded-3xl border border-slate-200 ${compact ? "h-[220px]" : "h-[260px]"} flex flex-col justify-between p-4`}
+        >
+          <div>
+            <div
+              className={`${card.colorClass} text-white text-sm font-semibold flex items-center h-9 px-4 transition-colors duration-300`}
+              style={{
+                clipPath:
+                  "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)",
+                borderRadius: "8px 0 0 8px",
+              }}
+            >
+              {card.category} ({card.count})
+            </div>
+          </div>
 
-const LeadSource = ({ card }: { card: Card }) => {
+          <div className="flex flex-1 items-center justify-center">
+            <span
+              className={`${compact ? "text-4xl" : "text-5xl"} font-semibold text-slate-900`}
+            >
+              {card.value}
+            </span>
+          </div>
+
+          <button
+            className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
+          >
+            + Quick Deal
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="w-full h-full p-2">
       <div className="bg-slate-50 rounded-xl shadow-sm border border-gray-200 p-3 h-full flex flex-col">
-        {/* Header Ribbon - Controlled by colorClass */}
         <div
-          className={`${card.colorClass} text-white h-10 px-4 flex items-center text-sm font-bold mb-4 transition-colors duration-300`}
+          className={`${card.colorClass} text-white h-10 px-4 text-sm flex items-center font-bold mb-4 transition-colors duration-300`}
           style={{
             clipPath:
               "polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%)",
@@ -46,7 +86,7 @@ const LeadSource = ({ card }: { card: Card }) => {
           {card.category} ({card.count})
         </div>
 
-        <h2 className="text-center text-3xl font-light text-gray-600 mb-2 truncate">
+        <h2 className="text-center font-light text-gray-600 text-3xl mb-2">
           {card.value}
         </h2>
 
@@ -54,11 +94,10 @@ const LeadSource = ({ card }: { card: Card }) => {
           + Quick Deal
         </button>
 
-        <div className="w-full h-px bg-gray-300 my-3"></div>
+        <div className="w-full h-px bg-gray-300 my-2" />
 
-        {/* Inner Content Card */}
         <div
-          className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-y-auto no-scrollbar"
+          className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
           style={{
             borderLeftColor:
               card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
@@ -68,57 +107,32 @@ const LeadSource = ({ card }: { card: Card }) => {
             0
           </div>
 
-          {/* Action Icons Stack */}
           <div className="absolute top-12 right-3 flex flex-col gap-2">
-            {/* Phone Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
               <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
             </button>
-
-            {/* Email Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
               <img src={emailIcon} alt="Email" className="w-4 h-4" />
             </button>
-
-            {/* Chat Icon */}
-            <button className="flex items-center justify-center w-7 h-7 rounded-full  hover:bg-indigo-100 transition">
+            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
               <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
             </button>
-
-            {/* More Icon */}
-            {/* <button className="flex items-center justify-center w-7 h-7 rounded-full bg-gray-100 hover:bg-indigo-100 transition">
-              <svg
-                className="w-4 h-4 text-indigo-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"
-                />
-              </svg>
-            </button> */}
           </div>
 
           <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
             {card.title}
           </h3>
 
-          <div className="space-y-3 text-xs">
+          <div className="space-y-3 text-xs text-slate-700">
             <div>
               <p className="text-gray-400">Customer</p>
               <p className="font-semibold text-gray-800 truncate">Binoy</p>
               <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
             </div>
-
             <div>
               <p className="text-gray-400">ID</p>
               <p className="font-semibold text-gray-800">{card.id}</p>
             </div>
-
             <div>
               <p className="text-gray-400">Responsible Person</p>
               <div className="flex items-center gap-2 mt-1">
@@ -132,21 +146,18 @@ const LeadSource = ({ card }: { card: Card }) => {
                 </span>
               </div>
             </div>
-
             <div>
               <p className="text-gray-400">Source</p>
               <p className="font-semibold text-gray-800 truncate">
                 {card.source}
               </p>
             </div>
-
             <div>
               <p className="text-gray-400">Modified on</p>
               <p className="font-semibold text-gray-800 truncate">
                 {card.modifiedDate}
               </p>
             </div>
-
             <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
               + Activity
             </div>
@@ -157,91 +168,54 @@ const LeadSource = ({ card }: { card: Card }) => {
   );
 };
 
-// List View Component
-const ListViewRow = ({ card }: { card: Card }) => {
-  // Extract hex color from colorClass
-  const getColorFromClass = (colorClass: string) => {
-    const match = colorClass.match(/#[0-9A-Fa-f]{6}/);
-    return match ? match[0] : "#5D5FEF";
-  };
-
-  return (
-    <tr className="border-b border-gray-200 hover:bg-gray-50 transition-colors">
-      {/* Color Indicator & Category */}
-      <td className="px-6 py-4">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-3 h-3 rounded-full"
-            style={{ backgroundColor: getColorFromClass(card.colorClass) }}
-          ></div>
-          <span className="text-sm font-medium text-gray-700">
-            {card.category}
-          </span>
-        </div>
-      </td>
-
-      {/* ID */}
-      <td className="px-6 py-4">
-        <span className="text-sm font-semibold text-gray-800">{card.id}</span>
-      </td>
-
-      {/* Title */}
-      <td className="px-6 py-4">
-        <span className="text-sm font-medium text-indigo-700 line-clamp-1">
-          {card.title}
+const StageDealRow = ({ deal }: { deal: Card }) => (
+  <tr className="hover:bg-slate-50 transition-colors">
+    <td className="px-4 py-2.5 align-top">
+      <div className="text-sm font-semibold text-slate-900 leading-tight">
+        {deal.title}
+      </div>
+      <div className="mt-1 text-[11px] text-slate-500">{deal.sourceUrl}</div>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <span className="text-sm font-semibold text-slate-800">{deal.value}</span>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <div className="text-sm font-semibold text-slate-900">Binoy</div>
+      <div className="text-[11px] text-slate-500">yesterday, 2:33 pm</div>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <div className="flex items-center gap-2">
+        <img
+          src={deal.responsiblePerson.avatar}
+          alt={deal.responsiblePerson.name}
+          className="w-6 h-6 rounded-full"
+        />
+        <span className="text-sm font-semibold text-indigo-600">
+          {deal.responsiblePerson.name}
         </span>
-      </td>
-
-      {/* Value */}
-      <td className="px-6 py-4">
-        <span className="text-sm font-bold text-gray-700">{card.value}</span>
-      </td>
-
-      {/* Responsible Person */}
-      <td className="px-6 py-4">
-        <div className="flex items-center gap-2">
-          <img
-            src={card.responsiblePerson?.avatar}
-            alt="avatar"
-            className="w-6 h-6 rounded-full"
-          />
-          <span className="text-sm font-medium text-indigo-600">
-            {card.responsiblePerson?.name}
-          </span>
-        </div>
-      </td>
-
-      {/* Source */}
-      <td className="px-6 py-4">
-        <span className="text-sm text-gray-600 line-clamp-1">
-          {card.source}
-        </span>
-      </td>
-
-      {/* Modified Date */}
-      <td className="px-6 py-4">
-        <span className="text-sm text-gray-600">{card.modifiedDate}</span>
-      </td>
-
-      {/* Actions */}
-      <td className="px-6 py-4">
-        <div className="flex gap-2">
-          <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
-            <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
-          </button>
-          <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
-            <img src={emailIcon} alt="Email" className="w-4 h-4" />
-          </button>
-          <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
-            <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
-          </button>
-        </div>
-      </td>
-    </tr>
-  );
-};
-
-// --- Main App Logic ---
+      </div>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <span className="text-sm text-slate-600">{deal.source}</span>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <span className="text-sm text-slate-600">{deal.modifiedDate}</span>
+    </td>
+    <td className="px-4 py-2.5 align-top">
+      <div className="flex gap-2">
+        <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
+          <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
+        </button>
+        <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
+          <img src={emailIcon} alt="Email" className="w-4 h-4" />
+        </button>
+        <button className="flex items-center justify-center w-8 h-8 rounded-full hover:bg-indigo-100 transition">
+          <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
+        </button>
+      </div>
+    </td>
+  </tr>
+);
 
 const STAGES = [
   "Potential Customer",
@@ -280,9 +254,7 @@ const dealSteps: Step[] = [
 ];
 
 const MOCK_DATA: Card[] = STAGES.map((category, i) => {
-  // MANUAL COLOR MAPPING:
-  // You can set these to any Tailwind color class (e.g. "bg-blue-600") or a Custom Hex (e.g. "bg-[#FF5733]")
-  let colorClass = "bg-gray-500"; // default fallback
+  let colorClass = "bg-gray-500";
 
   if (category === "Potential Customer") colorClass = "bg-[#AE2600]";
   if (category === "Awaiting Additional Documents") colorClass = "bg-[#C82F04]";
@@ -302,39 +274,98 @@ const MOCK_DATA: Card[] = STAGES.map((category, i) => {
 
   return {
     id: 83700 + i,
-    title: `Website Enquiry "Form ${i + 1}"`,
+    title: `Website Enquiry \"Quick Enquiry Form\" - Health Insurance`,
     description: `Description for form ${i + 1}`,
-    category: category,
-    value: Math.floor(Math.random() * 200000).toString(),
-    colorClass: colorClass, // This is applied to the ribbon
+    category,
+    value: `3000`,
+    colorClass,
     count: 49,
     responsiblePerson: {
       name: "Jibin Joseph",
       avatar: "https://i.pravatar.cc/40",
     },
-    source: "Website Enquiry New",
+    source: "Website Enquiry",
+    sourceUrl: "www.insurancehub.ae",
     modifiedDate: "01/03/2026 10:30:57 am",
   };
 });
 
 const DealComponents = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [selectedStageIndex, setSelectedStageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const itemsToShow = 5;
-  const cardWidth = 320;
-  const cardGap = 8; // gap-2 in Tailwind = 0.5rem = 8px
+  const [expandedDealId, setExpandedDealId] = useState<number | null>(null);
+  const [searchValue, setSearchValue] = useState("");
+
+  const itemsToShow = viewMode === "list" ? 3 : 5;
+  const step = viewMode === "list" ? 3 : 1;
+  const maxIndex = Math.max(0, MOCK_DATA.length - itemsToShow);
+
+  useEffect(() => {
+    if (
+      selectedStageIndex < currentIndex ||
+      selectedStageIndex >= currentIndex + itemsToShow
+    ) {
+      setSelectedStageIndex(currentIndex);
+    }
+  }, [currentIndex, itemsToShow, selectedStageIndex]);
+
+  const visibleStageCards = MOCK_DATA.slice(
+    currentIndex,
+    currentIndex + itemsToShow,
+  );
+  const selectedStage = MOCK_DATA[selectedStageIndex] ?? MOCK_DATA[0];
+
+  const getStageDeals = (stage: Card, expanded: boolean) =>
+    Array.from({ length: expanded ? 7 : 2 }, (_, idx) => ({
+      ...stage,
+      id: stage.id * 10 + idx + 1,
+      title: stage.title,
+      customer: "Binoy",
+      sourceUrl: stage.sourceUrl ?? "www.insurancehub.ae",
+      value: stage.value,
+    }));
+
+  const getFilteredDeals = (stage: Card, expanded: boolean) =>
+    getStageDeals(stage, expanded).filter((deal) =>
+      [deal.title, deal.sourceUrl, deal.source, deal.category]
+        .join(" ")
+        .toLowerCase()
+        .includes(searchValue.toLowerCase()),
+    );
 
   const next = () => {
-    if (currentIndex < MOCK_DATA.length - itemsToShow + 1) {
-      setCurrentIndex((prev) => prev + 1);
+    const nextIndex = Math.min(currentIndex + step, maxIndex);
+    setCurrentIndex(nextIndex);
+    if (viewMode === "list") {
+      setSelectedStageIndex(nextIndex);
     }
   };
 
   const prev = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex((prev) => prev - 1);
+    const nextIndex = Math.max(currentIndex - step, 0);
+    setCurrentIndex(nextIndex);
+    if (viewMode === "list") {
+      setSelectedStageIndex(nextIndex);
     }
+  };
+
+  const onStageSelect = (index: number) => {
+    setSelectedStageIndex(index);
+    setExpandedDealId(null);
+  };
+
+  const toggleExpanded = (stageId: number) => {
+    if (expandedDealId === stageId) {
+      setExpandedDealId(null);
+      return;
+    }
+    setExpandedDealId(stageId);
+  };
+
+  const getColorFromClass = (colorClass: string) => {
+    const match = colorClass.match(/#[0-9A-Fa-f]{6}/);
+    return match ? match[0] : "#5D5FEF";
   };
 
   return (
@@ -342,7 +373,6 @@ const DealComponents = () => {
       <div className="bg-[#F0F2F5] font-sans">
         <div className="max-w-[1600px] mx-auto px-4 md:px-8 py-4">
           <div className="space-y-6">
-            {/* Stepper Section */}
             <section className="py-6 rounded-2xl bg-white shadow-sm border border-gray-100">
               <div className="flex pl-10 pt-1 items-center">
                 <div className="flex items-center gap-3 group cursor-pointer">
@@ -356,76 +386,56 @@ const DealComponents = () => {
               </div>
               <Stepper
                 steps={dealSteps}
-                currentStep={currentStep}
-                onStepClick={setCurrentStep}
+                currentStep={selectedStageIndex + 1}
+                onStepClick={(step) => {
+                  const nextIndex = Math.min(step - 1, maxIndex);
+                  setSelectedStageIndex(step - 1);
+                  setCurrentIndex(nextIndex);
+                }}
               />
             </section>
 
-            {/* Deals Section with Cards */}
-            <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              {/* Deals Header Tab */}
-              <div className="mb-4 pb-4 border-b border-gray-100">
-                <h2 className="text-sm font-bold text-indigo-600">Deals</h2>
-              </div>
+            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-6">
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between mb-6">
+                <div className="flex items-center gap-3">
+                  <span className="text-indigo-600 font-semibold underline underline-offset-4 decoration-indigo-500">
+                    Deals
+                  </span>
+                </div>
 
-              {/* Controls Row */}
-              <div className="flex justify-between items-center mb-6 gap-4">
-                {viewMode === "grid" && (
-                  <>
-                    {/* Navigation and Search */}
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={prev}
-                        disabled={currentIndex === 0}
-                        className="flex items-center justify-center p-2 rounded-full border border-indigo-200 bg-white hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
-                      >
-                        <ChevronLeft className="w-5 h-5 text-indigo-600" />
-                      </button>
+                <div className="flex flex-1 flex-col items-center gap-4 sm:flex-row sm:justify-center sm:items-center">
+                  <div className="flex items-center gap-3 w-full max-w-xl rounded-full border border-gray-200 bg-white px-4 py-2 shadow-sm">
+                    <Search className="w-5 h-5 text-gray-400" />
+                    <input
+                      value={searchValue}
+                      onChange={(e) => setSearchValue(e.target.value)}
+                      className="w-full border-none outline-none text-sm text-slate-700 bg-transparent"
+                      placeholder="Search"
+                    />
+                  </div>
 
-                      <button
-                        onClick={next}
-                        disabled={
-                          currentIndex >= MOCK_DATA.length - itemsToShow + 1
-                        }
-                        className="flex items-center justify-center p-2 rounded-full border border-indigo-200 bg-white hover:bg-indigo-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
-                      >
-                        <ChevronRight className="w-5 h-5 text-indigo-600" />
-                      </button>
-                    </div>
+                  <div className="inline-flex items-center gap-2">
+                    <button
+                      onClick={prev}
+                      disabled={currentIndex === 0}
+                      className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    >
+                      <ChevronLeft className="w-5 h-5 text-slate-600" />
+                    </button>
+                    <button
+                      onClick={next}
+                      disabled={currentIndex >= maxIndex}
+                      className="flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 bg-white shadow-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                    >
+                      <ChevronRight className="w-5 h-5 text-slate-600" />
+                    </button>
+                  </div>
+                </div>
 
-                    {/* Search Input */}
-                    <div className="flex-1 max-w-xs">
-                      <input
-                        type="text"
-                        placeholder="Search"
-                        className="w-full px-4 py-2 rounded-full border border-gray-200 bg-white text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-600"
-                      />
-                    </div>
-
-                    {/* Pagination */}
-                    <div className="flex items-center gap-2 text-xs text-gray-600">
-                      <span className="font-medium">&lt;&lt; prev</span>
-                      <div className="flex gap-1">
-                        <button className="w-6 h-6 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-xs">
-                          ‹
-                        </button>
-                        <button className="w-6 h-6 rounded-full border border-indigo-600 bg-indigo-600 text-white flex items-center justify-center text-xs font-semibold">
-                          1
-                        </button>
-                        <button className="w-6 h-6 rounded-full border border-gray-300 hover:bg-gray-100 flex items-center justify-center text-xs">
-                          ›
-                        </button>
-                      </div>
-                      <span className="font-medium">next &gt;&gt;</span>
-                    </div>
-                  </>
-                )}
-
-                {/* View Mode Buttons */}
-                <div className="flex gap-2 ml-auto">
+                <div className="flex items-center gap-2 justify-end">
                   <button
                     onClick={() => setViewMode("grid")}
-                    className={`flex items-center justify-center p-2 rounded-lg border transition ${
+                    className={`flex items-center justify-center w-10 h-10 rounded-xl border transition ${
                       viewMode === "grid"
                         ? "border-indigo-600 bg-indigo-50 text-indigo-600"
                         : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
@@ -436,7 +446,7 @@ const DealComponents = () => {
                   </button>
                   <button
                     onClick={() => setViewMode("list")}
-                    className={`flex items-center justify-center p-2 rounded-lg border transition ${
+                    className={`flex items-center justify-center w-10 h-10 rounded-xl border transition ${
                       viewMode === "list"
                         ? "border-indigo-600 bg-indigo-50 text-indigo-600"
                         : "border-gray-200 bg-white text-gray-500 hover:border-indigo-300"
@@ -448,24 +458,21 @@ const DealComponents = () => {
                 </div>
               </div>
 
-              {/* Carousel Container or List View */}
               {viewMode === "grid" ? (
                 <>
                   <div className="w-full overflow-x-auto mb-6 pb-3 no-scrollbar">
                     <div
                       className="inline-flex gap-2 transition-transform duration-500 ease-in-out"
                       style={{
-                        minWidth: `${itemsToShow * (cardWidth + cardGap) - cardGap}px`,
-                        transform: `translateX(-${
-                          currentIndex * (cardWidth + cardGap)
-                        }px)`,
+                        minWidth: `${itemsToShow * (320 + 8) - 8}px`,
+                        transform: `translateX(-${currentIndex * (320 + 8)}px)`,
                       }}
                     >
                       {MOCK_DATA.map((card) => (
                         <div
                           key={card.id}
                           className="shrink-0"
-                          style={{ width: `${cardWidth}px` }}
+                          style={{ width: `320px` }}
                         >
                           <LeadSource card={card} />
                         </div>
@@ -473,7 +480,6 @@ const DealComponents = () => {
                     </div>
                   </div>
 
-                  {/* Paging Info */}
                   <div className="text-center mt-2 mb-2 text-xs text-gray-600">
                     Showing{" "}
                     {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
@@ -481,53 +487,84 @@ const DealComponents = () => {
                   </div>
                 </>
               ) : (
-                <>
-                  {/* List View Table */}
-                  <div className="overflow-x-auto">
-                    <table className="w-full">
-                      <thead className="bg-gray-50 border-b border-gray-200 sticky top-0">
-                        <tr>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Category
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            ID
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Title
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Value
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Responsible Person
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Source
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Modified Date
-                          </th>
-                          <th className="px-6 py-4 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                            Actions
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-gray-200">
-                        {MOCK_DATA.map((card) => (
-                          <ListViewRow key={card.id} card={card} />
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
+                <div className="space-y-6">
+                  {visibleStageCards.map((card, idx) => {
+                    const absoluteIndex = currentIndex + idx;
+                    const isSelected = absoluteIndex === selectedStageIndex;
+                    const showExpanded = expandedDealId === card.id;
+                    const stageDeals = getFilteredDeals(card, showExpanded);
 
-                  {/* Table Footer */}
-                  <div className="bg-gray-50 px-6 py-3 border-t border-gray-200 text-xs text-gray-600 font-medium">
-                    Showing {MOCK_DATA.length} deals
-                  </div>
-                </>
+                    return (
+                      <div
+                        key={card.id}
+                        className="min-h-[260px] grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]"
+                      >
+                        <div
+                          className={`h-[260px] rounded-3xl border bg-white shadow-sm overflow-hidden transition ${
+                            isSelected ? "border-indigo-400" : "border-gray-100"
+                          }`}
+                          onClick={() => onStageSelect(absoluteIndex)}
+                        >
+                          <LeadSource card={card} compact />
+                        </div>
+
+                        <div className="border border-gray-100 bg-white shadow-sm overflow-hidden min-h-[260px]">
+                          <div className="flex flex-col">
+                            <div className="overflow-x-auto">
+                              <table className="min-w-full divide-y divide-slate-200">
+                                <thead className="bg-[#2C2F66] text-white">
+                                  <tr>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Source
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Max Premium
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Customer
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Responsible
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Source
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      Modified on
+                                    </th>
+                                    <th className="px-4 py-2 text-left text-[10px] font-semibold uppercase tracking-[0.18em]">
+                                      &nbsp;
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                  {stageDeals.map((deal) => (
+                                    <StageDealRow key={deal.id} deal={deal} />
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+
+                            <div className="border-t border-slate-200 bg-slate-50 px-6 py-3 text-center">
+                              <a
+                                href="#"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  toggleExpanded(card.id);
+                                }}
+                                className="text-sm font-semibold text-indigo-600 hover:text-indigo-800 transition"
+                              >
+                                {showExpanded ? "Load less" : "Load More"}
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               )}
-            </section>
+            </div>
           </div>
         </div>
       </div>
@@ -535,9 +572,9 @@ const DealComponents = () => {
       <style
         dangerouslySetInnerHTML={{
           __html: `
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-      `,
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+          `,
         }}
       />
     </>

@@ -1,5 +1,5 @@
-import StepIcon from "@/features/leadEnquiry/components/StepIcon";
-import type { Step } from "@/features/leadEnquiry/components/StepProgressBar";
+import StepIcon from "@/features/leads/components/StepIcon";
+import type { Step } from "@/features/leads/components/StepProgressBar";
 import { cn } from "@/lib/utils";
 
 interface StepperProps {
