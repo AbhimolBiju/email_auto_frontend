@@ -1,4 +1,5 @@
 import React from "react";
+import type { FieldError, RefCallBack } from "react-hook-form";
 
 export interface PolicyStat {
   id: string;
@@ -19,3 +20,6 @@ export interface PolicyRecord {
   status: string;
   method: string;
 }
+
+  error?: any;   // or better: import { FieldError } from 'react-hook-form';
+

@@ -1,3 +1,5 @@
+import type { FieldError, RefCallBack } from "react-hook-form";
+
 export interface Invoice {
   id: string;
   policyNumber: string;
@@ -24,4 +26,31 @@ export interface StatData {
   title: string;
   value: string;
   type: 'revenue' | 'paid' | 'pending' | 'overdue';
+}
+export interface FormFieldProps {
+  label: string;
+  error?: FieldError;
+  children: React.ReactNode;
+  className?: string;
+}
+export interface MyInputProps {
+  // your props here, e.g.
+  placeholder?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+export interface SelectProps {
+  options: Option[];
+  error?: FieldError | undefined;
+  // These come from {...field} or register()
+  onChange: (...event: any[]) => void;
+  onBlur: () => void;
+  value: string;
+  name: string;
+  ref?: RefCallBack;
+  disabled?: boolean;
+}
+
+export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  error?: any;   // or better: import { FieldError } from 'react-hook-form';
 }

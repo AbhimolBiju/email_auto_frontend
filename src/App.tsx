@@ -16,6 +16,7 @@ import Billing from "./features/billing/pages/billing";
 import PolicyIssue from "./features/policy/pages/PolicyIssue";
 import Quotation from "./features/quotation/pages/quotation";
 import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
+import InvoicePage from "./features/billing/pages/InvoicePage";
 
 function App() {
   return (
@@ -29,7 +30,7 @@ function App() {
           <Route path="payments" element={<PageNotFound />} />
           <Route path="projects" element={<DocumentReview />} />
 
-          <Route path="employees" element={<PageNotFound />} />
+          <Route path="employees" element={<InvoicePage />} />
           <Route path="attendance" element={<PageNotFound />} />
           <Route path="billing" element={<Billing />} />
           <Route path="reports" element={<PageNotFound />} />
