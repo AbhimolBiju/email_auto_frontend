@@ -1,0 +1,374 @@
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import {
+  invoiceSchema,
+  type InvoiceFormData,
+} from "../../policy/validation/schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FormField } from "../components/FormField";
+import { Select } from "../components/Select";
+import { Input } from "../components/Input";
+import { CalendarIcon, Loader2 } from "lucide-react";
+import { InvoiceIllustration } from "../../policy/components/InvoiceIllustration";
+export default function InvoicePage() {
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    reset,
+    formState: { errors },
+  } = useForm<InvoiceFormData>({
+    resolver: zodResolver(invoiceSchema),
+    defaultValues: {
+      title: "Mr.",
+      name: "Ahmad Mohammed",
+      address: "1245, Street 20, Dubai",
+      occupation: "IT Engineer",
+      email: "ahmad.mohammed@gmail.com",
+      mobileNo: "+971 4525-25-2051",
+      phoneNo: "+971 4525-25-2051",
+      dob: "1979-11-29",
+      gender: "Male",
+      emiratesId: "GRP-2024-11111",
+      idExpiryDate: "2027-03-12",
+      nationality: "UAE Citizen",
+      producer: "GIG",
+      mainCustomer: "Ahmad Mohammed",
+      creationDate: "2026-02-25",
+      resident: "UAE Citizen",
+      deliveryChannel: "UAE Citizen",
+      pep: "No",
+      remarks: "From AML trace",
+    },
+  });
+
+  const onSubmit = (data: InvoiceFormData) => {
+    setLoading(true);
+    // Simulate API call
+    setTimeout(() => {
+      console.log("Form Data:", data);
+      setLoading(false);
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
+      <div className="w-full max-w-7xl bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 flex flex-col lg:flex-row gap-8">
+        {/* Left Form Section */}
+        <div className="flex-[3]">
+          <header className="mb-8">
+            <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
+              Create a New Invoice
+            </h1>
+            <p className="text-sm text-slate-500 mt-1">
+              Create New Invoice for the Product purchased
+            </p>
+            <div className="h-0.5 bg-slate-100 w-full mt-4" />
+          </header>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-6">
+              <FormField
+                label="Title"
+                error={errors.title}
+                className="md:col-span-3"
+              >
+                <Controller
+                  name="title"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={[
+                        { value: "Mr.", label: "Mr." },
+                        { value: "Ms.", label: "Ms." },
+                      ]}
+                      error={errors.title}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <FormField
+                label="Name"
+                error={errors.name}
+                className="md:col-span-9"
+              >
+                <Input {...register("name")} error={errors.name} />
+              </FormField>
+
+              <FormField
+                label="Address"
+                error={errors.address}
+                className="md:col-span-7"
+              >
+                <Input {...register("address")} error={errors.address} />
+              </FormField>
+
+              <FormField
+                label="Occupation"
+                error={errors.occupation}
+                className="md:col-span-5"
+              >
+                <Input {...register("occupation")} error={errors.occupation} />
+              </FormField>
+
+              <FormField
+                label="Email"
+                error={errors.email}
+                className="md:col-span-4"
+              >
+                <Input
+                  {...register("email")}
+                  error={errors.email}
+                  type="email"
+                />
+              </FormField>
+
+              <FormField
+                label="Mobile No."
+                error={errors.mobileNo}
+                className="md:col-span-4"
+              >
+                <Input {...register("mobileNo")} error={errors.mobileNo} />
+              </FormField>
+
+              <FormField
+                label="Phone No."
+                error={errors.phoneNo}
+                className="md:col-span-4"
+              >
+                <Input {...register("phoneNo")} error={errors.phoneNo} />
+              </FormField>
+
+              <FormField
+                label="Date of Birth"
+                error={errors.dob}
+                className="md:col-span-3"
+              >
+                <div className="relative">
+                  <Input
+                    {...register("dob")}
+                    type="date"
+                    error={errors.dob}
+                    className="pr-10"
+                  />
+                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                </div>
+              </FormField>
+
+              <FormField
+                label="Gender"
+                error={errors.gender}
+                className="md:col-span-3"
+              >
+                <Controller
+                  name="gender"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={[
+                        { value: "Male", label: "Male" },
+                        { value: "Female", label: "Female" },
+                      ]}
+                      error={errors.gender}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <FormField
+                label="Emirates Id"
+                error={errors.emiratesId}
+                className="md:col-span-3"
+              >
+                <Input {...register("emiratesId")} error={errors.emiratesId} />
+              </FormField>
+
+              <FormField
+                label="ID-Expiry Date"
+                error={errors.idExpiryDate}
+                className="md:col-span-3"
+              >
+                <div className="relative">
+                  <Input
+                    {...register("idExpiryDate")}
+                    type="date"
+                    error={errors.idExpiryDate}
+                    className="pr-10"
+                  />
+                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                </div>
+              </FormField>
+
+              <FormField
+                label="Nationality"
+                error={errors.nationality}
+                className="md:col-span-3"
+              >
+                <Input
+                  {...register("nationality")}
+                  error={errors.nationality}
+                />
+              </FormField>
+
+              <FormField
+                label="Producer"
+                error={errors.producer}
+                className="md:col-span-3"
+              >
+                <Controller
+                  name="producer"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={[{ value: "GIG", label: "GIG" }]}
+                      error={errors.producer}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <FormField
+                label="Main Customer"
+                error={errors.mainCustomer}
+                className="md:col-span-6"
+              >
+                <Input
+                  {...register("mainCustomer")}
+                  error={errors.mainCustomer}
+                />
+              </FormField>
+
+              <FormField
+                label="Creation Date"
+                error={errors.creationDate}
+                className="md:col-span-3"
+              >
+                <div className="relative">
+                  <Input
+                    {...register("creationDate")}
+                    type="date"
+                    error={errors.creationDate}
+                    className="pr-10"
+                  />
+                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                </div>
+              </FormField>
+
+              <FormField
+                label="Resident"
+                error={errors.resident}
+                className="md:col-span-3"
+              >
+                <Input {...register("resident")} error={errors.resident} />
+              </FormField>
+
+              <FormField
+                label="Delivery Channel"
+                error={errors.deliveryChannel}
+                className="md:col-span-6"
+              >
+                <Input
+                  {...register("deliveryChannel")}
+                  error={errors.deliveryChannel}
+                />
+              </FormField>
+
+              <FormField
+                label="PEP"
+                error={errors.pep}
+                className="md:col-span-3"
+              >
+                <Controller
+                  name="pep"
+                  control={control}
+                  render={({ field }) => (
+                    <Select
+                      {...field}
+                      options={[
+                        { value: "Yes", label: "Yes" },
+                        { value: "No", label: "No" },
+                      ]}
+                      placeholder="Select..."
+                      error={errors.pep}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <FormField
+                label="Remarks"
+                error={errors.remarks}
+                className="md:col-span-9"
+              >
+                <Input
+                  {...register("remarks")}
+                  error={errors.remarks}
+                  placeholder="Optional notes..."
+                />
+              </FormField>
+            </div>
+
+            <div className="flex items-center gap-4 pt-6">
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-[#6366F1] hover:bg-[#4F46E5] text-white px-10 py-2.5 rounded-lg font-bold text-sm transition-all min-w-[120px] shadow-sm flex items-center justify-center disabled:opacity-70"
+              >
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                ) : (
+                  "Submit"
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => reset()}
+                className="bg-white hover:bg-slate-50 text-slate-500 border border-slate-200 px-10 py-2.5 rounded-lg font-semibold text-sm transition-all"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        {/* Right Illustration Section */}
+        <div className="flex-1 hidden lg:flex items-center justify-center p-4 self-center">
+          <InvoiceIllustration />
+        </div>
+      </div>
+
+      {/* Success Toast */}
+      {success && (
+        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-xl shadow-xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-4">
+          <div className="bg-green-500 rounded-full p-0.5">
+            <svg
+              className="w-4 h-4 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={3}
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+          <span className="font-bold text-sm">
+            Invoice submitted successfully!
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}

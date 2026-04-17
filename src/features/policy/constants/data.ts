@@ -1,4 +1,4 @@
-import { FileText, CheckCircle, Clock, RefreshCcw } from "lucide-react";
+import PolicyIcon from "@/assets/icons/PolicyIcon";
 import type { PolicyRecord, PolicyStat } from "../types";
 
 export const policyStats: PolicyStat[] = [
@@ -6,25 +6,25 @@ export const policyStats: PolicyStat[] = [
     id: "total",
     title: "Total Policies",
     value: 6,
-    icon: FileText,
+    icon: PolicyIcon,
   },
   {
     id: "active",
     title: "Active",
     value: 6,
-    icon: CheckCircle,
+    icon: PolicyIcon,
   },
   {
     id: "pendingPayment",
     title: "Pending Payment",
     value: 4,
-    icon: Clock,
+    icon: PolicyIcon,
   },
   {
     id: "processing",
     title: "Processing",
     value: 2,
-    icon: RefreshCcw,
+    icon: PolicyIcon,
   },
 ];
 
@@ -90,3 +90,26 @@ export const policyQueue: PolicyRecord[] = [
     method: "API",
   },
 ];
+
+
+export const DEFAULT_INVOICE_VALUES = {
+  title:           'Mr.',
+  name:            'Ahmad Mohammed',
+  address:         '1245, Street 20, Dubai',
+  occupation:      'IT Engineer',
+  email:           'ahmad.mohammed@gmail.com',
+  mobileNo:        '+971 4525-25-2051',
+  phoneNo:         '+971 4525-25-2051',
+  dob:             '1979-11-29',
+  gender:          'Male',
+  emiratesId:      'GRP-2024-11111',
+  idExpiryDate:    '2027-03-12',
+  nationality:     'UAE Citizen',
+  producer:        'GIG',
+  mainCustomer:    'Ahmad Mohammed',
+  creationDate:    '2026-02-25',
+  resident:        'UAE Citizen',
+  deliveryChannel: 'UAE Citizen',
+  pep:             'No',
+  remarks:         'From AML trace'
+};
