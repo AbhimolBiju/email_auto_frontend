@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   LayoutGrid,
@@ -15,11 +15,29 @@ import { useLeadFilters } from "../hooks/useLeadFilters";
 
 const LeadsPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const stats = useLeadStats();
   const { data: leads = [], isLoading, isError, error } = useLeads();
   const { searchQuery, viewMode, setSearch, setView } = useLeadFilters();
 
   const [visibleCount, setVisibleCount] = useState(6);
+  const [flash, setFlash] = useState<string>("");
+
+  useEffect(() => {
+    const state = location.state as
+      | { flash?: { type?: string; message?: string } }
+      | null
+      | undefined;
+    const msg = state?.flash?.message;
+    if (msg) {
+      setFlash(msg);
+      // Clear history state so refresh doesn't show again
+      window.history.replaceState({}, document.title);
+      const t = window.setTimeout(() => setFlash(""), 2500);
+      return () => window.clearTimeout(t);
+    }
+    return;
+  }, [location.state]);
 
   const filtered = useMemo(() => {
     if (!searchQuery.trim()) return leads;
@@ -87,6 +105,11 @@ const LeadsPage: React.FC = () => {
   return (
     <div className="bg-[#F8FAFC] p-4 sm:p-8">
       <div className="max-w-350 mx-auto">
+        {flash ? (
+          <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+            {flash}
+          </div>
+        ) : null}
         {/* Stats */}
         <div className="flex overflow-x-auto pb-8 scrollbar-hide justify-between">
           {stats.map((stat, idx) => (

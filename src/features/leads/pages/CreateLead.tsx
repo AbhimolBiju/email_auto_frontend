@@ -68,7 +68,10 @@ const CreateLead = () => {
         responsible: "",
         stage: "new_lead",
       });
-      navigate("/leads", { replace: true });
+      navigate("/leads", {
+        replace: true,
+        state: { flash: { type: "success", message: "Lead created successfully." } },
+      });
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : "Failed to create lead.");
     } finally {
