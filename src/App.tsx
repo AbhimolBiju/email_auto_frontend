@@ -17,13 +17,18 @@ import LeadDetails from "./features/leads/pages/LeadDetails";
 import { ErrorBoundary } from "react-error-boundary";
 import GlobalErrorPage from "./pages/errors/GlobalErrorPage";
 import GlobalLoader from "./pages/GlobalLoader";
+import LoginPage from "./features/auth/LoginPage";
+import ProtectedRoute from "./features/auth/ProtectedRoute";
+import { LeadDashboard } from "./features/dashboard/pages/LeadDashboard";
 
 function App() {
   return (
     <ErrorBoundary fallback={<GlobalErrorPage />}>
       <Suspense fallback={<GlobalLoader />}>
         <Routes>
-          <Route element={<AdminLayout />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AdminLayout />}>
             <Route index element={<PageNotFound />} />
             <Route path="clients" element={<PageNotFound />} />
             <Route path="sales" element={<PageNotFound />} />
@@ -58,6 +63,7 @@ function App() {
             <Route path="deals-progress" element={<DealsProgress />} />
             <Route path="quotations" element={<Quotation />} />
             <Route path="tasks" element={<ComparisonTablePage />} />
+          </Route>
           </Route>
         </Routes>
       </Suspense>

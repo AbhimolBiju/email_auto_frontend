@@ -1,11 +1,14 @@
 import { useCallback, useState } from "react";
-import { Bell, ChevronDown, Menu, Search } from "lucide-react";
+import { Bell, ChevronDown, LogOut, Menu, Search } from "lucide-react";
 import { NAVIGATION_ITEMS } from "@/constants/navItems";
 import NavLink from "@/components/ui/NavLink";
-import { Outlet } from "react-router-dom";
+import { Outlet, useNavigate } from "react-router-dom";
 import BrandLogo from "@/assets/icons/brand_logo.svg";
+import { logout } from "@/features/auth/authApi";
 
 function AdminLayout() {
+  const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [openMenus, setOpenMenus] = useState<string[]>(["Lead Management"]);
   // const [activeItem, setActiveItem] = useState<string>("Leads");
@@ -30,6 +33,16 @@ function AdminLayout() {
       prev.includes(title) ? prev.filter((t) => t !== title) : [...prev, title],
     );
   }, []);
+
+  const handleLogout = useCallback(async () => {
+    setLoggingOut(true);
+    try {
+      await logout();
+      navigate("/login", { replace: true });
+    } finally {
+      setLoggingOut(false);
+    }
+  }, [navigate]);
 
   return (
     <div className="flex h-screen bg-[#FFFFFF] overflow-hidden font-['Inter']">
@@ -103,7 +116,16 @@ function AdminLayout() {
             </div>
           </div>
 
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-4">
+            <button
+              type="button"
+              onClick={() => void handleLogout()}
+              disabled={loggingOut}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
+            >
+              <LogOut size={18} className="text-[#6C66D2]" />
+              {loggingOut ? "Signing out…" : "Log out"}
+            </button>
             <div className="relative group cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors">
               <Bell size={24} className="text-[#6C66D2]" />
               <div className="absolute top-2 right-2 w-3.5 h-3.5 bg-[#D97706] rounded-full border-2 border-white"></div>
