@@ -7,6 +7,7 @@ import {
   getAccessToken,
   setAccessToken,
 } from "@/lib/authToken";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 
 /** Backend origin (no trailing slash). */
 export const API_BASE =
@@ -26,10 +27,11 @@ let refreshPromise: Promise<string | null> | null = null;
 
 export async function refreshAccessToken(): Promise<string | null> {
   try {
-    const { data } = await rawClient.post<{ access: string }>(
+    const { data } = await rawClient.post<ApiEnvelope<{ access: string }>>(
       "/api/auth/token/refresh/",
     );
-    return data.access;
+    if (!data.success) return null;
+    return data.data.access;
   } catch {
     return null;
   }

@@ -1,8 +1,8 @@
 import { rawClient, refreshAccessToken } from "@/lib/apiClient";
 import { broadcastAuth, getAccessToken, setAccessToken } from "@/lib/authToken";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 
 export interface LoginResponse {
-  message: string;
   access: string;
   user: {
     id: number;
@@ -12,13 +12,16 @@ export interface LoginResponse {
 }
 
 export async function login(email: string, password: string): Promise<LoginResponse> {
-  const { data } = await rawClient.post<LoginResponse>("/api/login/", {
+  const { data } = await rawClient.post<ApiEnvelope<LoginResponse>>("/api/login/", {
     email,
     password,
   });
-  setAccessToken(data.access);
+  if (!data.success) {
+    throw new Error(data.message);
+  }
+  setAccessToken(data.data.access);
   broadcastAuth({ type: "login" });
-  return data;
+  return data.data;
 }
 
 /**
