@@ -41,6 +41,19 @@ export type Stage =
 export type ProductType = "general" | "motor" | "medical";
 // Backend: `Lead.PREFERRED_CONTACT_METHODS` in `promise_backend/leads/models.py`
 export type DeliveryChannel = "whatsapp" | "email" | "call";
+// Backend: `Lead.INSURANCE_TYPE` in `promise_backend/leads/models.py`
+export type InsuranceType =
+  | "car_insurance_new"
+  | "car_insance_renewal"
+  | "fleet_new"
+  | "fleet_renewal";
+// Backend: `Lead.SUB_TYPE_CHOICES` in `promise_backend/leads/models.py`
+export type SubType =
+  | "comprehensive_agency"
+  | "comprehensive_non_agency"
+  | "third_party";
+// Backend: `Lead.SOURCE_CHOICES` in `promise_backend/leads/models.py`
+export type LeadSource = "lead_source" | "website" | "referral";
 export type PepStatus = "yes" | "no" | "pending";
 
 export interface Lead {
@@ -52,6 +65,9 @@ export interface Lead {
   email: string;
   product_type: ProductType;
   delivery_channel: DeliveryChannel;
+  insurance_type?: InsuranceType;
+  sub_type?: SubType;
+  source?: LeadSource;
   pep: PepStatus;
   responsible: string;
   stage: Stage;
