@@ -1,4 +1,4 @@
-    import { useMemo, useState, type FC } from "react";
+    import { useEffect, useMemo, useState, type FC } from "react";
     import {
     Chart as ChartJS,
     CategoryScale,
@@ -24,6 +24,8 @@
     } from "lucide-react";
     import StatCard from "../components/StatCard";
     import type { StatData } from "../types/type";
+    import { apiClient } from "@/lib/apiClient";
+    import type { ApiEnvelope } from "@/lib/apiEnvelope";
 
     ChartJS.register(
     CategoryScale,
@@ -57,7 +59,7 @@
     const GmDashboard: FC = () => {
     const [activeTab, setActiveTab] = useState("180 days");
 
-    const stats = useMemo<StatData[]>(
+    const baseStats = useMemo<StatData[]>(
         () => [
         {
             id: "1",
@@ -126,6 +128,53 @@
         ],
         [],
     );
+
+    const [stats, setStats] = useState<StatData[]>(baseStats);
+
+    const daysForTab = (tab: string): number => {
+        if (tab === "7 days") return 7;
+        if (tab === "30 days") return 30;
+        if (tab === "90 days") return 90;
+        if (tab === "180 days") return 180;
+        // For now, map "This Year" to 365 (backend expects days)
+        if (tab === "This Year") return 365;
+        return 180;
+    };
+
+    useEffect(() => {
+        const days = daysForTab(activeTab);
+        void (async () => {
+        try {
+            const { data } = await apiClient.get<
+            ApiEnvelope<{
+                cards: Array<{ id: string; title: string; value: string; trend: number; label: string }>;
+                days: number;
+            }>
+            >(`/api/dashboard/stats/`, { params: { days } });
+
+            if (!data.success) throw new Error(data.message);
+
+            const cardMap = new Map(data.data.cards.map((c) => [c.id, c]));
+
+            setStats(
+            baseStats.map((s) => {
+                const c = cardMap.get(s.id);
+                if (!c) return s;
+                return {
+                ...s,
+                title: c.title,
+                value: c.value,
+                trend: c.trend,
+                label: c.label,
+                };
+            }),
+            );
+        } catch {
+            // keep fallback static stats
+            setStats(baseStats);
+        }
+        })();
+    }, [activeTab, baseStats]);
 
     const productMixData = {
         labels: [

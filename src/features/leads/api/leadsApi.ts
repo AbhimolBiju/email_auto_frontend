@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/apiClient";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import type {
   CreateLeadDto,
   Lead,
@@ -20,23 +21,6 @@ export interface LeadsQueryParams {
   q?: string;
 }
 
-/** Django returns `{ total_count, results }`; json-server used a bare array. */
-function parseListPayload(data: unknown): Lead[] {
-  if (!data) return [];
-  if (Array.isArray(data)) {
-    return data.map((row) => mapRecordToLead(row as Record<string, unknown>));
-  }
-  if (typeof data === "object" && data !== null && "results" in data) {
-    const results = (data as { results: unknown }).results;
-    if (Array.isArray(results)) {
-      return results.map((row) =>
-        mapRecordToLead(row as Record<string, unknown>),
-      );
-    }
-  }
-  return [];
-}
-
 function iso(val: unknown): string {
   if (val == null) return "";
   if (typeof val === "string") return val;
@@ -49,7 +33,8 @@ function iso(val: unknown): string {
 
 function mapRecordToLead(row: Record<string, unknown>): Lead {
   const idVal = row.lead_id ?? row.id;
-  const responsible = row.responsible;
+  const assignment = row.assignment as Record<string, unknown> | undefined;
+  const responsible = assignment?.responsible ?? row.responsible;
   const responsibleStr =
     typeof responsible === "number" || typeof responsible === "string"
       ? String(responsible)
@@ -61,46 +46,70 @@ function mapRecordToLead(row: Record<string, unknown>): Lead {
       ? pepRaw
       : "no";
 
-  const stageStr = String(row.stage ?? "new_lead");
+  const stageStr = String(assignment?.stage ?? row.stage ?? "new_lead");
   const stage = stageStr as Stage;
 
-  const product = (row.product_type as ProductType | undefined) ?? "motor";
+  const sourceInfo = row.source_info as Record<string, unknown> | undefined;
+  const contact = row.contact as Record<string, unknown> | undefined;
+  const timestamps = row.timestamps as Record<string, unknown> | undefined;
+
+  const product =
+    (sourceInfo?.product_type as ProductType | undefined) ??
+    (row.product_type as ProductType | undefined) ??
+    "motor";
   const delivery =
-    (row.delivery_channel as DeliveryChannel | undefined) ?? "agent";
+    (sourceInfo?.source as DeliveryChannel | undefined) ??
+    (row.delivery_channel as DeliveryChannel | undefined) ??
+    "agent";
 
   return {
     id: String(idVal ?? ""),
-    name: String(row.name ?? row.full_name ?? ""),
+    name: String(row.name ?? row.full_name ?? contact?.full_name ?? ""),
     address: row.address != null ? String(row.address) : "",
     occupation: row.occupation != null ? String(row.occupation) : "",
-    mobile: String(row.mobile_number ?? row.mobile ?? ""),
+    mobile: String(
+      row.mobile_number ?? row.mobile ?? contact?.phone ?? row.phone_number ?? "",
+    ),
     email: String(row.email ?? ""),
     product_type: product,
     delivery_channel: delivery,
     pep,
     responsible: responsibleStr,
     stage,
-    created_at: iso(row.created_at),
-    modified_at: iso(row.modified_at ?? row.updated_at),
+    created_at: iso(timestamps?.created_at ?? row.created_at),
+    modified_at: iso(timestamps?.updated_at ?? row.updated_at ?? row.modified_at),
   };
 }
 
 export const leadsApi = {
-  getAll: (params?: LeadsQueryParams): Promise<Lead[]> =>
-    apiClient.get("/leads/", { params }).then((r) => parseListPayload(r.data)),
+  getAll: async (params?: LeadsQueryParams): Promise<Lead[]> => {
+    const { data } = await apiClient.get<ApiEnvelope<Record<string, unknown>[]>>(
+      "/leads/",
+      { params },
+    );
+    if (!data.success) throw new Error(data.message);
+    return data.data.map((row) => mapRecordToLead(row));
+  },
 
-  getById: (id: string): Promise<Lead> =>
-    apiClient
-      .get(`/leads/${id}/`)
-      .then((r) => mapRecordToLead(r.data as Record<string, unknown>)),
+  getById: async (id: string): Promise<Lead> => {
+    const { data } = await apiClient.get<ApiEnvelope<Record<string, unknown>>>(
+      `/leads/${id}/`,
+    );
+    if (!data.success) throw new Error(data.message);
+    return mapRecordToLead(data.data);
+  },
 
-  getByStage: (stage: Stage): Promise<Lead[]> =>
-    apiClient
-      .get("/leads/", { params: { stage } })
-      .then((r) => parseListPayload(r.data)),
+  getByStage: async (stage: Stage): Promise<Lead[]> => {
+    const { data } = await apiClient.get<ApiEnvelope<Record<string, unknown>[]>>(
+      "/leads/",
+      { params: { stage } },
+    );
+    if (!data.success) throw new Error(data.message);
+    return data.data.map((row) => mapRecordToLead(row));
+  },
 
   create: async (dto: CreateLeadDto): Promise<Lead> => {
-    const { data } = await apiClient.post<{ lead_id?: number }>(
+    const { data } = await apiClient.post<ApiEnvelope<{ id: number }>>(
       "/leads/create/",
       {
         name: dto.name,
@@ -123,10 +132,11 @@ export const leadsApi = {
         notes: "",
       },
     );
-    if (typeof data?.lead_id === "number") {
-      return leadsApi.getById(String(data.lead_id));
+    if (!data.success) throw new Error(data.message);
+    if (typeof data.data?.id === "number") {
+      return leadsApi.getById(String(data.data.id));
     }
-    throw new Error("Create lead did not return lead_id");
+    throw new Error("Create lead did not return id");
   },
 
   update: (id: string, dto: UpdateLeadDto): Promise<Lead> =>
@@ -135,7 +145,11 @@ export const leadsApi = {
         ...dto,
         modified_at: new Date().toISOString(),
       })
-      .then((r) => mapRecordToLead(r.data as Record<string, unknown>)),
+      .then((r) => {
+        const env = r.data as ApiEnvelope<Record<string, unknown>>;
+        if (!env.success) throw new Error(env.message);
+        return mapRecordToLead(env.data);
+      }),
 
   updateStage: (id: string, stage: Stage): Promise<Lead> =>
     apiClient
@@ -143,7 +157,11 @@ export const leadsApi = {
         stage,
         modified_at: new Date().toISOString(),
       })
-      .then((r) => mapRecordToLead(r.data as Record<string, unknown>)),
+      .then((r) => {
+        const env = r.data as ApiEnvelope<Record<string, unknown>>;
+        if (!env.success) throw new Error(env.message);
+        return mapRecordToLead(env.data);
+      }),
 
   remove: (id: string): Promise<void> => apiClient.delete(`/leads/${id}/`),
 };
