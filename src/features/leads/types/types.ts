@@ -37,8 +37,10 @@ export type Stage =
   | "contactable"
   | "requirement_gathering"
   | "sales_qualified_lead";
-export type ProductType = "life" | "health" | "motor" | "travel" | "property";
-export type DeliveryChannel = "online" | "agent" | "broker" | "bancassurance";
+// Backend: `Lead.PRODUCT_TYPE_CHOICES` in `promise_backend/leads/models.py`
+export type ProductType = "general" | "motor" | "medical";
+// Backend: `Lead.PREFERRED_CONTACT_METHODS` in `promise_backend/leads/models.py`
+export type DeliveryChannel = "whatsapp" | "email" | "call";
 export type PepStatus = "yes" | "no" | "pending";
 
 export interface Lead {
