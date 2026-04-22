@@ -16,7 +16,7 @@ import { useLeadFilters } from "../hooks/useLeadFilters";
 const LeadsPage: React.FC = () => {
   const navigate = useNavigate();
   const stats = useLeadStats();
-  const { data: leads = [], isLoading, isError } = useLeads();
+  const { data: leads = [], isLoading, isError, error } = useLeads();
   const { searchQuery, viewMode, setSearch, setView } = useLeadFilters();
 
   const [visibleCount, setVisibleCount] = useState(6);
@@ -27,9 +27,9 @@ const LeadsPage: React.FC = () => {
     return leads.filter(
       (l) =>
         l.name.toLowerCase().includes(q) ||
-        l.mobile.includes(q) ||
-        l.responsible.toLowerCase().includes(q) ||
-        l.stage.toLowerCase().includes(q) ||
+        (l.mobile ?? "").includes(q) ||
+        (l.responsible ?? "").toLowerCase().includes(q) ||
+        (l.stage ?? "").toLowerCase().includes(q) ||
         l.email.toLowerCase().includes(q),
     );
   }, [leads, searchQuery]);
@@ -48,9 +48,20 @@ const LeadsPage: React.FC = () => {
   }
 
   if (isError) {
+    const detail =
+      error instanceof Error ? error.message : "Request failed (see Network tab).";
     return (
-      <div className="flex justify-center items-center h-64 text-red-400 font-semibold text-sm">
-        Failed to load leads. Is json-server running on port 3001?
+      <div className="flex flex-col items-center justify-center h-64 px-6 text-center">
+        <p className="text-red-500 font-semibold text-sm">Failed to load leads</p>
+        <p className="mt-2 text-xs text-slate-500 max-w-md">
+          The app now calls your <strong>Django</strong> API, not json-server. Confirm{" "}
+          <code className="rounded bg-slate-100 px-1">python manage.py runserver</code> is
+          running, you are <strong>logged in</strong>, and{" "}
+          <code className="rounded bg-slate-100 px-1">VITE_API_URL</code> in{" "}
+          <code className="rounded bg-slate-100 px-1">.env</code> matches the API (e.g.{" "}
+          <code className="rounded bg-slate-100 px-1">http://127.0.0.1:8000</code>).
+        </p>
+        <p className="mt-2 text-xs text-slate-400 font-mono">{detail}</p>
       </div>
     );
   }
