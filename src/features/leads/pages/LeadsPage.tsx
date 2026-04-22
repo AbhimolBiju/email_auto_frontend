@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
   LayoutGrid,
@@ -49,17 +49,29 @@ const LeadsPage: React.FC = () => {
 
   if (isError) {
     const detail =
-      error instanceof Error ? error.message : "Request failed (see Network tab).";
+      error instanceof Error
+        ? error.message
+        : "Request failed (see Network tab).";
     return (
       <div className="flex flex-col items-center justify-center h-64 px-6 text-center">
-        <p className="text-red-500 font-semibold text-sm">Failed to load leads</p>
+        <p className="text-red-500 font-semibold text-sm">
+          Failed to load leads
+        </p>
         <p className="mt-2 text-xs text-slate-500 max-w-md">
-          The app now calls your <strong>Django</strong> API, not json-server. Confirm{" "}
-          <code className="rounded bg-slate-100 px-1">python manage.py runserver</code> is
-          running, you are <strong>logged in</strong>, and{" "}
-          <code className="rounded bg-slate-100 px-1">VITE_API_URL</code> in{" "}
-          <code className="rounded bg-slate-100 px-1">.env</code> matches the API (e.g.{" "}
-          <code className="rounded bg-slate-100 px-1">http://127.0.0.1:8000</code>).
+          The app now calls your <strong>Django</strong> API, not json-server.
+          Confirm{" "}
+          <code className="rounded bg-slate-100 px-1">
+            python manage.py runserver
+          </code>{" "}
+          is running, you are <strong>logged in</strong>, and
+          <code className="rounded bg-slate-100 px-1">
+            VITE_API_URL
+          </code> in <code className="rounded bg-slate-100 px-1">.env</code>{" "}
+          matches the API (e.g.{" "}
+          <code className="rounded bg-slate-100 px-1">
+            http://127.0.0.1:8000
+          </code>
+          ).
         </p>
         <p className="mt-2 text-xs text-slate-400 font-mono">{detail}</p>
       </div>
@@ -113,6 +125,13 @@ const LeadsPage: React.FC = () => {
                   className="w-full pl-12 pr-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#584FF7]/20"
                 />
               </div>
+
+              <Link
+                className="bg-[#6B66DA] text-white px-8 py-1.5 rounded-[10px] text-[14px] font-semi shadow-sm hover:bg-[#5a55c2] active:scale-95 transition-all whitespace-nowrap"
+                to={"/create-lead"}
+              >
+                Create Lead
+              </Link>
               <div className="flex items-center gap-1.5 cursor-pointer">
                 <span className="text-slate-400 text-sm font-semibold">
                   Sort by
