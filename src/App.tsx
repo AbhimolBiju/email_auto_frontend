@@ -21,6 +21,7 @@ import LoginPage from "./features/auth/LoginPage";
 import ProtectedRoute from "./features/auth/ProtectedRoute";
 import CreateLead from "./features/leads/pages/CreateLead";
 import GmDashboard from "./features/dashboard/pages/GmDashboard";
+import Workflow from "./features/workflow/pages/Workflow";
 
 function App() {
   return (
@@ -42,8 +43,9 @@ function App() {
               <Route path="billing" element={<Billing />} />
               <Route path="reports" element={<PageNotFound />} />
               <Route path="analytics" element={<PageNotFound />} />
-              {/* <Route path="workflow" element={<Workflow/>} /> */}
+              <Route path="workflow" element={<Workflow />} />
               <Route path="logout" element={<PageNotFound />} />
+
               {/* Lead Management submenu */}
               <Route path="leads" element={<LeadsPage />} />
               <Route path="deals" element={<Deals />} />
