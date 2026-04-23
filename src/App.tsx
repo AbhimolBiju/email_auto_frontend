@@ -70,6 +70,8 @@ function App() {
               <Route path="deals-progress" element={<DealsProgress />} />
               <Route path="quotations" element={<Quotation />} />
               <Route path="tasks" element={<ComparisonTablePage />} />
+
+              <Route path="invoice-page" element={<InvoicePage />} />
             </Route>
           </Route>
         </Routes>

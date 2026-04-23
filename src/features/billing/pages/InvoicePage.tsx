@@ -8,7 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "../components/FormField";
 import { Select } from "../components/Select";
 import { Input } from "../components/Input";
-import { CalendarIcon, Loader2 } from "lucide-react";
+import { CalendarIcon, Loader2, Download } from "lucide-react";
+import { Card } from "@/components/ui/card";
 import { InvoiceIllustration } from "../../policy/components/InvoiceIllustration";
 export default function InvoicePage() {
   const [loading, setLoading] = useState(false);
@@ -57,10 +58,15 @@ export default function InvoicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
-      <div className="w-full max-w-7xl bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 flex flex-col lg:flex-row gap-8">
-        {/* Left Form Section */}
-        <div className="flex-[3]">
+    <div className=" bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
+      <div className="w-full max-w-7xl bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 flex flex-col gap-8">
+        {/* Top Illustration Section */}
+        <div className="flex items-center justify-center p-4 w-full">
+          <InvoiceIllustration />
+        </div>
+
+        {/* Form Section */}
+        <div className="w-full">
           <header className="mb-8">
             <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
               Create a New Invoice
@@ -76,7 +82,7 @@ export default function InvoicePage() {
               <FormField
                 label="Title"
                 error={errors.title}
-                className="md:col-span-3"
+                className="md:col-span-1"
               >
                 <Controller
                   name="title"
@@ -97,31 +103,31 @@ export default function InvoicePage() {
               <FormField
                 label="Name"
                 error={errors.name}
-                className="md:col-span-9"
+                className="md:col-span-3"
               >
                 <Input {...register("name")} error={errors.name} />
               </FormField>
 
               <FormField
-                label="Address"
-                error={errors.address}
-                className="md:col-span-7"
-              >
-                <Input {...register("address")} error={errors.address} />
-              </FormField>
-
-              <FormField
                 label="Occupation"
                 error={errors.occupation}
-                className="md:col-span-5"
+                className="md:col-span-4"
               >
                 <Input {...register("occupation")} error={errors.occupation} />
               </FormField>
 
               <FormField
+                label="Address"
+                error={errors.address}
+                className="md:col-span-5"
+              >
+                <Input {...register("address")} error={errors.address} />
+              </FormField>
+
+              <FormField
                 label="Email"
                 error={errors.email}
-                className="md:col-span-4"
+                className="md:col-span-3"
               >
                 <Input
                   {...register("email")}
@@ -133,7 +139,7 @@ export default function InvoicePage() {
               <FormField
                 label="Mobile No."
                 error={errors.mobileNo}
-                className="md:col-span-4"
+                className="md:col-span-2"
               >
                 <Input {...register("mobileNo")} error={errors.mobileNo} />
               </FormField>
@@ -141,7 +147,7 @@ export default function InvoicePage() {
               <FormField
                 label="Phone No."
                 error={errors.phoneNo}
-                className="md:col-span-4"
+                className="md:col-span-3"
               >
                 <Input {...register("phoneNo")} error={errors.phoneNo} />
               </FormField>
@@ -149,7 +155,7 @@ export default function InvoicePage() {
               <FormField
                 label="Date of Birth"
                 error={errors.dob}
-                className="md:col-span-3"
+                className="md:col-span-2"
               >
                 <div className="relative">
                   <Input
@@ -165,7 +171,7 @@ export default function InvoicePage() {
               <FormField
                 label="Gender"
                 error={errors.gender}
-                className="md:col-span-3"
+                className="md:col-span-2"
               >
                 <Controller
                   name="gender"
@@ -317,7 +323,509 @@ export default function InvoicePage() {
               </FormField>
             </div>
 
-            <div className="flex items-center gap-4 pt-6">
+            {/* Address Section */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              <h2 className="text-base font-semibold text-slate-800 mb-6">
+                Address
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Address
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    City
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Country
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Main Category
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Industry Channel
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Lead Source
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>No</option>
+                    <option>Yes</option>
+                  </select>
+                </div>
+                <div />
+              </div>
+            </Card>
+
+            {/* Attachments Section */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              <h2 className="text-base font-semibold text-slate-800 mb-6">
+                Attachments
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="text-xs font-semibold text-slate-700 mb-4">
+                    Policy documents
+                  </h3>
+                  <div className="space-y-2">
+                    {[
+                      { name: "PD_BDC13034.pdf" },
+                      { name: "User_Manual.pdf" },
+                    ].map((doc, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between p-3 bg-slate-50 rounded-md border border-slate-200"
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className="text-red-600">📄</div>
+                          <p className="text-xs font-medium text-slate-700">
+                            {doc.name}
+                          </p>
+                        </div>
+                        <button className="p-1 hover:bg-slate-200 rounded">
+                          <Download size={14} className="text-slate-600" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3 className="text-xs font-semibold text-slate-700 mb-4">
+                    Other Documents
+                  </h3>
+                  <div className="space-y-2">
+                    {[{ name: "Scheduled.doc" }].map((doc, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between p-3 bg-slate-50 rounded-md border border-slate-200"
+                      >
+                        <div className="flex items-center gap-2">
+                          <div className="text-blue-600">📄</div>
+                          <p className="text-xs font-medium text-slate-700">
+                            {doc.name}
+                          </p>
+                        </div>
+                        <button className="p-1 hover:bg-slate-200 rounded">
+                          <Download size={14} className="text-slate-600" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="mt-6 pt-6 border-t border-slate-200">
+                <div className="flex items-center justify-between p-4 bg-blue-50 rounded-md border border-blue-200">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-semibold text-slate-700">
+                      Debit Note/Invoice
+                    </span>
+                    <span className="text-sm text-slate-600">
+                      #INVOICE2249494.pdf
+                    </span>
+                  </div>
+                  <button className="p-1">
+                    <Download size={16} className="text-blue-600" />
+                  </button>
+                </div>
+              </div>
+            </Card>
+
+            {/* Transaction Section */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              <h2 className="text-base font-semibold text-slate-800 mb-6">
+                Transaction
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Payment Type
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>Direct payment</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Invoice Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Policy Start Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Policy End Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Premium Currency
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>AED</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Carrier
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>Premiere Insurance</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Branch
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>AED</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Comprehensive Agency
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+              </div>
+            </Card>
+
+            {/* Calculation Section */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              {/* Header */}
+              <div className="flex justify-between items-center border-b border-slate-200 pb-2 mb-4">
+                <h2 className="text-sm font-semibold text-slate-800 border-b-2 border-indigo-500 pb-1">
+                  Calculation
+                </h2>
+
+                <div className="flex items-center gap-3 text-sm text-slate-600">
+                  <span>Direct Paid Amount</span>
+                  <div className="px-4 py-1.5 bg-slate-100 border border-slate-200 rounded-md font-medium text-slate-800">
+                    12,984.30
+                  </div>
+                </div>
+              </div>
+
+              {/* Column Labels */}
+              <div className="grid grid-cols-10 gap-3 text-xs text-slate-500 mb-2">
+                <div></div>
+                <div>Net Premium</div>
+                <div>Charges</div>
+                <div>Total Premium</div>
+                <div>Discount %</div>
+                <div>Discount Amount</div>
+                <div>Commission %</div>
+                <div>Fees</div>
+                <div>VAT Amount</div>
+                <div>Net Due</div>
+              </div>
+
+              {/* Row Style */}
+              {[
+                { label: "Insurance Company" },
+                { label: "Insurance Reference" },
+              ].map((row, rIdx) => (
+                <div
+                  key={rIdx}
+                  className="grid grid-cols-10 gap-3 items-center mb-3"
+                >
+                  <div className="text-xs font-medium text-slate-700 leading-tight">
+                    {row.label}
+                  </div>
+
+                  {[
+                    "12,329.00",
+                    "37.00",
+                    "12,366.00",
+                    "0.00",
+                    "0.00",
+                    "0.00",
+                    "0.00",
+                    "0.00",
+                    "0.00",
+                  ].map((val, idx) => (
+                    <input
+                      key={idx}
+                      defaultValue={val}
+                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-100 focus:bg-white focus:outline-none"
+                    />
+                  ))}
+                </div>
+              ))}
+
+              {/* Transfer to Transitory */}
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                {/* Left Label */}
+                <div className="md:col-span-2 text-sm font-medium text-slate-700 mt-2">
+                  Transfer to Transitory
+                </div>
+
+                {/* Right Fields */}
+                <div className="md:col-span-10">
+                  {/* Row 1 */}
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div>
+                      <label className="text-xs text-red-500">*</label>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Policy
+                      </label>
+                      <input
+                        type="text"
+                        defaultValue="01-115-01-26-83387524562"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Tax Invoice Number
+                      </label>
+                      <input
+                        type="text"
+                        defaultValue="1135625/03/2026"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Commission Invoice Number
+                      </label>
+                      <input
+                        type="text"
+                        defaultValue="IE-572484-0-556851"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        PPW Date
+                      </label>
+                      <input
+                        type="date"
+                        defaultValue="2026-02-25"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2 */}
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Remarks
+                      </label>
+                      <input
+                        type="text"
+                        defaultValue="From AML trace"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        External Reference
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Reference"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Invoice Date
+                      </label>
+                      <input
+                        type="date"
+                        defaultValue="2026-02-25"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-slate-600 mb-1">
+                        Due Date
+                      </label>
+                      <input
+                        type="date"
+                        defaultValue="2026-02-25"
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Transfer to Transitory */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              <h2 className="text-base font-semibold text-slate-800 mb-6">
+                Transfer to Transitory
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Transfer Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Tax Invoice Number
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Transfer Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Reference
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    From
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="From AML trace"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Transfer Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+              </div>
+            </Card>
+
+            {/* Status Overview */}
+            <Card className="p-6 border border-slate-200 bg-white">
+              <h2 className="text-base font-semibold text-slate-800 mb-6">
+                Status Overview
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    User Items
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Status
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                    <option>Pending</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Assigned User
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+              </div>
+            </Card>
+
+            {/* Action Buttons */}
+            <div className="flex gap-4 pt-6 flex-wrap">
               <button
                 type="submit"
                 disabled={loading}
@@ -331,18 +839,13 @@ export default function InvoicePage() {
               </button>
               <button
                 type="button"
-                onClick={() => reset()}
+                // onClick={() => reset()}
                 className="bg-white hover:bg-slate-50 text-slate-500 border border-slate-200 px-10 py-2.5 rounded-lg font-semibold text-sm transition-all"
               >
-                Cancel
+                Save
               </button>
             </div>
           </form>
-        </div>
-
-        {/* Right Illustration Section */}
-        <div className="flex-1 hidden lg:flex items-center justify-center p-4 self-center">
-          <InvoiceIllustration />
         </div>
       </div>
 
