@@ -29,6 +29,25 @@ interface Step {
   color: string;
 }
 
+export type DealsBoardDeal = {
+  deal_id: number;
+  lead: {
+    id: number | null;
+    name: string;
+    email: string;
+    status: string;
+    mobile_number: string;
+    updated_at: string;
+  } | null;
+};
+
+export type DealsBoardStage = {
+  stage_id: number;
+  label: string;
+  deal_count: number;
+  deals: DealsBoardDeal[];
+};
+
 const LeadSource = ({
   card,
   compact = false,
@@ -100,76 +119,80 @@ const LeadSource = ({
         </Link>
         <div className="w-full h-px bg-gray-300 my-2" />
 
-        {/* change /deals-progress/:id once implemented */}
-        <Link to={"/deals-progress"}>
-          <div
-            className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
-            style={{
-              borderLeftColor:
-                card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
-            }}
-          >
-            <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
-              0
-            </div>
-
-            <div className="absolute top-12 right-3 flex flex-col gap-2">
-              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
-              </button>
-              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                <img src={emailIcon} alt="Email" className="w-4 h-4" />
-              </button>
-              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
-              </button>
-            </div>
-
-            <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
-              {card.title}
-            </h3>
-
-            <div className="space-y-3 text-xs text-slate-700">
-              <div>
-                <p className="text-gray-400">Customer</p>
-                <p className="font-semibold text-gray-800 truncate">Binoy</p>
-                <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
+        {/* Show this preview only when API has deals for this stage */}
+        {card.count > 0 ? (
+          // change /deals-progress/:id once implemented
+          <Link to={"/deals-progress"}>
+            <div
+              className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
+              style={{
+                borderLeftColor:
+                  card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
+              }}
+            >
+              <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
+                {card.count}
               </div>
-              <div>
-                <p className="text-gray-400">ID</p>
-                <p className="font-semibold text-gray-800">{card.id}</p>
+
+              <div className="absolute top-12 right-3 flex flex-col gap-2">
+                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                  <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
+                </button>
+                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                  <img src={emailIcon} alt="Email" className="w-4 h-4" />
+                </button>
+                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                  <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
+                </button>
               </div>
-              <div>
-                <p className="text-gray-400">Responsible Person</p>
-                <div className="flex items-center gap-2 mt-1">
-                  <img
-                    src={card.responsiblePerson?.avatar}
-                    alt="avatar"
-                    className="w-6 h-6 rounded-full"
-                  />
-                  <span className="text-indigo-600 font-bold truncate">
-                    {card.responsiblePerson?.name}
-                  </span>
+
+              <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
+                {card.title}
+              </h3>
+
+              <div className="space-y-3 text-xs text-slate-700">
+                <div>
+                  <p className="text-gray-400">Customer</p>
+                  <p className="font-semibold text-gray-800 truncate">
+                    {card.description || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-gray-400">ID</p>
+                  <p className="font-semibold text-gray-800">{card.id}</p>
+                </div>
+                <div>
+                  <p className="text-gray-400">Responsible Person</p>
+                  <div className="flex items-center gap-2 mt-1">
+                    <img
+                      src={card.responsiblePerson?.avatar}
+                      alt="avatar"
+                      className="w-6 h-6 rounded-full"
+                    />
+                    <span className="text-indigo-600 font-bold truncate">
+                      {card.responsiblePerson?.name || "-"}
+                    </span>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-gray-400">Source</p>
+                  <p className="font-semibold text-gray-800 truncate">
+                    {card.source || "-"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-gray-400">Modified on</p>
+                  <p className="font-semibold text-gray-800 truncate">
+                    {card.modifiedDate || "-"}
+                  </p>
+                </div>
+                <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
+                  + Activity
                 </div>
               </div>
-              <div>
-                <p className="text-gray-400">Source</p>
-                <p className="font-semibold text-gray-800 truncate">
-                  {card.source}
-                </p>
-              </div>
-              <div>
-                <p className="text-gray-400">Modified on</p>
-                <p className="font-semibold text-gray-800 truncate">
-                  {card.modifiedDate}
-                </p>
-              </div>
-              <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
-                + Activity
-              </div>
             </div>
-          </div>
-        </Link>
+          </Link>
+        ) : null}
       </div>
     </div>
   );
@@ -260,53 +283,80 @@ const dealSteps: Step[] = [
   { id: 15, label: "Lost Cases & Future Prospects", color: "#58069C" },
 ];
 
-const MOCK_DATA: Card[] = STAGES.map((category, i) => {
-  let colorClass = "bg-gray-500";
+function colorClassForStage(label: string): string {
+  if (label === "Potential Customer") return "bg-[#AE2600]";
+  if (label === "Awaiting Additional Documents") return "bg-[#C82F04]";
+  if (label === "Quotation") return "bg-[#E53900]";
+  if (label === "Follow up") return "bg-[#F85700]";
+  if (label === "High Value Leads") return "bg-[#F87400]";
+  if (label === "Hot/Responded") return "bg-[#F8A900]";
+  if (label === "Documentation Request") return "bg-[#C9A700]";
+  if (label === "Insurer Submission") return "bg-[#A1B600]";
+  if (label === "Pending with Insurer") return "bg-[#5FB502]";
+  if (label === "Payment Collection") return "bg-[#049F5E]";
+  if (label === "Payment Pending") return "bg-[#09B7B4]";
+  if (label === "Payment Done") return "bg-[#0160C5]";
+  if (label === "Policy Issuance") return "bg-[#58069C]";
+  if (label === "Billing") return "bg-[#58069C]";
+  if (label === "Lost Cases & Future Prospects") return "bg-[#58069C]";
+  return "bg-gray-500";
+}
 
-  if (category === "Potential Customer") colorClass = "bg-[#AE2600]";
-  if (category === "Awaiting Additional Documents") colorClass = "bg-[#C82F04]";
-  if (category === "Quotation") colorClass = "bg-[#E53900]";
-  if (category === "Follow up") colorClass = "bg-[#F85700]";
-  if (category === "High Value Leads") colorClass = "bg-[#F87400]";
-  if (category === "Hot/Responded") colorClass = "bg-[#F8A900]";
-  if (category === "Documentation Request") colorClass = "bg-[#C9A700]";
-  if (category === "Insurer Submission") colorClass = "bg-[#A1B600]";
-  if (category === "Pending with Insurer") colorClass = "bg-[#5FB502]";
-  if (category === "Payment Collection") colorClass = "bg-[#049F5E]";
-  if (category === "Payment Pending") colorClass = "bg-[#09B7B4]";
-  if (category === "Payment Done") colorClass = "bg-[#0160C5]";
-  if (category === "Policy Issuance") colorClass = "bg-[#58069C]";
-  if (category === "Billing") colorClass = "bg-[#58069C]";
-  if (category === "Lost Cases & Future Prospects") colorClass = "bg-[#58069C]";
+function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
+  if (!boardStages?.length) {
+    return STAGES.map((category, i) => ({
+      id: 83700 + i,
+      title: "",
+      description: "",
+      category,
+      value: "0",
+      colorClass: colorClassForStage(category),
+      count: 0,
+      responsiblePerson: { name: "", avatar: "https://i.pravatar.cc/40" },
+      source: "",
+      sourceUrl: "",
+      modifiedDate: "",
+    }));
+  }
 
-  return {
-    id: 83700 + i,
-    title: `Website Enquiry \"Quick Enquiry Form\" - Health Insurance`,
-    description: `Description for form ${i + 1}`,
-    category,
-    value: `3000`,
-    colorClass,
-    count: 49,
-    responsiblePerson: {
-      name: "Jibin Joseph",
-      avatar: "https://i.pravatar.cc/40",
-    },
-    source: "Website Enquiry",
-    sourceUrl: "www.insurancehub.ae",
-    modifiedDate: "01/03/2026 10:30:57 am",
-  };
-});
+  // Keep UI order consistent with the existing Stepper labels
+  const byLabel = new Map(boardStages.map((s) => [s.label, s]));
 
-const DealComponents = () => {
+  return STAGES.map((label, idx) => {
+    const stage = byLabel.get(label);
+    return {
+      id: stage?.stage_id ?? 83700 + idx,
+      title: stage?.deals?.[0]?.lead?.name ?? "",
+      description: "",
+      category: label,
+      value: String(stage?.deal_count ?? 0),
+      colorClass: colorClassForStage(label),
+      count: stage?.deal_count ?? 0,
+      responsiblePerson: { name: "", avatar: "https://i.pravatar.cc/40" },
+      source: stage?.deals?.[0]?.lead?.status ?? "",
+      sourceUrl: stage?.deals?.[0]?.lead?.email ?? "",
+      modifiedDate: stage?.deals?.[0]?.lead?.updated_at ?? "",
+    };
+  });
+}
+
+const DealComponents = ({ boardStages }: { boardStages?: DealsBoardStage[] }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedStageIndex, setSelectedStageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [expandedDealId, setExpandedDealId] = useState<number | null>(null);
   const [searchValue, setSearchValue] = useState("");
 
+  const stageCards = useMemo(() => mapBoardToCards(boardStages), [boardStages]);
+  const stageDealsByStageId = useMemo(() => {
+    const map = new Map<number, DealsBoardDeal[]>();
+    for (const s of boardStages ?? []) map.set(s.stage_id, s.deals ?? []);
+    return map;
+  }, [boardStages]);
+
   const itemsToShow = viewMode === "list" ? 3 : 5;
   const step = viewMode === "list" ? 3 : 1;
-  const maxIndex = Math.max(0, MOCK_DATA.length - itemsToShow);
+  const maxIndex = Math.max(0, stageCards.length - itemsToShow);
 
   useEffect(() => {
     if (
@@ -317,21 +367,26 @@ const DealComponents = () => {
     }
   }, [currentIndex, itemsToShow, selectedStageIndex]);
 
-  const visibleStageCards = MOCK_DATA.slice(
+  const visibleStageCards = stageCards.slice(
     currentIndex,
     currentIndex + itemsToShow,
   );
-  const selectedStage = MOCK_DATA[selectedStageIndex] ?? MOCK_DATA[0];
+  // selectedStage reserved for future details view
+  // const selectedStage = stageCards[selectedStageIndex] ?? stageCards[0];
 
   const getStageDeals = (stage: Card, expanded: boolean) =>
-    Array.from({ length: expanded ? 7 : 2 }, (_, idx) => ({
-      ...stage,
-      id: stage.id * 10 + idx + 1,
-      title: stage.title,
-      customer: "Binoy",
-      sourceUrl: stage.sourceUrl ?? "www.insurancehub.ae",
-      value: stage.value,
-    }));
+    (stageDealsByStageId.get(stage.id) ?? [])
+      .slice(0, expanded ? 50 : 5)
+      .map((d) => ({
+        ...stage,
+        id: d.deal_id,
+        title: stage.category,
+        sourceUrl: d.lead?.email ?? "",
+        value: stage.value,
+        source: d.lead?.status ?? "",
+        modifiedDate: d.lead?.updated_at ?? "",
+        description: d.lead?.name ?? "",
+      }));
 
   const getFilteredDeals = (stage: Card, expanded: boolean) =>
     getStageDeals(stage, expanded).filter((deal) =>
@@ -370,10 +425,10 @@ const DealComponents = () => {
     setExpandedDealId(stageId);
   };
 
-  const getColorFromClass = (colorClass: string) => {
-    const match = colorClass.match(/#[0-9A-Fa-f]{6}/);
-    return match ? match[0] : "#5D5FEF";
-  };
+  // const getColorFromClass = (colorClass: string) => {
+  //   const match = colorClass.match(/#[0-9A-Fa-f]{6}/);
+  //   return match ? match[0] : "#5D5FEF";
+  // };
 
   return (
     <>
@@ -475,7 +530,7 @@ const DealComponents = () => {
                         transform: `translateX(-${currentIndex * (320 + 8)}px)`,
                       }}
                     >
-                      {MOCK_DATA.map((card) => (
+                      {stageCards.map((card) => (
                         <div
                           key={card.id}
                           className="shrink-0"
@@ -489,13 +544,13 @@ const DealComponents = () => {
 
                   <div className="text-center mt-2 mb-2 text-xs text-gray-600">
                     Showing{" "}
-                    {Math.min(itemsToShow, MOCK_DATA.length - currentIndex)} of{" "}
-                    {MOCK_DATA.length} deals (starting at {currentIndex + 1})
+                    {Math.min(itemsToShow, stageCards.length - currentIndex)} of{" "}
+                    {stageCards.length} deals (starting at {currentIndex + 1})
                   </div>
                 </>
               ) : (
                 <div className="space-y-6">
-                  {visibleStageCards.map((card, idx) => {
+                  {visibleStageCards.map((card: Card, idx: number) => {
                     const absoluteIndex = currentIndex + idx;
                     const isSelected = absoluteIndex === selectedStageIndex;
                     const showExpanded = expandedDealId === card.id;

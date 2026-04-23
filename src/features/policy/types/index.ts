@@ -20,6 +20,5 @@ export interface PolicyRecord {
   status: string;
   method: string;
 }
-
-  error?: any;   // or better: import { FieldError } from 'react-hook-form';
+ 
 
