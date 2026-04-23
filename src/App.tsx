@@ -24,7 +24,7 @@ import CreateLead from "./features/leads/pages/CreateLead";
 import GmDashboard from "./features/dashboard/pages/GmDashboard";
 import Workflow from "./features/workflow/pages/Workflow";
 import PolicyIssue from "./features/policy/pages/PolicyIssue";
-
+import { DealForm } from "./features/deals/pages/DealForm";
 function App() {
   return (
     <ErrorBoundary fallback={<GlobalErrorPage />}>
@@ -51,6 +51,7 @@ function App() {
               {/* Lead Management submenu */}
               <Route path="leads" element={<LeadsPage />} />
               <Route path="deals" element={<Deals />} />
+              <Route path="deal-form" element={<DealForm />} />
               <Route path="document-review" element={<DocumentReview />} />
               <Route path="renewal" element={<PageNotFound />} />
               <Route path="sales-reports" element={<PageNotFound />} />
