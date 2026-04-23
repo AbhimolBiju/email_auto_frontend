@@ -55,6 +55,7 @@ const LeadSource = ({
   card: Card;
   compact?: boolean;
 }) => {
+  const isPotentialCustomer = card.category === "Potential Customer";
   if (compact) {
     return (
       <div className="w-full h-full p-2 ">
@@ -82,12 +83,14 @@ const LeadSource = ({
             </span>
           </div>
 
-          <Link
-            className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
-            to={"deal-form"}
-          >
-            + Quick Deal
-          </Link>
+          {isPotentialCustomer ? (
+            <Link
+              className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
+              to={"deal-form"}
+            >
+              + Quick Deal
+            </Link>
+          ) : null}
         </div>
       </div>
     );
@@ -111,12 +114,14 @@ const LeadSource = ({
           {card.value}
         </h2>
 
-        <Link
-          className="w-full px-4 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
-          to={"/deal-form"}
-        >
-          + Quick Deal
-        </Link>
+        {isPotentialCustomer ? (
+          <Link
+            className="w-full px-4 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
+            to={"/deal-form"}
+          >
+            + Quick Deal
+          </Link>
+        ) : null}
         <div className="w-full h-px bg-gray-300 my-2" />
 
         {/* Show this preview only when API has deals for this stage */}

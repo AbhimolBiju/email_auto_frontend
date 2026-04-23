@@ -9,6 +9,8 @@ import {
   FileText,
 } from "lucide-react";
 import { leadsApi, type LeadsQueryParams } from "../api/leadsApi";
+import { apiClient } from "@/lib/apiClient";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import type {
   CreateLeadDto,
   Lead,
@@ -140,58 +142,103 @@ export const useToggleFavorite = () => {
   });
 };
 
-// ── Stats (static until you have a /stats endpoint) ──
-export const useLeadStats = (): StatData[] =>
-  useMemo(
+type LeadStatsRow = { label: string; value: string | number; trend: string };
+
+const statsIconByLabel: Record<string, React.ElementType> = {
+  Revenue: DollarSign,
+  "Total Leads": Users,
+  "Qualified Leads": UserCheck,
+  "Pending Deals": Clock,
+  "Total Deals": Briefcase,
+  "Policies Issued": FileText,
+};
+
+function parseTrendPercent(trend: string): number {
+  // "+12%" / "-3%" / "0%" / "+100%"
+  const n = Number(String(trend).replace("%", ""));
+  return Number.isFinite(n) ? n : 0;
+}
+
+// ── Stats (from backend /leads/status_view/) ──
+export const useLeadStats = (): StatData[] => {
+  const baseStats = useMemo<StatData[]>(
     () => [
       {
         id: "1",
         title: "Revenue",
-        value: "AED 3.2k",
-        trend: 9,
-        label: "vs last week",
+        value: "AED 0.0k",
+        trend: 0,
+        label: "vs last 7 days",
         icon: DollarSign,
       },
       {
         id: "2",
         title: "Total Leads",
-        value: "3.2k",
-        trend: 12,
-        label: "vs last week",
+        value: "0.0k",
+        trend: 0,
+        label: "vs last 7 days",
         icon: Users,
       },
       {
         id: "3",
         title: "Qualified Leads",
-        value: "1.2k",
-        trend: 18,
-        label: "vs last week",
+        value: "0.0k",
+        trend: 0,
+        label: "vs last 7 days",
         icon: UserCheck,
       },
       {
         id: "4",
         title: "Pending Deals",
-        value: "845",
-        trend: -8,
-        label: "vs last week",
+        value: "0",
+        trend: 0,
+        label: "vs last 7 days",
         icon: Clock,
       },
       {
         id: "5",
         title: "Total Deals",
-        value: "12.5k",
-        trend: 10,
-        label: "vs last week",
+        value: "0.0k",
+        trend: 0,
+        label: "vs last 7 days",
         icon: Briefcase,
       },
       {
         id: "6",
         title: "Policies Issued",
-        value: "24k",
-        trend: 10,
-        label: "vs last week",
+        value: "0.0k",
+        trend: 0,
+        label: "vs last 7 days",
         icon: FileText,
       },
     ],
     [],
   );
+
+  const q = useQuery({
+    queryKey: ["leads", "stats", { days: 7 }],
+    queryFn: async () => {
+      const { data } = await apiClient.get<ApiEnvelope<LeadStatsRow[]>>(
+        "/leads/status_view/",
+        { params: { days: 7 } },
+      );
+      if (!data.success) throw new Error(data.message);
+      return data.data;
+    },
+    staleTime: 1000 * 60,
+  });
+
+  return useMemo(() => {
+    const rows = q.data;
+    if (!rows?.length) return baseStats;
+    const label = "vs last 7 days";
+    return rows.map((r, idx) => ({
+      id: String(idx + 1),
+      title: r.label,
+      value: String(r.value),
+      trend: parseTrendPercent(r.trend),
+      label,
+      icon: statsIconByLabel[r.label] ?? Users,
+    }));
+  }, [baseStats, q.data]);
+};
