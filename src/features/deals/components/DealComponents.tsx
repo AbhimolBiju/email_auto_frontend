@@ -38,7 +38,7 @@ const LeadSource = ({
 }) => {
   if (compact) {
     return (
-      <div className="w-full h-full p-2">
+      <div className="w-full h-full p-2 ">
         <div
           className={`bg-white rounded-3xl border border-slate-200 ${compact ? "h-[220px]" : "h-[260px]"} flex flex-col justify-between p-4`}
         >
@@ -65,7 +65,7 @@ const LeadSource = ({
 
           <Link
             className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
-            to={"/deals-progress"}
+            to={"#"}
           >
             + Quick Deal
           </Link>
@@ -100,73 +100,76 @@ const LeadSource = ({
         </Link>
         <div className="w-full h-px bg-gray-300 my-2" />
 
-        <div
-          className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
-          style={{
-            borderLeftColor:
-              card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
-          }}
-        >
-          <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
-            0
-          </div>
-
-          <div className="absolute top-12 right-3 flex flex-col gap-2">
-            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-              <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
-            </button>
-            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-              <img src={emailIcon} alt="Email" className="w-4 h-4" />
-            </button>
-            <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-              <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
-            </button>
-          </div>
-
-          <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
-            {card.title}
-          </h3>
-
-          <div className="space-y-3 text-xs text-slate-700">
-            <div>
-              <p className="text-gray-400">Customer</p>
-              <p className="font-semibold text-gray-800 truncate">Binoy</p>
-              <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
+        {/* change /deals-progress/:id once implemented */}
+        <Link to={"/deals-progress"}>
+          <div
+            className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
+            style={{
+              borderLeftColor:
+                card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
+            }}
+          >
+            <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
+              0
             </div>
-            <div>
-              <p className="text-gray-400">ID</p>
-              <p className="font-semibold text-gray-800">{card.id}</p>
+
+            <div className="absolute top-12 right-3 flex flex-col gap-2">
+              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
+              </button>
+              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                <img src={emailIcon} alt="Email" className="w-4 h-4" />
+              </button>
+              <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
+              </button>
             </div>
-            <div>
-              <p className="text-gray-400">Responsible Person</p>
-              <div className="flex items-center gap-2 mt-1">
-                <img
-                  src={card.responsiblePerson?.avatar}
-                  alt="avatar"
-                  className="w-6 h-6 rounded-full"
-                />
-                <span className="text-indigo-600 font-bold truncate">
-                  {card.responsiblePerson?.name}
-                </span>
+
+            <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
+              {card.title}
+            </h3>
+
+            <div className="space-y-3 text-xs text-slate-700">
+              <div>
+                <p className="text-gray-400">Customer</p>
+                <p className="font-semibold text-gray-800 truncate">Binoy</p>
+                <p className="text-gray-400 italic">yesterday, 2:33 pm</p>
+              </div>
+              <div>
+                <p className="text-gray-400">ID</p>
+                <p className="font-semibold text-gray-800">{card.id}</p>
+              </div>
+              <div>
+                <p className="text-gray-400">Responsible Person</p>
+                <div className="flex items-center gap-2 mt-1">
+                  <img
+                    src={card.responsiblePerson?.avatar}
+                    alt="avatar"
+                    className="w-6 h-6 rounded-full"
+                  />
+                  <span className="text-indigo-600 font-bold truncate">
+                    {card.responsiblePerson?.name}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <p className="text-gray-400">Source</p>
+                <p className="font-semibold text-gray-800 truncate">
+                  {card.source}
+                </p>
+              </div>
+              <div>
+                <p className="text-gray-400">Modified on</p>
+                <p className="font-semibold text-gray-800 truncate">
+                  {card.modifiedDate}
+                </p>
+              </div>
+              <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
+                + Activity
               </div>
             </div>
-            <div>
-              <p className="text-gray-400">Source</p>
-              <p className="font-semibold text-gray-800 truncate">
-                {card.source}
-              </p>
-            </div>
-            <div>
-              <p className="text-gray-400">Modified on</p>
-              <p className="font-semibold text-gray-800 truncate">
-                {card.modifiedDate}
-              </p>
-            </div>
-            <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
-              + Activity
-            </div>
           </div>
-        </div>
+        </Link>
       </div>
     </div>
   );
