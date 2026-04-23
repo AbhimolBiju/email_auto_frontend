@@ -149,18 +149,18 @@ const LeadsPage: React.FC = () => {
                 />
               </div>
 
-              <Link
-                className="bg-[#6B66DA] text-white px-8 py-1.5 rounded-[10px] text-[14px] font-semi shadow-sm hover:bg-[#5a55c2] active:scale-95 transition-all whitespace-nowrap"
-                to={"/create-lead"}
-              >
-                Create Lead
-              </Link>
-              <div className="flex items-center gap-1.5 cursor-pointer">
+              <div className="flex items-center gap-4 cursor-pointer">
                 <span className="text-slate-400 text-sm font-semibold">
                   Sort by
                 </span>
                 <ChevronDown size={14} className="text-[#584FF7]" />
               </div>
+              <Link
+                className="mr-auto bg-[#6B66DA] text-white px-8 py-1.5 rounded-[10px] text-[14px] font-semi shadow-sm hover:bg-[#5a55c2] active:scale-95 transition-all whitespace-nowrap"
+                to={"/create-lead"}
+              >
+                Create Lead
+              </Link>
             </div>
 
             <div className="flex items-center gap-4">
