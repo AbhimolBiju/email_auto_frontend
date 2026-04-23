@@ -4,6 +4,7 @@ import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
 import emailIcon from "../../../assets/email.svg";
 import chatbotIcon from "../../../assets/chatbot.svg";
+import { Link } from "react-router-dom";
 
 interface Card {
   id: number;
@@ -62,11 +63,12 @@ const LeadSource = ({
             </span>
           </div>
 
-          <button
+          <Link
             className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
+            to={"/deals-progress"}
           >
             + Quick Deal
-          </button>
+          </Link>
         </div>
       </div>
     );
@@ -90,10 +92,12 @@ const LeadSource = ({
           {card.value}
         </h2>
 
-        <button className="w-full bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition">
+        <Link
+          className="w-full px-4 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
+          to={"/deals-progress"}
+        >
           + Quick Deal
-        </button>
-
+        </Link>
         <div className="w-full h-px bg-gray-300 my-2" />
 
         <div
