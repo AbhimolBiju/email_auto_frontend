@@ -71,6 +71,7 @@ export interface Lead {
   pep: PepStatus;
   responsible: string;
   stage: Stage;
+  is_favorite?: boolean;
   created_at: string;
   modified_at: string;
 }

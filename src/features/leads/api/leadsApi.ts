@@ -65,6 +65,10 @@ function mapRecordToLead(row: Record<string, unknown>): Lead {
     (row.delivery_channel as DeliveryChannel | undefined) ??
     "agent";
 
+  const isFavoriteRaw = row.is_favorite;
+  const is_favorite =
+    typeof isFavoriteRaw === "boolean" ? isFavoriteRaw : undefined;
+
   return {
     id: String(idVal ?? ""),
     name: String(row.name ?? row.full_name ?? contact?.full_name ?? ""),
@@ -82,6 +86,7 @@ function mapRecordToLead(row: Record<string, unknown>): Lead {
     pep,
     responsible: responsibleStr,
     stage,
+    is_favorite,
     created_at: iso(timestamps?.created_at ?? row.created_at),
     modified_at: iso(timestamps?.updated_at ?? row.updated_at ?? row.modified_at),
   };
@@ -173,4 +178,14 @@ export const leadsApi = {
       }),
 
   remove: (id: string): Promise<void> => apiClient.delete(`/leads/${id}/`),
+
+  toggleFavorite: async (
+    id: string,
+  ): Promise<{ id: string; is_favorite: boolean }> => {
+    const { data } = await apiClient.post<
+      ApiEnvelope<{ id: number | string; is_favorite: boolean }>
+    >(`/leads/${id}/favorite/`);
+    if (!data.success) throw new Error(data.message);
+    return { id: String(data.data.id), is_favorite: data.data.is_favorite };
+  },
 };
