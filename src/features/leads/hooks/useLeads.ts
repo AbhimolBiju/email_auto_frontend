@@ -83,6 +83,63 @@ export const useDeleteLead = () => {
   });
 };
 
+export const useToggleFavorite = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => leadsApi.toggleFavorite(id),
+    onMutate: async (id: string) => {
+      await qc.cancelQueries({ queryKey: leadKeys.lists() });
+      await qc.cancelQueries({ queryKey: leadKeys.detail(id) });
+
+      const prevLists = qc.getQueriesData<Lead[]>({ queryKey: leadKeys.lists() });
+      const prevDetail = qc.getQueryData<Lead>(leadKeys.detail(id));
+
+      // Optimistically toggle in all list caches
+      qc.setQueriesData<Lead[]>({ queryKey: leadKeys.lists() }, (old) => {
+        if (!old) return old;
+        return old.map((l) =>
+          l.id === id ? { ...l, is_favorite: !l.is_favorite } : l,
+        );
+      });
+
+      // Optimistically toggle in detail cache
+      qc.setQueryData<Lead>(leadKeys.detail(id), (old) => {
+        if (!old) return old;
+        return { ...old, is_favorite: !old.is_favorite };
+      });
+
+      return { prevLists, prevDetail };
+    },
+    onError: (_err, id, ctx) => {
+      if (ctx?.prevLists) {
+        for (const [key, data] of ctx.prevLists) {
+          qc.setQueryData(key, data);
+        }
+      }
+      if (ctx?.prevDetail) {
+        qc.setQueryData(leadKeys.detail(id), ctx.prevDetail);
+      }
+    },
+    onSuccess: (result) => {
+      // Ensure caches match server truth
+      qc.setQueriesData<Lead[]>({ queryKey: leadKeys.lists() }, (old) => {
+        if (!old) return old;
+        return old.map((l) =>
+          l.id === result.id ? { ...l, is_favorite: result.is_favorite } : l,
+        );
+      });
+      qc.setQueryData<Lead>(leadKeys.detail(result.id), (old) => {
+        if (!old) return old;
+        return { ...old, is_favorite: result.is_favorite };
+      });
+    },
+    onSettled: (_data, _err, id) => {
+      qc.invalidateQueries({ queryKey: leadKeys.lists() });
+      qc.invalidateQueries({ queryKey: leadKeys.detail(id) });
+    },
+  });
+};
+
 // ── Stats (static until you have a /stats endpoint) ──
 export const useLeadStats = (): StatData[] =>
   useMemo(
