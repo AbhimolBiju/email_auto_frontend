@@ -93,7 +93,7 @@ const CreateLead = () => {
         delivery_channel: preferredContact,
         pep: "no",
         responsible: "",
-        stage: "new_lead",
+        stage: "sales_qualified_lead",
       });
       navigate("/leads", {
         replace: true,

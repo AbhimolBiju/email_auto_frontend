@@ -139,7 +139,7 @@ export const leadsApi = {
             ? Number(dto.responsible)
             : null,
         stage: dto.stage,
-        status: "NEW",
+        status: "QUALIFIED",
         progress_score: 0,
         is_favorite: false,
         source: dto.source ?? null,
