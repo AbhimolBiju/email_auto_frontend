@@ -51,7 +51,7 @@ export const NAVIGATION_ITEMS: NavItem[] = [
   { title: "Policy Issuance", icon: FileText, href: "/policy" },
   { title: "Billing & Reconciliation", icon: Coins, href: "/billing" },
   { title: "Claims Management", icon: ShieldCheck, href: "#" },
-  { title: "Workflow Tasks", icon: Workflow, href: "#" },
+  { title: "Workflow Tasks", icon: Workflow, href: "/workflow" },
   { title: "Document Expiry", icon: AlertCircle, href: "#" },
   { title: "Service Requests", icon: Headset, href: "#" },
   { title: "Compliance & Security", icon: Lock, href: "#" },
