@@ -2,6 +2,8 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { leadsApi } from "@/features/leads/api/leadsApi";
+import axios from "axios";
+import type { ApiError } from "@/lib/apiEnvelope";
 import type {
   DeliveryChannel,
   InsuranceType,
@@ -33,6 +35,32 @@ const CreateLead = () => {
     useState<DeliveryChannel>("whatsapp");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  const friendlyError = (err: unknown): string => {
+    // Prefer backend's standardized error envelope if available.
+    if (axios.isAxiosError(err)) {
+      const data = err.response?.data as Partial<ApiError> | undefined;
+      if (data && data.success === false) {
+        // Show first field error if present (more helpful than status code).
+        const errors = data.errors as Record<string, unknown> | undefined;
+        if (errors && typeof errors === "object") {
+          const firstKey = Object.keys(errors)[0];
+          const firstVal = errors[firstKey];
+          if (Array.isArray(firstVal) && firstVal[0]) {
+            return `${firstKey}: ${String(firstVal[0])}`;
+          }
+          if (typeof firstVal === "string") {
+            return `${firstKey}: ${firstVal}`;
+          }
+        }
+        return data.message || "Request failed.";
+      }
+      return "Request failed. Please try again.";
+    }
+
+    if (err instanceof Error) return err.message;
+    return "Failed to create lead.";
+  };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,9 +102,7 @@ const CreateLead = () => {
         },
       });
     } catch (err) {
-      setSubmitError(
-        err instanceof Error ? err.message : "Failed to create lead.",
-      );
+      setSubmitError(friendlyError(err));
     } finally {
       setSubmitting(false);
     }
