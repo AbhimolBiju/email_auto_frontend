@@ -12,6 +12,7 @@ import Billing from "./features/billing/pages/billing";
 import Quotation from "./features/quotation/pages/quotation";
 import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 import InvoicePage from "./features/billing/pages/InvoicePage";
+import CorporateInvoicePage from "./features/billing/pages/CorporateInvoicePage";
 import LeadsPage from "./features/leads/pages/LeadsPage";
 import LeadDetails from "./features/leads/pages/LeadDetails";
 import { ErrorBoundary } from "react-error-boundary";
@@ -72,6 +73,10 @@ function App() {
               <Route path="tasks" element={<ComparisonTablePage />} />
 
               <Route path="invoice-page" element={<InvoicePage />} />
+              <Route
+                path="invoice-page/corporate"
+                element={<CorporateInvoicePage />}
+              />
             </Route>
           </Route>
         </Routes>
