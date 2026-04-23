@@ -135,15 +135,7 @@ function AdminLayout() {
           </div>
 
           <div className="flex items-center space-x-4">
-            <button
-              type="button"
-              onClick={() => void handleLogout()}
-              disabled={loggingOut}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
-            >
-              <LogOut size={18} className="text-[#6C66D2]" />
-              {loggingOut ? "Signing out…" : "Log out"}
-            </button>
+            
             <div className="relative group cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors">
               <Bell size={24} className="text-[#6C66D2]" />
               <div className="absolute top-2 right-2 w-3.5 h-3.5 bg-[#D97706] rounded-full border-2 border-white"></div>
