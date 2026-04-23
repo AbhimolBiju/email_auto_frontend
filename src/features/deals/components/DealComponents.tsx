@@ -65,7 +65,7 @@ const LeadSource = ({
 
           <Link
             className={`w-full ${compact ? "py-2" : "py-2.5"} rounded-full bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition`}
-            to={"#"}
+            to={"deal-form"}
           >
             + Quick Deal
           </Link>
@@ -94,7 +94,7 @@ const LeadSource = ({
 
         <Link
           className="w-full px-4 bg-indigo-600 text-white py-2 rounded-lg font-medium hover:bg-indigo-700 transition"
-          to={"/deals-progress"}
+          to={"/deal-form"}
         >
           + Quick Deal
         </Link>

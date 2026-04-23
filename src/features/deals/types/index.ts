@@ -1,3 +1,6 @@
+import type { FieldError } from "react-hook-form";
+import type { dealsSchema } from "../validation/validation";
+import * as z from "zod";
 export type Card = {
   id: number;
   title: string;
@@ -27,3 +30,25 @@ export type DealCardProps = {
   onCancel: () => void;
   onEditDataChange: (field: string, value: string) => void;
 };
+
+
+export type DealsFormData = z.infer<typeof dealsSchema>;
+
+export interface ModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+}
+
+export interface FormFieldProps {
+  label: string;
+  error?: FieldError;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export interface UploadedFilesState {
+  passport: string | null;
+  emiratesId: string | null;
+  mulkiya: string | null;
+}
