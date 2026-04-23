@@ -1,4 +1,4 @@
-import React, { useMemo, useState, type FC } from "react";
+import { useEffect, useMemo, useState, type FC } from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -22,6 +22,8 @@ import {
   Clock,
   ClipboardList,
 } from "lucide-react";
+import { apiClient } from "@/lib/apiClient";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 
 ChartJS.register(
   CategoryScale,
@@ -35,7 +37,16 @@ ChartJS.register(
 );
 
 // --- Mock Components for StatCard ---
-const StatCard = ({ data }) => {
+type StatCardData = {
+  id: string;
+  title: string;
+  value: string;
+  trend: number;
+  label: string;
+  icon: React.ElementType;
+};
+
+const StatCard = ({ data }: { data: StatCardData }) => {
   const Icon = data.icon;
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:shadow-md">
@@ -90,7 +101,7 @@ const GmDashboard: FC = () => {
     useState(false);
   const [showDeptDropdown, setShowDeptDropdown] = useState(false);
 
-  const stats = useMemo(
+  const baseStats = useMemo(
     () => [
       {
         id: "1",
@@ -160,6 +171,70 @@ const GmDashboard: FC = () => {
     [],
   );
 
+  const [stats, setStats] = useState(baseStats);
+
+  useEffect(() => {
+    const days =
+      activeTab === "7 days"
+        ? 7
+        : activeTab === "30 days"
+          ? 30
+          : activeTab === "90 days"
+            ? 90
+            : activeTab === "180 days"
+              ? 180
+              : 365;
+
+    const iconById = {
+      "1": Users,
+      "2": Briefcase,
+      "3": ClipboardList,
+      "4": Clock,
+      "5": FileText,
+      "6": Shuffle,
+      "7": DollarSign,
+      "8": RefreshCcw,
+    } as const;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await apiClient.get<
+          ApiEnvelope<{ cards: Array<Record<string, unknown>>; days: number }>
+        >("/api/dashboard/stats/", { params: { days } });
+
+        if (!data.success) return;
+        const cards = data.data?.cards ?? [];
+
+        const next = cards
+          .map((c) => {
+            const id = String(c.id ?? "");
+            const title = String(c.title ?? "");
+            const value = String(c.value ?? "");
+            const trendRaw = c.trend;
+            const trend =
+              typeof trendRaw === "number"
+                ? trendRaw
+                : Number.isFinite(Number(trendRaw))
+                  ? Number(trendRaw)
+                  : 0;
+            const label = String(c.label ?? "");
+            const icon = iconById[id as keyof typeof iconById] ?? Users;
+            return { id, title, value, trend, label, icon };
+          })
+          .filter((c) => c.id);
+
+        if (!cancelled && next.length) setStats(next);
+      } catch {
+        // Keep base stats on API error
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab]);
+
   // --- Product Mix Logic (Static as per original code) ---
   const productMixData = {
     labels: [
@@ -214,8 +289,12 @@ const GmDashboard: FC = () => {
       },
     };
 
-    const current =
-      dataMap[selectedSalesProduct] || dataMap["Property & Casuality"];
+    const key = (
+      selectedSalesProduct in dataMap
+        ? selectedSalesProduct
+        : "Property & Casuality"
+    ) as keyof typeof dataMap;
+    const current = dataMap[key];
 
     return {
       labels: months,
@@ -324,7 +403,10 @@ const GmDashboard: FC = () => {
       },
     };
 
-    const current = dataMap[selectedDept] || dataMap["Property & Casuality"];
+    const key = (
+      selectedDept in dataMap ? selectedDept : "Property & Casuality"
+    ) as keyof typeof dataMap;
+    const current = dataMap[key];
 
     return {
       labels: months,
