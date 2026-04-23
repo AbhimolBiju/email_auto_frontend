@@ -7,6 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver, type SubmitHandler } from "react-hook-form";
 import { dealsSchema } from "../validation/validation";
 import { useId, useState } from "react";
+import { apiClient } from "@/lib/apiClient";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 
 export const DealForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -42,8 +44,60 @@ export const DealForm: React.FC = () => {
   const onSubmit: SubmitHandler<DealsFormData> = async (data) => {
     setIsSubmitting(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      console.log("Form Submitted Successfully:", data);
+      const form = new FormData();
+
+      // Map UI (camelCase) -> backend Deal model (snake_case)
+      form.append("nationality", data.nationality);
+      form.append("emirates_id", data.emiratesId);
+      form.append("id_expiry_dt", data.idExpiryDate);
+      form.append("date_of_birth", data.dob);
+      form.append("gender", data.gender);
+      if (data.emirate) form.append("emirate", data.emirate);
+      form.append("license_no", data.licenseNo);
+      form.append("license_from_dt", data.licenseFromDate);
+      form.append("license_to_dt", data.licenseToDate);
+      form.append("chassis_number", data.chassisNo);
+      form.append("reg_number", data.registrationNo);
+      form.append("reg_dt", data.registrationDate);
+      form.append("plate_code", data.plateCode);
+      form.append("plate_source", data.plateSource);
+      form.append("tcf_number", data.tcfNo);
+      form.append("ncd_years", data.ncdYears);
+      form.append("traffic_tran_type", data.trafficTranType);
+      form.append("is_veh_brand_new", String(data.isVehicleBrandNew === "Yes"));
+      form.append("agency_repair", String(data.agencyRepair === "Yes"));
+
+      // Vehicle details
+      form.append("model_year", data.modelYear);
+      form.append("make_id", data.makeId);
+      form.append("model_id", data.modelId);
+      form.append("trim_id", data.trimId);
+      form.append("body_type_id", data.bodyTypeId);
+      form.append("engine_capacity_id", data.engineCapacity);
+      form.append("transmission_id", data.transmissionId);
+      form.append("is_gcc_spec", String(Boolean(data.isGccSpec)));
+      form.append("mileage", data.mileage);
+      form.append("valuation_date", data.valuationDate);
+
+      // Documents (typed fields + also append to legacy "documents")
+      (Object.entries(uploadedFiles) as Array<
+        [keyof UploadedFilesState, File | null]
+      >).forEach(([key, file]) => {
+        if (!file) return;
+        form.append(String(key), file);
+        form.append("documents", file);
+      });
+
+      const resp = await apiClient.post<ApiEnvelope<{ id: number }>>(
+        "/deals/create_deal/",
+        form,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        },
+      );
+      if (!resp.data.success) throw new Error(resp.data.message);
+
+      setIsUploadModalOpen(false);
     } catch (err) {
       console.error("Submission Error:", err);
     } finally {
