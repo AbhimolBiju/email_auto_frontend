@@ -48,7 +48,10 @@ export interface FormFieldProps {
 }
 
 export interface UploadedFilesState {
-  passport: string | null;
-  emiratesId: string | null;
-  mulkiya: string | null;
+  driving_license_front: File | null;
+  driving_license_back: File | null;
+  emirates_id_front: File | null;
+  emirates_id_back: File | null;
+  mulkiya_id_front: File | null;
+  mulkiya_id_back: File | null;
 }

@@ -1,4 +1,4 @@
-import { ChevronDown, FileWarning, Upload, X } from "lucide-react";
+import { FileWarning, Upload, X } from "lucide-react";
 import { FormField } from "../components/FormField";
 import { CARD_STYLE, INPUT_STYLE, LABEL_STYLE } from "../constants/constant";
 import { Modal } from "../components/Modal";
@@ -6,17 +6,21 @@ import type { DealsFormData, UploadedFilesState } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver, type SubmitHandler } from "react-hook-form";
 import { dealsSchema } from "../validation/validation";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export const DealForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
 
-  const [uploadedFiles] = useState<UploadedFilesState>({
-    passport: null,
-    emiratesId: null,
-    mulkiya: null,
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFilesState>({
+    driving_license_front: null,
+    driving_license_back: null,
+    emirates_id_front: null,
+    emirates_id_back: null,
+    mulkiya_id_front: null,
+    mulkiya_id_back: null,
   });
+  const fileInputIdBase = useId();
 
   const {
     register,
@@ -52,10 +56,39 @@ export const DealForm: React.FC = () => {
     label: string;
     placeholder: string;
   }> = [
-    { id: "passport", label: "Passport ID", placeholder: "myPassport.pdf" },
-    { id: "emiratesId", label: "Emirates ID", placeholder: "myEID.pdf" },
-    { id: "mulkiya", label: "Mulkiya ID", placeholder: "myMulkiyaID.pdf" },
+    {
+      id: "driving_license_front",
+      label: "Driving License (Front)",
+      placeholder: "driving_license_front.jpg",
+    },
+    {
+      id: "driving_license_back",
+      label: "Driving License (Back)",
+      placeholder: "driving_license_back.jpg",
+    },
+    {
+      id: "emirates_id_front",
+      label: "Emirates ID (Front)",
+      placeholder: "emirates_id_front.jpg",
+    },
+    {
+      id: "emirates_id_back",
+      label: "Emirates ID (Back)",
+      placeholder: "emirates_id_back.jpg",
+    },
+    {
+      id: "mulkiya_id_front",
+      label: "Mulkiya ID (Front)",
+      placeholder: "mulkiya_id_front.jpg",
+    },
+    {
+      id: "mulkiya_id_back",
+      label: "Mulkiya ID (Back)",
+      placeholder: "mulkiya_id_back.jpg",
+    },
   ];
+
+  const docCount = Object.values(uploadedFiles).filter(Boolean).length;
 
   return (
     <div className="space-y-8">
@@ -73,38 +106,82 @@ export const DealForm: React.FC = () => {
             <X size={18} />
           </button>
         </div>
-        <div className="p-6 space-y-6">
-          {docFields.map((doc) => (
-            <div key={doc.id} className="space-y-2">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-tight">
-                {doc.label}
-              </label>
-              <div className="flex gap-3 items-start">
-                <div className="flex-1 space-y-1">
-                  <input
-                    type="text"
-                    placeholder={uploadedFiles[doc.id] || doc.placeholder}
-                    className={`${INPUT_STYLE} placeholder:text-slate-400 ${!uploadedFiles[doc.id] ? "bg-slate-50 border-slate-100" : ""}`}
-                    readOnly
-                  />
-                  {!uploadedFiles[doc.id] && (
-                    <div className="flex items-center gap-1 text-[10px] text-amber-600 font-medium px-1">
-                      <FileWarning size={10} />
-                      <span>file not found</span>
-                    </div>
-                  )}
-                </div>
-                <button
-                  type="button"
-                  className="flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 px-4 py-2 rounded-md text-sm font-semibold transition-all h-10"
+        <div className="p-6 overflow-y-auto flex-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {docFields.map((doc, idx) => {
+              const file = uploadedFiles[doc.id];
+              const inputId = `${fileInputIdBase}-${idx}`;
+              return (
+                <div
+                  key={doc.id}
+                  className="rounded-xl border border-slate-200 bg-white p-4"
                 >
-                  <Upload size={14} />
-                  Upload File
-                </button>
-              </div>
-            </div>
-          ))}
-          <p className="text-xs text-slate-400 italic">0 documents found</p>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <label
+                        htmlFor={inputId}
+                        className="block text-xs font-semibold text-slate-400 uppercase tracking-tight"
+                      >
+                        {doc.label}
+                      </label>
+                      <div className="mt-2 text-sm font-semibold text-slate-800 truncate">
+                        {file?.name ?? doc.placeholder}
+                      </div>
+                      {!file ? (
+                        <div className="mt-1 flex items-center gap-1 text-[10px] text-amber-600 font-medium">
+                          <FileWarning size={10} />
+                          <span>file not selected</span>
+                        </div>
+                      ) : (
+                        <div className="mt-1 text-[10px] text-emerald-600 font-medium">
+                          Ready to upload
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <input
+                        id={inputId}
+                        type="file"
+                        accept="image/*,.pdf"
+                        className="hidden"
+                        onChange={(e) => {
+                          const next = e.target.files?.[0] ?? null;
+                          setUploadedFiles((prev) => ({
+                            ...prev,
+                            [doc.id]: next,
+                          }));
+                        }}
+                      />
+                      <label
+                        htmlFor={inputId}
+                        className="inline-flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3 py-2 rounded-md text-xs font-semibold transition-all cursor-pointer"
+                      >
+                        <Upload size={14} />
+                        Choose
+                      </label>
+                      {file ? (
+                        <button
+                          type="button"
+                          className="inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-200 hover:bg-slate-50 text-slate-500 transition"
+                          title="Remove"
+                          onClick={() =>
+                            setUploadedFiles((prev) => ({ ...prev, [doc.id]: null }))
+                          }
+                        >
+                          <X size={14} />
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-4 text-xs text-slate-400 italic">
+            {docCount} of {docFields.length} documents selected
+          </p>
         </div>
         <div className="p-6 pt-0 flex gap-3">
           <button
@@ -156,7 +233,7 @@ export const DealForm: React.FC = () => {
                 Upload Files
               </button>
               <span className="text-xs text-slate-400 italic">
-                0 documents found
+                {docCount} documents selected
               </span>
             </div>
           </div>
