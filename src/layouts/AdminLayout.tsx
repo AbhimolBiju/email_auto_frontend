@@ -1,17 +1,35 @@
 import { useCallback, useState } from "react";
-import { Bell, ChevronDown, LogOut, Menu, Search } from "lucide-react";
+import {
+  Bell,
+  ChevronDown,
+  ChevronUp,
+  LogOut,
+  Menu,
+  Search,
+} from "lucide-react";
 import { NAVIGATION_ITEMS } from "@/constants/navItems";
 import NavLink from "@/components/ui/NavLink";
 import { Outlet, useNavigate } from "react-router-dom";
 import BrandLogo from "@/assets/icons/brand_logo.svg";
 import { logout } from "@/features/auth/authApi";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 
 function AdminLayout() {
   const navigate = useNavigate();
   const [loggingOut, setLoggingOut] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [openMenus, setOpenMenus] = useState<string[]>(["Lead Management"]);
-  // const [activeItem, setActiveItem] = useState<string>("Leads");
+  const [isSettingsOpen, setIsSettingsOpen] = useState(true);
+
+  const subItems = [
+    { label: "Change Password" },
+    { label: "Notifications" },
+    { label: "Terms & Conditions" },
+  ];
 
   const toggleSidebar = useCallback(() => {
     setIsCollapsed((prev) => !prev);
@@ -140,15 +158,69 @@ function AdminLayout() {
                   Sales Manager
                 </span>
               </div>
-              <div className="relative">
-                <div className="w-11 h-11 rounded-full border-2 border-[#D97706] p-0.5 overflow-hidden">
-                  <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop"
-                    alt="User"
-                    className="w-full h-full rounded-full object-cover"
-                  />
-                </div>
-              </div>
+              <Popover>
+                {/* Profile Icon Trigger */}
+                <PopoverTrigger asChild className="cursor-pointer">
+                  <button className="relative outline-none group">
+                    <div className="w-11 h-11 rounded-full border-2 border-[#D97706] p-0.5 overflow-hidden transition-ring duration-200 group-focus-visible:ring-2 group-focus-visible:ring-[#D97706] group-focus-visible:ring-offset-2">
+                      <img
+                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop"
+                        alt="User"
+                        className="w-full h-full rounded-full object-cover"
+                      />
+                    </div>
+                  </button>
+                </PopoverTrigger>
+
+                {/* Popover Menu Content */}
+                <PopoverContent
+                  align="end"
+                  sideOffset={12}
+                  className="p-0 border border-slate-100"
+                >
+                  <div className="flex flex-col">
+                    {/* My Profile */}
+                    <button className="w-full text-left px-5 py-4 hover:bg-slate-50 transition-colors border-b border-slate-100 font-medium text-[16px] text-[#2D3E50]">
+                      My Profile
+                    </button>
+
+                    {/* Settings Parent */}
+                    <button
+                      onClick={() => setIsSettingsOpen(!isSettingsOpen)}
+                      className="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-50 transition-colors border-b border-slate-100 font-medium text-[16px] text-[#2D3E50]"
+                    >
+                      <span>Settings</span>
+                      {isSettingsOpen ? (
+                        <ChevronUp className="w-5 h-5 text-slate-900 stroke-[2.5px]" />
+                      ) : (
+                        <ChevronDown className="w-5 h-5 text-slate-400 stroke-[2.5px]" />
+                      )}
+                    </button>
+
+                    {/* Expanded Settings Sub-menu */}
+                    {isSettingsOpen && (
+                      <div className="bg-white">
+                        {subItems.map((item) => (
+                          <button
+                            key={item.label}
+                            className="w-full text-left pl-12 pr-5 py-3.5 hover:bg-slate-50 transition-colors border-b border-slate-100 text-[15px] text-[#42526E]"
+                          >
+                            {item.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Logout */}
+                    <button
+                      onClick={handleLogout}
+                      className="w-full text-left px-5 py-4 hover:bg-slate-50 transition-colors font-medium text-[16px] text-[#2D3E50]"
+                    >
+                      Logout
+                    </button>
+                  </div>
+                </PopoverContent>
+              </Popover>
               <ChevronDown size={18} className="text-[#6C66D2]" />
             </div>
           </div>
