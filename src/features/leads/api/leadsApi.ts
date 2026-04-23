@@ -8,6 +8,9 @@ import type {
   DeliveryChannel,
   Stage,
   UpdateLeadDto,
+  InsuranceType,
+  SubType,
+  LeadSource,
 } from "../types/types";
 
 export interface LeadsQueryParams {
@@ -73,6 +76,9 @@ function mapRecordToLead(row: Record<string, unknown>): Lead {
     email: String(row.email ?? ""),
     product_type: product,
     delivery_channel: delivery,
+    insurance_type: row.insurance_type as InsuranceType | undefined,
+    sub_type: row.sub_type as SubType | undefined,
+    source: row.source as LeadSource | undefined,
     pep,
     responsible: responsibleStr,
     stage,
@@ -119,6 +125,8 @@ export const leadsApi = {
         phone_number: dto.mobile || null,
         email: dto.email,
         product_type: dto.product_type,
+        insurance_type: dto.insurance_type ?? null,
+        sub_type: dto.sub_type ?? null,
         delivery_channel: dto.delivery_channel,
         is_pep: dto.pep,
         responsible:
@@ -129,6 +137,7 @@ export const leadsApi = {
         status: "NEW",
         progress_score: 0,
         is_favorite: false,
+        source: dto.source ?? null,
         notes: "",
       },
     );
