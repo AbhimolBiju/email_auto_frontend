@@ -9,12 +9,58 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "../components/FormField";
 import { Select } from "../components/Select";
 import { Input } from "../components/Input";
-import { CalendarIcon, Loader2, Download } from "lucide-react";
+import { CalendarIcon, Loader2, Download, Upload } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { InvoiceIllustration } from "../../policy/components/InvoiceIllustration";
 export default function InvoicePage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [attachmentFiles, setAttachmentFiles] = useState({
+    policyDocs: ["PRO_DOC1124.pdf", "User Manual.pdf"],
+    policySchedule: "Schedule.pdf",
+    creditNote: "",
+    debitInvoice: "",
+    otherDocuments: "",
+  });
+
+  const handleFileUpload = (
+    section:
+      | "policyDocs"
+      | "policySchedule"
+      | "creditNote"
+      | "debitInvoice"
+      | "otherDocuments",
+    index: number | null,
+    file: File | null,
+  ) => {
+    if (!file) return;
+
+    setAttachmentFiles((prev) => {
+      if (section === "policyDocs" && typeof index === "number") {
+        const updated = [...prev.policyDocs];
+        updated[index] = file.name;
+        return { ...prev, policyDocs: updated };
+      }
+
+      if (section === "policySchedule") {
+        return { ...prev, policySchedule: file.name };
+      }
+
+      if (section === "creditNote") {
+        return { ...prev, creditNote: file.name };
+      }
+
+      if (section === "debitInvoice") {
+        return { ...prev, debitInvoice: file.name };
+      }
+
+      if (section === "otherDocuments") {
+        return { ...prev, otherDocuments: file.name };
+      }
+
+      return prev;
+    });
+  };
 
   const {
     register,
@@ -131,7 +177,6 @@ export default function InvoicePage() {
                     )}
                   />
                 </FormField>
-                
 
                 <FormField
                   label="Name"
@@ -146,7 +191,10 @@ export default function InvoicePage() {
                   error={errors.occupation}
                   className="md:col-span-4"
                 >
-                  <Input {...register("occupation")} error={errors.occupation} />
+                  <Input
+                    {...register("occupation")}
+                    error={errors.occupation}
+                  />
                 </FormField>
 
                 <FormField
@@ -227,7 +275,10 @@ export default function InvoicePage() {
                   error={errors.emiratesId}
                   className="md:col-span-3"
                 >
-                  <Input {...register("emiratesId")} error={errors.emiratesId} />
+                  <Input
+                    {...register("emiratesId")}
+                    error={errors.emiratesId}
+                  />
                 </FormField>
 
                 <FormField
@@ -362,7 +413,6 @@ export default function InvoicePage() {
                 </div>
               </div>
             </div>
-            
 
             {/* Address Section */}
             {/* <Card className="p-6 border border-slate-200 bg-white">
@@ -436,79 +486,167 @@ export default function InvoicePage() {
               <h2 className="text-base font-semibold text-slate-800 mb-6">
                 Attachments
               </h2>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="space-y-6">
-                  <div className="grid gap-3">
-                    <div className="text-sm font-semibold text-slate-700">
-                      Policy documents:
-                    </div>
-                    <div className="space-y-2">
-                      {[
-                        { name: "PRO_DOC1124.pdf", icon: "📄" },
-                        { name: "User_Manual.pdf", icon: "📄" },
-                      ].map((doc, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3"
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-slate-700">{doc.icon}</span>
-                            <p className="text-xs font-medium text-slate-700">
-                              {doc.name}
-                            </p>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div className="space-y-4">
+                  <div className="grid gap-2">
+                    <label className="text-xs font-semibold text-slate-700">
+                      Policy Documents
+                    </label>
+                    <div className="flex flex-col gap-3">
+                      {attachmentFiles.policyDocs.map((name, idx) => (
+                        <div key={idx} className="flex items-center gap-3">
+                          <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                            {name}
                           </div>
-                          <button className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-200">
-                            <Download size={16} />
-                          </button>
+                          <label
+                            htmlFor={`policy-doc-${idx}`}
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                          >
+                            <Upload size={16} />
+                            Upload File
+                          </label>
+                          <input
+                            id={`policy-doc-${idx}`}
+                            type="file"
+                            accept="application/pdf"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleFileUpload(
+                                "policyDocs",
+                                idx,
+                                e.target.files?.[0] ?? null,
+                              )
+                            }
+                          />
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="grid gap-3">
-                    <div className="text-sm font-semibold text-slate-700">
-                      Policy Schedule:
-                    </div>
-                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-blue-600">📄</span>
-                        <p className="text-xs font-medium text-slate-700">
-                          Schedule.doc
-                        </p>
+                  <div className="grid gap-2">
+                    <label className="text-xs font-semibold text-slate-700">
+                      Policy Schedule
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        {attachmentFiles.policySchedule}
                       </div>
-                      <button className="rounded-lg p-2 text-slate-600 transition hover:bg-slate-200">
-                        <Download size={16} />
-                      </button>
+                      <label
+                        htmlFor="policy-schedule"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <Upload size={16} />
+                        Upload File
+                      </label>
+                      <input
+                        id="policy-schedule"
+                        type="file"
+                        accept="application/pdf"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(
+                            "policySchedule",
+                            null,
+                            e.target.files?.[0] ?? null,
+                          )
+                        }
+                      />
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between text-sm font-semibold text-slate-700 border-b border-slate-200 pb-3">
-                    <span>Credit Note:</span>
-                    <span className="text-slate-500">No attachments</span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm font-semibold text-slate-700">
-                      Debit Note/Invoice:
-                    </span>
-                    <div className="flex-1 flex items-center justify-between rounded-2xl border border-slate-200 bg-blue-50 p-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-blue-600">📄</span>
-                        <p className="text-xs font-medium text-slate-700">
-                          INVOICE12456054.pdf
-                        </p>
+                <div className="space-y-4">
+                  <div className="grid gap-2">
+                    <label className="text-xs font-semibold text-slate-700">
+                      Credit Note
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        {attachmentFiles.creditNote || "No Attachments"}
                       </div>
-                      <button className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-100">
-                        <Download size={16} />
-                      </button>
+                      <label
+                        htmlFor="credit-note"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <Upload size={16} />
+                        Upload File
+                      </label>
+                      <input
+                        id="credit-note"
+                        type="file"
+                        accept="application/pdf"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(
+                            "creditNote",
+                            null,
+                            e.target.files?.[0] ?? null,
+                          )
+                        }
+                      />
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-sm font-semibold text-slate-700 border-t border-slate-200 pt-3">
-                    <span>Other Documents:</span>
-                    <span className="text-slate-500">No attachments</span>
+                  <div className="grid gap-2">
+                    <label className="text-xs font-semibold text-slate-700">
+                      Upload Debit Note/Invoice
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        {attachmentFiles.debitInvoice || "No Attachments"}
+                      </div>
+                      <label
+                        htmlFor="debit-invoice"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <Upload size={16} />
+                        Upload File
+                      </label>
+                      <input
+                        id="debit-invoice"
+                        type="file"
+                        accept="application/pdf"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(
+                            "debitInvoice",
+                            null,
+                            e.target.files?.[0] ?? null,
+                          )
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid gap-2">
+                    <label className="text-xs font-semibold text-slate-700">
+                      Other Documents
+                    </label>
+                    <div className="flex items-center gap-3">
+                      <div className="flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+                        {attachmentFiles.otherDocuments || "No Attachments"}
+                      </div>
+                      <label
+                        htmlFor="other-documents"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <Upload size={16} />
+                        Upload File
+                      </label>
+                      <input
+                        id="other-documents"
+                        type="file"
+                        accept="application/pdf"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileUpload(
+                            "otherDocuments",
+                            null,
+                            e.target.files?.[0] ?? null,
+                          )
+                        }
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
