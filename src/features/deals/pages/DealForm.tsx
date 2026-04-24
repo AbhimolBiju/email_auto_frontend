@@ -9,7 +9,7 @@ import { dealsSchema } from "../validation/validation";
 import { useId, useState } from "react";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
-
+import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
 export const DealForm: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
@@ -80,9 +80,11 @@ export const DealForm: React.FC = () => {
       form.append("valuation_date", data.valuationDate);
 
       // Documents (typed fields + also append to legacy "documents")
-      (Object.entries(uploadedFiles) as Array<
-        [keyof UploadedFilesState, File | null]
-      >).forEach(([key, file]) => {
+      (
+        Object.entries(uploadedFiles) as Array<
+          [keyof UploadedFilesState, File | null]
+        >
+      ).forEach(([key, file]) => {
         if (!file) return;
         form.append(String(key), file);
         form.append("documents", file);
@@ -220,7 +222,10 @@ export const DealForm: React.FC = () => {
                           className="inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-200 hover:bg-slate-50 text-slate-500 transition"
                           title="Remove"
                           onClick={() =>
-                            setUploadedFiles((prev) => ({ ...prev, [doc.id]: null }))
+                            setUploadedFiles((prev) => ({
+                              ...prev,
+                              [doc.id]: null,
+                            }))
                           }
                         >
                           <X size={14} />
@@ -265,13 +270,7 @@ export const DealForm: React.FC = () => {
                 Create a New Deal with your Potential Customer
               </p>
             </div>
-            <div className="hidden md:block">
-              <img
-                src="https://cdni.iconscout.com/illustration/premium/thumb/business-deal-illustration-download-in-svg-png-gif-file-formats--agreement-handshake-partnership-pack-people-illustrations-4491740.png"
-                alt="Deal"
-                className="h-20 opacity-80"
-              />
-            </div>
+            <img src={Newgroup} alt="" />
           </div>
 
           {/* Document Upload Section Trigger */}
