@@ -10,9 +10,13 @@ import { useId, useState } from "react";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
+import { useNavigate } from "react-router-dom";
 export const DealForm: React.FC = () => {
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [createdDealId, setCreatedDealId] = useState<number | null>(null);
 
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFilesState>({
     driving_license_front: null,
@@ -47,6 +51,14 @@ export const DealForm: React.FC = () => {
       const form = new FormData();
 
       // Map UI (camelCase) -> backend Deal model (snake_case)
+      // Lead info (required if you want backend to auto-create Lead)
+      form.append("name", data.name);
+      form.append("email", data.email);
+      if (data.mobile) {
+        form.append("mobile_number", data.mobile);
+        form.append("phone_number", data.mobile);
+      }
+
       form.append("nationality", data.nationality);
       form.append("emirates_id", data.emiratesId);
       form.append("id_expiry_dt", data.idExpiryDate);
@@ -100,6 +112,8 @@ export const DealForm: React.FC = () => {
       if (!resp.data.success) throw new Error(resp.data.message);
 
       setIsUploadModalOpen(false);
+      setCreatedDealId(resp.data.data?.id ?? null);
+      setSuccessOpen(true);
     } catch (err) {
       console.error("Submission Error:", err);
     } finally {
@@ -258,6 +272,43 @@ export const DealForm: React.FC = () => {
         </div>
       </Modal>
 
+      {/* Success Modal */}
+      <Modal isOpen={successOpen} onClose={() => setSuccessOpen(false)}>
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+          <h3 className="font-bold text-slate-800">Deal created</h3>
+          <button
+            onClick={() => setSuccessOpen(false)}
+            className="text-slate-400 hover:text-slate-600 transition-colors bg-white border border-slate-200 p-1.5 rounded-full"
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <div className="p-6">
+          <p className="text-sm text-slate-600">
+            Your deal was created successfully
+            {createdDealId ? (
+              <span className="font-semibold text-slate-800">
+                {" "}
+                (ID: {createdDealId})
+              </span>
+            ) : null}
+            .
+          </p>
+        </div>
+        <div className="p-6 pt-0 flex gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setSuccessOpen(false);
+              navigate("/deals");
+            }}
+            className="flex-1 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-lg font-bold text-sm shadow-md shadow-indigo-200 transition-all active:scale-[0.98]"
+          >
+            OK
+          </button>
+        </div>
+      </Modal>
+
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
         <div className={CARD_STYLE}>
           {/* Header */}
@@ -294,6 +345,30 @@ export const DealForm: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Left Column: Customer Info */}
             <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-5">
+              <FormField label="Customer Name" error={errors.name}>
+                <input
+                  {...register("name")}
+                  placeholder="Customer name"
+                  className={INPUT_STYLE}
+                />
+              </FormField>
+
+              <FormField label="Customer Email" error={errors.email}>
+                <input
+                  {...register("email")}
+                  placeholder="customer@email.com"
+                  className={INPUT_STYLE}
+                />
+              </FormField>
+
+              <FormField label="Customer Mobile" error={errors.mobile}>
+                <input
+                  {...register("mobile")}
+                  placeholder="+971..."
+                  className={INPUT_STYLE}
+                />
+              </FormField>
+
               <FormField label="Nationality" error={errors.nationality}>
                 <select {...register("nationality")} className={INPUT_STYLE}>
                   <option value="UAE Citizen">UAE Citizen</option>
