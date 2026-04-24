@@ -1,6 +1,6 @@
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { leadsApi } from "@/features/leads/api/leadsApi";
 import axios from "axios";
 import type { ApiError } from "@/lib/apiEnvelope";
@@ -11,6 +11,9 @@ import type {
   ProductType,
 } from "@/features/leads/types/types";
 import Group from "@/assets/Group.svg";
+import AppBreadcrumb, {
+  type BreadcrumbStep,
+} from "@/components/ui/AppBreadcrumb";
 const coverTypes = [
   // Backend: Lead.SUB_TYPE_CHOICES in `promise_backend/leads/models.py`
   { value: "comprehensive_agency", label: "Comprehensive - Agency" },
@@ -108,16 +111,20 @@ const CreateLead = () => {
     }
   };
 
+  const breadcrumbs: BreadcrumbStep[] = [
+    {
+      label: "Leads",
+      href: "/leads",
+    },
+    {
+      label: "Add New Lead",
+    },
+  ];
   return (
     <div className="min-h-screen bg-[#E9EDF5] p-4 sm:p-8 animate-in">
-      <div className="flex items-center gap-2 text-[10px] text-slate-500 font-bold uppercase mb-8">
-        <span>Home</span>
-        <ChevronRight size={10} />
-        <span>Leads</span>
-        <ChevronRight size={10} />
-        <span className="text-black">Add New Lead</span>
+      <div className="pb-6">
+        <AppBreadcrumb items={breadcrumbs} />
       </div>
-
       <div className="flex flex-col lg:flex-row gap-12 items-start max-w-[1400px]">
         <div
           className="bg-white border border-slate-200 shadow-sm overflow-hidden"
@@ -338,12 +345,12 @@ const CreateLead = () => {
                 {submitting ? "Creating..." : "Create Lead"}
               </button>
 
-              <a
+              <Link
+                to={"/leads"}
                 className="bg-white border border-slate-200 text-slate-400 px-10 py-3 rounded-[10px] text-[14px] font-bold shadow-sm hover:bg-slate-50 transition-all"
-                href="/leads"
               >
                 Cancel
-              </a>
+              </Link>
             </div>
           </form>
         </div>

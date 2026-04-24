@@ -50,7 +50,6 @@ const LeadDetails: React.FC = () => {
     );
 
   const breadcrumbs: BreadcrumbStep[] = [
-    { label: "Dashboard", href: "#" },
     { label: "Leads", href: "/leads" },
     { label: lead.name },
   ];
