@@ -2,6 +2,9 @@ import * as z from "zod";
 
 export const dealsSchema = z.object({
   // Customer Details
+  name: z.string().min(1, "Required"),
+  email: z.string().email("Invalid email"),
+  mobile: z.string().optional(),
   nationality: z.string().min(1, "Required"),
   emiratesId: z.string().regex(/^GRP-\d{4}-\d{5}$/, "Format: GRP-2024-11111"),
   idExpiryDate: z.string().min(1, "Required"),

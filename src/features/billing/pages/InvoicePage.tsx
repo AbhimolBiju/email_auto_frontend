@@ -76,9 +76,9 @@ export default function InvoicePage() {
     <div className=" bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
       <div className="w-full max-w-7xl bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-10 flex flex-col gap-8">
         {/* Top Illustration Section */}
-        <div className="flex items-center justify-center p-4 w-full">
+        {/* <div className="flex items-center justify-center p-4 w-full">
           <InvoiceIllustration />
-        </div>
+        </div> */}
 
         {/* Form Section */}
         <div className="w-full">
@@ -109,253 +109,263 @@ export default function InvoicePage() {
           </header>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-6">
-              <FormField
-                label="Title"
-                error={errors.title}
-                className="md:col-span-1"
-              >
-                <Controller
-                  name="title"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={[
-                        { value: "Mr.", label: "Mr." },
-                        { value: "Ms.", label: "Ms." },
-                      ]}
-                      error={errors.title}
-                    />
-                  )}
-                />
-              </FormField>
+            <div className="grid grid-cols-1 md:grid-cols-2">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-x-4 gap-y-6">
+                <FormField
+                  label="Title"
+                  error={errors.title}
+                  className="md:col-span-2"
+                >
+                  <Controller
+                    name="title"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={[
+                          { value: "Mr.", label: "Mr." },
+                          { value: "Ms.", label: "Ms." },
+                        ]}
+                        error={errors.title}
+                      />
+                    )}
+                  />
+                </FormField>
+                
 
-              <FormField
-                label="Name"
-                error={errors.name}
-                className="md:col-span-3"
-              >
-                <Input {...register("name")} error={errors.name} />
-              </FormField>
+                <FormField
+                  label="Name"
+                  error={errors.name}
+                  className="md:col-span-4"
+                >
+                  <Input {...register("name")} error={errors.name} />
+                </FormField>
 
-              <FormField
-                label="Occupation"
-                error={errors.occupation}
-                className="md:col-span-4"
-              >
-                <Input {...register("occupation")} error={errors.occupation} />
-              </FormField>
+                <FormField
+                  label="Occupation"
+                  error={errors.occupation}
+                  className="md:col-span-4"
+                >
+                  <Input {...register("occupation")} error={errors.occupation} />
+                </FormField>
 
-              <FormField
-                label="Address"
-                error={errors.address}
-                className="md:col-span-5"
-              >
-                <Input {...register("address")} error={errors.address} />
-              </FormField>
+                <FormField
+                  label="Address"
+                  error={errors.address}
+                  className="md:col-span-5"
+                >
+                  <Input {...register("address")} error={errors.address} />
+                </FormField>
 
-              <FormField
-                label="Email"
-                error={errors.email}
-                className="md:col-span-3"
-              >
-                <Input
-                  {...register("email")}
+                <FormField
+                  label="Email"
                   error={errors.email}
-                  type="email"
-                />
-              </FormField>
-
-              <FormField
-                label="Mobile No."
-                error={errors.mobileNo}
-                className="md:col-span-2"
-              >
-                <Input {...register("mobileNo")} error={errors.mobileNo} />
-              </FormField>
-
-              <FormField
-                label="Phone No."
-                error={errors.phoneNo}
-                className="md:col-span-3"
-              >
-                <Input {...register("phoneNo")} error={errors.phoneNo} />
-              </FormField>
-
-              <FormField
-                label="Date of Birth"
-                error={errors.dob}
-                className="md:col-span-2"
-              >
-                <div className="relative">
+                  className="md:col-span-5"
+                >
                   <Input
-                    {...register("dob")}
-                    type="date"
-                    error={errors.dob}
-                    className="pr-10"
+                    {...register("email")}
+                    error={errors.email}
+                    type="email"
                   />
-                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
-                </div>
-              </FormField>
+                </FormField>
 
-              <FormField
-                label="Gender"
-                error={errors.gender}
-                className="md:col-span-2"
-              >
-                <Controller
-                  name="gender"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={[
-                        { value: "Male", label: "Male" },
-                        { value: "Female", label: "Female" },
-                      ]}
-                      error={errors.gender}
+                <FormField
+                  label="Mobile No."
+                  error={errors.mobileNo}
+                  className="md:col-span-4"
+                >
+                  <Input {...register("mobileNo")} error={errors.mobileNo} />
+                </FormField>
+
+                <FormField
+                  label="Phone No."
+                  error={errors.phoneNo}
+                  className="md:col-span-3"
+                >
+                  <Input {...register("phoneNo")} error={errors.phoneNo} />
+                </FormField>
+
+                <FormField
+                  label="Date of Birth"
+                  error={errors.dob}
+                  className="md:col-span-4"
+                >
+                  <div className="relative">
+                    <Input
+                      {...register("dob")}
+                      type="date"
+                      error={errors.dob}
+                      className="pr-10"
                     />
-                  )}
-                />
-              </FormField>
+                    <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  </div>
+                </FormField>
 
-              <FormField
-                label="Emirates Id"
-                error={errors.emiratesId}
-                className="md:col-span-3"
-              >
-                <Input {...register("emiratesId")} error={errors.emiratesId} />
-              </FormField>
-
-              <FormField
-                label="ID-Expiry Date"
-                error={errors.idExpiryDate}
-                className="md:col-span-3"
-              >
-                <div className="relative">
-                  <Input
-                    {...register("idExpiryDate")}
-                    type="date"
-                    error={errors.idExpiryDate}
-                    className="pr-10"
+                <FormField
+                  label="Gender"
+                  error={errors.gender}
+                  className="md:col-span-2"
+                >
+                  <Controller
+                    name="gender"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={[
+                          { value: "Male", label: "Male" },
+                          { value: "Female", label: "Female" },
+                        ]}
+                        error={errors.gender}
+                      />
+                    )}
                   />
-                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
-                </div>
-              </FormField>
+                </FormField>
 
-              <FormField
-                label="Nationality"
-                error={errors.nationality}
-                className="md:col-span-3"
-              >
-                <Input
-                  {...register("nationality")}
+                <FormField
+                  label="Emirates Id"
+                  error={errors.emiratesId}
+                  className="md:col-span-3"
+                >
+                  <Input {...register("emiratesId")} error={errors.emiratesId} />
+                </FormField>
+
+                <FormField
+                  label="ID-Expiry Date"
+                  error={errors.idExpiryDate}
+                  className="md:col-span-4"
+                >
+                  <div className="relative">
+                    <Input
+                      {...register("idExpiryDate")}
+                      type="date"
+                      error={errors.idExpiryDate}
+                      className="pr-10"
+                    />
+                    <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  </div>
+                </FormField>
+
+                <FormField
+                  label="Nationality"
                   error={errors.nationality}
-                />
-              </FormField>
-
-              <FormField
-                label="Producer"
-                error={errors.producer}
-                className="md:col-span-3"
-              >
-                <Controller
-                  name="producer"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={[{ value: "GIG", label: "GIG" }]}
-                      error={errors.producer}
-                    />
-                  )}
-                />
-              </FormField>
-
-              <FormField
-                label="Main Customer"
-                error={errors.mainCustomer}
-                className="md:col-span-6"
-              >
-                <Input
-                  {...register("mainCustomer")}
-                  error={errors.mainCustomer}
-                />
-              </FormField>
-
-              <FormField
-                label="Creation Date"
-                error={errors.creationDate}
-                className="md:col-span-3"
-              >
-                <div className="relative">
+                  className="md:col-span-3"
+                >
                   <Input
-                    {...register("creationDate")}
-                    type="date"
-                    error={errors.creationDate}
-                    className="pr-10"
+                    {...register("nationality")}
+                    error={errors.nationality}
                   />
-                  <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
-                </div>
-              </FormField>
+                </FormField>
 
-              <FormField
-                label="Resident"
-                error={errors.resident}
-                className="md:col-span-3"
-              >
-                <Input {...register("resident")} error={errors.resident} />
-              </FormField>
+                <FormField
+                  label="Producer"
+                  error={errors.producer}
+                  className="md:col-span-3"
+                >
+                  <Controller
+                    name="producer"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={[{ value: "GIG", label: "GIG" }]}
+                        error={errors.producer}
+                      />
+                    )}
+                  />
+                </FormField>
 
-              <FormField
-                label="Delivery Channel"
-                error={errors.deliveryChannel}
-                className="md:col-span-6"
-              >
-                <Input
-                  {...register("deliveryChannel")}
-                  error={errors.deliveryChannel}
-                />
-              </FormField>
+                <FormField
+                  label="Main Customer"
+                  error={errors.mainCustomer}
+                  className="md:col-span-4"
+                >
+                  <Input
+                    {...register("mainCustomer")}
+                    error={errors.mainCustomer}
+                  />
+                </FormField>
 
-              <FormField
-                label="PEP"
-                error={errors.pep}
-                className="md:col-span-3"
-              >
-                <Controller
-                  name="pep"
-                  control={control}
-                  render={({ field }) => (
-                    <Select
-                      {...field}
-                      options={[
-                        { value: "Yes", label: "Yes" },
-                        { value: "No", label: "No" },
-                      ]}
-                      placeholder="Select..."
-                      error={errors.pep}
+                <FormField
+                  label="Creation Date"
+                  error={errors.creationDate}
+                  className="md:col-span-4"
+                >
+                  <div className="relative">
+                    <Input
+                      {...register("creationDate")}
+                      type="date"
+                      error={errors.creationDate}
+                      className="pr-10"
                     />
-                  )}
-                />
-              </FormField>
+                    <CalendarIcon className="absolute right-3 top-3 h-4 w-4 text-slate-400 pointer-events-none" />
+                  </div>
+                </FormField>
 
-              <FormField
-                label="Remarks"
-                error={errors.remarks}
-                className="md:col-span-9"
-              >
-                <Input
-                  {...register("remarks")}
+                <FormField
+                  label="Resident"
+                  error={errors.resident}
+                  className="md:col-span-3"
+                >
+                  <Input {...register("resident")} error={errors.resident} />
+                </FormField>
+
+                <FormField
+                  label="Delivery Channel"
+                  error={errors.deliveryChannel}
+                  className="md:col-span-6"
+                >
+                  <Input
+                    {...register("deliveryChannel")}
+                    error={errors.deliveryChannel}
+                  />
+                </FormField>
+
+                <FormField
+                  label="PEP"
+                  error={errors.pep}
+                  className="md:col-span-3"
+                >
+                  <Controller
+                    name="pep"
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        options={[
+                          { value: "Yes", label: "Yes" },
+                          { value: "No", label: "No" },
+                        ]}
+                        placeholder="Select..."
+                        error={errors.pep}
+                      />
+                    )}
+                  />
+                </FormField>
+
+                <FormField
+                  label="Remarks"
                   error={errors.remarks}
-                  placeholder="Optional notes..."
-                />
-              </FormField>
+                  className="md:col-span-9"
+                >
+                  <Input
+                    {...register("remarks")}
+                    error={errors.remarks}
+                    placeholder="Optional notes..."
+                  />
+                </FormField>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-1 gap-x-4 gap-y-6">
+                <div className="flex items-center justify-center p-4 w-full">
+                  <InvoiceIllustration />
+                </div>
+              </div>
             </div>
+            
 
             {/* Address Section */}
-            <Card className="p-6 border border-slate-200 bg-white">
+            {/* <Card className="p-6 border border-slate-200 bg-white">
               <h2 className="text-base font-semibold text-slate-800 mb-6">
                 Address
               </h2>
@@ -419,7 +429,7 @@ export default function InvoicePage() {
                 </div>
                 <div />
               </div>
-            </Card>
+            </Card> */}
 
             {/* Attachments Section */}
             <Card className="p-6 border border-slate-200 bg-white">
@@ -428,10 +438,10 @@ export default function InvoicePage() {
               </h2>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xs font-semibold text-slate-700 mb-4">
-                      Policy documents
-                    </h3>
+                  <div className="grid gap-3">
+                    <div className="text-sm font-semibold text-slate-700">
+                      Policy documents:
+                    </div>
                     <div className="space-y-2">
                       {[
                         { name: "PRO_DOC1124.pdf", icon: "📄" },
@@ -455,10 +465,10 @@ export default function InvoicePage() {
                     </div>
                   </div>
 
-                  <div>
-                    <h3 className="text-xs font-semibold text-slate-700 mb-4">
-                      Policy Schedule
-                    </h3>
+                  <div className="grid gap-3">
+                    <div className="text-sm font-semibold text-slate-700">
+                      Policy Schedule:
+                    </div>
                     <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
                       <div className="flex items-center gap-2">
                         <span className="text-blue-600">📄</span>
@@ -474,19 +484,16 @@ export default function InvoicePage() {
                 </div>
 
                 <div className="space-y-6">
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
-                      <span>Credit Note</span>
-                      <span className="text-slate-500">No attachments</span>
-                    </div>
-                    <div className="text-xs text-slate-500">No attachments</div>
+                  <div className="flex items-center justify-between text-sm font-semibold text-slate-700 border-b border-slate-200 pb-3">
+                    <span>Credit Note:</span>
+                    <span className="text-slate-500">No attachments</span>
                   </div>
 
-                  <div>
-                    <h3 className="text-xs font-semibold text-slate-700 mb-4">
-                      Debit Note/Invoice
-                    </h3>
-                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-blue-50 p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-semibold text-slate-700">
+                      Debit Note/Invoice:
+                    </span>
+                    <div className="flex-1 flex items-center justify-between rounded-2xl border border-slate-200 bg-blue-50 p-3">
                       <div className="flex items-center gap-2">
                         <span className="text-blue-600">📄</span>
                         <p className="text-xs font-medium text-slate-700">
@@ -499,12 +506,9 @@ export default function InvoicePage() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
-                      <span>Other Documents</span>
-                      <span className="text-slate-500">No attachments</span>
-                    </div>
-                    <div className="text-xs text-slate-500">No attachments</div>
+                  <div className="flex items-center justify-between text-sm font-semibold text-slate-700 border-t border-slate-200 pt-3">
+                    <span>Other Documents:</span>
+                    <span className="text-slate-500">No attachments</span>
                   </div>
                 </div>
               </div>
@@ -515,13 +519,21 @@ export default function InvoicePage() {
               <h2 className="text-base font-semibold text-slate-800 mb-6">
                 Transaction
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+              <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Payment Type
                   </label>
                   <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
                     <option>Direct payment</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Insurer Name
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>Promise Insurance</option>
                   </select>
                 </div>
                 <div>
@@ -535,7 +547,7 @@ export default function InvoicePage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    Policy Start Date
+                    Policy Start date
                   </label>
                   <input
                     type="date"
@@ -544,7 +556,7 @@ export default function InvoicePage() {
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    Policy End Date
+                    Policy End date
                   </label>
                   <input
                     type="date"
@@ -552,38 +564,67 @@ export default function InvoicePage() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                 <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Premium Currency
+                  </label>
+                  <input
+                    type="text"
+                    defaultValue="AED"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                  />
+                </div>
+                {/* <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Premium Currency
                   </label>
                   <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
                     <option>AED</option>
                   </select>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    Carrier
-                  </label>
-                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
-                    <option>Premiere Insurance</option>
-                  </select>
-                </div>
+                </div> */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Branch
                   </label>
                   <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
-                    <option>AED</option>
+                    <option>Promise Insurance</option>
                   </select>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    Comprehensive Agency
+                    Centre
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>1245, Street 20, Dubai</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Policy Type
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>Comprehensive-Agency</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Policy Cover
+                  </label>
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>AED 15,00,000</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700 mb-2">
+                    Reference No.
                   </label>
                   <input
                     type="text"
-                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
+                    defaultValue="PROIN32FEI5307F"
+                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-slate-100"
                   />
                 </div>
               </div>
@@ -606,7 +647,7 @@ export default function InvoicePage() {
               </div>
 
               {/* Column Labels */}
-              <div className="grid grid-cols-10 gap-3 text-xs text-slate-500 mb-2">
+              <div className="grid grid-cols-11 gap-3 text-xs text-slate-500 mb-2">
                 <div></div>
                 <div>Net Premium</div>
                 <div>Charges</div>
@@ -614,49 +655,50 @@ export default function InvoicePage() {
                 <div>Discount %</div>
                 <div>Discount Amount</div>
                 <div>Commission %</div>
+                <div>Commission Amount</div>
                 <div>Fees</div>
                 <div>VAT Amount</div>
                 <div>Net Due</div>
               </div>
 
               {/* Row Style */}
-              {[
-                { label: "Insurance Company" },
-                { label: "Insurance Reference" },
-              ].map((row, rIdx) => (
-                <div
-                  key={rIdx}
-                  className="grid grid-cols-10 gap-3 items-center mb-3"
-                >
-                  <div className="text-xs font-medium text-slate-700 leading-tight">
-                    {row.label}
-                  </div>
+              {[{ label: "Customer" }, { label: "Insurance Company" }].map(
+                (row, rIdx) => (
+                  <div
+                    key={rIdx}
+                    className="grid grid-cols-11 gap-3 items-center mb-3"
+                  >
+                    <div className="text-xs font-medium text-slate-700 leading-tight">
+                      {row.label}
+                    </div>
 
-                  {[
-                    "12,329.00",
-                    "37.00",
-                    "12,366.00",
-                    "0.00",
-                    "0.00",
-                    "0.00",
-                    "0.00",
-                    "0.00",
-                    "0.00",
-                  ].map((val, idx) => (
-                    <input
-                      key={idx}
-                      defaultValue={val}
-                      className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-slate-100 focus:bg-white focus:outline-none"
-                    />
-                  ))}
-                </div>
-              ))}
+                    {[
+                      "12,329.00",
+                      "37.00",
+                      "12,366.00",
+                      "0.00",
+                      "0.00",
+                      "0.00",
+                      "0.00",
+                      "0.00",
+                      "0.00",
+                      "0.00",
+                    ].map((val, idx) => (
+                      <input
+                        key={idx}
+                        defaultValue={val}
+                        className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg  focus:bg-white focus:outline-none"
+                      />
+                    ))}
+                  </div>
+                ),
+              )}
 
               {/* Transfer to Transitory */}
               <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
                 {/* Left Label */}
                 <div className="md:col-span-2 text-sm font-medium text-slate-700 mt-2">
-                  Transfer to Transitory
+                  Transfer to Transitory Insurance Reference
                 </div>
 
                 {/* Right Fields */}
@@ -760,7 +802,7 @@ export default function InvoicePage() {
             </Card>
 
             {/* Transfer to Transitory */}
-            <Card className="p-6 border border-slate-200 bg-white">
+            {/* <Card className="p-6 border border-slate-200 bg-white">
               <h2 className="text-base font-semibold text-slate-800 mb-6">
                 Transfer to Transitory
               </h2>
@@ -823,7 +865,7 @@ export default function InvoicePage() {
                   />
                 </div>
               </div>
-            </Card>
+            </Card> */}
 
             {/* Status Overview */}
             <Card className="p-6 border border-slate-200 bg-white">
@@ -833,7 +875,7 @@ export default function InvoicePage() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
-                    User Items
+                    User Name
                   </label>
                   <input
                     type="text"
@@ -863,10 +905,11 @@ export default function InvoicePage() {
                   <label className="block text-xs font-semibold text-slate-700 mb-2">
                     Assigned User
                   </label>
-                  <input
-                    type="text"
-                    className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm"
-                  />
+                  <select className="w-full px-3 py-2 border border-slate-250 rounded-md text-sm bg-white">
+                    <option>User1</option>
+                    <option>User2</option>
+                    <option>User3</option>
+                  </select>
                 </div>
               </div>
             </Card>
@@ -890,6 +933,13 @@ export default function InvoicePage() {
                 className="bg-white hover:bg-slate-50 text-slate-500 border border-slate-200 px-10 py-2.5 rounded-lg font-semibold text-sm transition-all"
               >
                 Save
+              </button>
+              <button
+                type="button"
+                // onClick={() => reset()}
+                className="bg-white hover:bg-slate-50 text-slate-500 border border-slate-200 px-10 py-2.5 rounded-lg font-semibold text-sm transition-all"
+              >
+                Cancel
               </button>
             </div>
           </form>
