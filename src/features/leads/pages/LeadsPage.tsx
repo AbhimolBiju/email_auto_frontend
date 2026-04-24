@@ -110,7 +110,6 @@ const LeadsPage: React.FC = () => {
             {flash}
           </div>
         ) : null}
-        {/* Stats */}
         <div className="flex overflow-x-auto pb-8 scrollbar-hide justify-between">
           {stats.map((stat, idx) => (
             <StatCard
@@ -122,65 +121,68 @@ const LeadsPage: React.FC = () => {
         </div>
 
         {/* Toolbar */}
-        <div className="mb-8">
-          <div className="flex items-center gap-6 border-b border-slate-200">
-            <span className="font-bold text-sm border-b-2 pb-3 cursor-pointer text-[#584FF7] border-[#584FF7]">
-              Leads
-            </span>
-          </div>
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between mt-6 gap-6">
-            <div className="text-slate-400 text-xs font-semibold">
-              {filtered.length} results found
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-8">
+            <div className="flex items-center gap-6 border-b border-slate-200">
+              <span className="font-bold text-sm border-b-2 pb-3 cursor-pointer text-[#584FF7] border-[#584FF7]">
+                Leads
+              </span>
             </div>
 
-            <div className="flex items-center gap-4 flex-1 justify-center max-w-2xl">
-              <div className="relative w-full max-w-md">
-                <Search
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between mt-6 gap-6">
+              {/* Results Count */}
+              <div className="text-slate-400 text-xs font-semibold whitespace-nowrap">
+                {filtered.length} results found
+              </div>
+
+              <div className="flex items-center gap-4 flex-1 max-w-4xl justify-end">
+                <div className="relative flex-1 max-w-md">
+                  <Search
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"
+                    size={18}
+                  />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search by name, mobile, stage..."
+                    className="w-full pl-12 pr-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#584FF7]/20"
+                  />
+                </div>
+
+                <div className="flex items-center gap-2 cursor-pointer whitespace-nowrap group">
+                  <span className="text-slate-400 text-sm font-semibold group-hover:text-slate-600">
+                    Sort by
+                  </span>
+                  <ChevronDown size={14} className="text-[#584FF7]" />
+                </div>
+
+                <Link to={"/create-lead"}>
+                  <button className="bg-[#6B66DA] cursor-pointer text-white px-8 py-2.5 rounded-[10px] text-[14px] font-semibold shadow-sm hover:bg-[#5a55c2] active:scale-95 transition-all whitespace-nowrap">
+                    Create Lead
+                  </button>
+                </Link>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <SlidersHorizontal
                   size={18}
+                  className="text-[#584FF7] cursor-pointer"
                 />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Search by name, mobile, stage..."
-                  className="w-full pl-12 pr-4 py-2.5 bg-white border border-slate-200 rounded-full text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#584FF7]/20"
-                />
-              </div>
-
-              <div className="flex items-center gap-4 cursor-pointer">
-                <span className="text-slate-400 text-sm font-semibold">
-                  Sort by
-                </span>
-                <ChevronDown size={14} className="text-[#584FF7]" />
-              </div>
-              <Link
-                className="mr-auto bg-[#6B66DA] text-white px-8 py-1.5 rounded-[10px] text-[14px] font-semi shadow-sm hover:bg-[#5a55c2] active:scale-95 transition-all whitespace-nowrap"
-                to={"/create-lead"}
-              >
-                Create Lead
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <SlidersHorizontal
-                size={18}
-                className="text-[#584FF7] cursor-pointer"
-              />
-              <div className="flex bg-slate-100 p-1 rounded-xl">
-                <button
-                  onClick={() => setView("table")}
-                  className={`p-2 rounded-lg ${viewMode === "table" ? "bg-white text-[#584FF7]" : "text-[#94A3B8]"}`}
-                >
-                  <List size={20} />
-                </button>
-                <button
-                  onClick={() => setView("kanban")}
-                  className={`p-2 rounded-lg ${viewMode === "kanban" ? "bg-white text-[#584FF7]" : "text-[#94A3B8]"}`}
-                >
-                  <LayoutGrid size={20} />
-                </button>
+                <div className="flex bg-slate-100 p-1 rounded-xl">
+                  <button
+                    onClick={() => setView("table")}
+                    className={`p-2 rounded-lg transition-colors ${viewMode === "table" ? "bg-white text-[#584FF7] shadow-sm" : "text-[#94A3B8]"}`}
+                  >
+                    <List size={20} />
+                  </button>
+                  <button
+                    onClick={() => setView("kanban")}
+                    className={`p-2 rounded-lg transition-colors ${viewMode === "kanban" ? "bg-white text-[#584FF7] shadow-sm" : "text-[#94A3B8]"}`}
+                  >
+                    <LayoutGrid size={20} />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

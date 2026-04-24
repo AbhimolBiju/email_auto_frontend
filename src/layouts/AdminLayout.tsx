@@ -135,7 +135,6 @@ function AdminLayout() {
           </div>
 
           <div className="flex items-center space-x-4">
-            
             <div className="relative group cursor-pointer p-2 hover:bg-slate-50 rounded-full transition-colors">
               <Bell size={24} className="text-[#6C66D2]" />
               <div className="absolute top-2 right-2 w-3.5 h-3.5 bg-[#D97706] rounded-full border-2 border-white"></div>
@@ -219,7 +218,7 @@ function AdminLayout() {
         </header>
 
         {/* Routed Content */}
-        <div className="flex-1 overflow-y-auto bg-bg-primary">
+        <div className="flex-1 overflow-y-auto bg-[#F8FAFC]">
           <Outlet />
         </div>
       </main>

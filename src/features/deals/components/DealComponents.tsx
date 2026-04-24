@@ -345,7 +345,11 @@ function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
   });
 }
 
-const DealComponents = ({ boardStages }: { boardStages?: DealsBoardStage[] }) => {
+const DealComponents = ({
+  boardStages,
+}: {
+  boardStages?: DealsBoardStage[];
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedStageIndex, setSelectedStageIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -438,7 +442,7 @@ const DealComponents = ({ boardStages }: { boardStages?: DealsBoardStage[] }) =>
   return (
     <>
       <div className="bg-[#F0F2F5] font-sans">
-        <div className="max-w-[1600px] mx-auto px-4 md:px-8 py-4">
+        <div className="max-w-400 mx-auto px-4 md:px-8 py-4">
           <div className="space-y-6">
             <section className="py-6 rounded-2xl bg-white shadow-sm border border-gray-100">
               <div className="flex pl-10 pt-1 items-center">
@@ -548,9 +552,12 @@ const DealComponents = ({ boardStages }: { boardStages?: DealsBoardStage[] }) =>
                   </div>
 
                   <div className="text-center mt-2 mb-2 text-xs text-gray-600">
-                    Showing{" "}
-                    {Math.min(itemsToShow, stageCards.length - currentIndex)} of{" "}
-                    {stageCards.length} deals (starting at {currentIndex + 1})
+                    Showing
+                    {Math.min(
+                      itemsToShow,
+                      stageCards.length - currentIndex,
+                    )} of {stageCards.length} deals (starting at{" "}
+                    {currentIndex + 1})
                   </div>
                 </>
               ) : (
