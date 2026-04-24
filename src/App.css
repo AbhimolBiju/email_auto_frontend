@@ -1,4 +1,10 @@
 .ring-\[\#6B66DA\]\/25 {
-    --tw-ring-color: 
-color-mix(in oklab, #6b66da00 25%, transparent) !important;
+  --tw-ring-color: color-mix(in oklab, #6b66da00 25%, transparent) !important;
+}
+
+.cls {
+  border-radius: 0px !important;
+  border: none !important;
+  box-shadow: 0 0px 0px 0 rgba(0, 0, 0, 0) !important;
+  border-bottom: 2px solid #e5e7eb !important;
 }
