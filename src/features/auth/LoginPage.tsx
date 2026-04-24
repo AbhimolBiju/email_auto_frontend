@@ -59,11 +59,11 @@ export default function LoginPage() {
       {/* Main Content Area */}
       <main className="relative flex flex-grow items-center justify-center overflow-hidden px-4 py-10">
         {/* Background Image Container */}
-        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+        <div className="absolute bg-bg-secondary inset-0 z-0 flex items-center justify-center pointer-events-none">
           <img
             src={Frame}
             alt="Background Illustration"
-            className="w-full max-w-[1000px] h-auto opacity-10 transition-opacity duration-700"
+            className="w-full max-w-[1500px] h-auto opacity-50 transition-opacity duration-700"
           />
         </div>
 
