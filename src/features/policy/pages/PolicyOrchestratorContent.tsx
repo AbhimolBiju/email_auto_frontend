@@ -41,7 +41,6 @@ export const PolicyOrchestratorContent = () => {
   const {
     register,
     reset,
-    formState: { errors },
   } = useForm<PolicyFormData>({
     resolver: zodResolver(policySchema),
   });
