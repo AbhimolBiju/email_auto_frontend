@@ -103,7 +103,7 @@ export const DealForm: React.FC = () => {
       form.append("mileage", data.mileage);
       form.append("valuation_date", data.valuationDate);
 
-      // Documents (typed fields + also append to legacy "documents")
+      // Documents are sent once under their typed backend fields.
       (
         Object.entries(uploadedFiles) as Array<
           [keyof UploadedFilesState, File | null]
@@ -111,7 +111,6 @@ export const DealForm: React.FC = () => {
       ).forEach(([key, file]) => {
         if (!file) return;
         form.append(String(key), file);
-        form.append("documents", file);
       });
 
       const resp = await apiClient.post<ApiEnvelope<{ id: number }>>(
