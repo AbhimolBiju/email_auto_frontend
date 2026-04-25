@@ -1,6 +1,13 @@
 import { FileWarning, Upload, X } from "lucide-react";
 import { FormField } from "../components/FormField";
-import { CARD_STYLE, INPUT_STYLE, LABEL_STYLE } from "../constants/constant";
+import {
+  CARD_STYLE,
+  EMIRATES,
+  INPUT_STYLE,
+  LABEL_STYLE,
+  NCD_YEARS,
+  TRAFFIC_TRAN_TYPES,
+} from "../constants/constant";
 import { Modal } from "../components/Modal";
 import type { DealsFormData, UploadedFilesState } from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,6 +19,8 @@ import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
 import { Link, useNavigate } from "react-router-dom";
 import { PLATE_CODES } from "../constants/plateCodes";
+import { NATIONALITIES } from "../constants/nationality";
+import { PLATE_SOURCES } from "../constants/plateSource";
 export const DealForm: React.FC = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -36,12 +45,13 @@ export const DealForm: React.FC = () => {
   } = useForm<DealsFormData>({
     resolver: zodResolver(dealsSchema) as Resolver<DealsFormData>,
     defaultValues: {
-      nationality: "UAE Citizen",
+      nationality: "",
       isVehicleBrandNew: "Yes",
       agencyRepair: "Yes",
       engineCapacity: "500 HP",
       isGccSpec: "UAE-3223-213",
       mileage: "18",
+      plateCode: "",
     },
   });
 
@@ -159,6 +169,12 @@ export const DealForm: React.FC = () => {
   ];
 
   const docCount = Object.values(uploadedFiles).filter(Boolean).length;
+
+  const currentYear = new Date().getFullYear();
+  const MODEL_YEARS: number[] = Array.from(
+    { length: currentYear - 1980 + 1 },
+    (_, index) => currentYear - index,
+  );
 
   return (
     <div className="space-y-8">
@@ -371,17 +387,34 @@ export const DealForm: React.FC = () => {
 
               <FormField label="Nationality" error={errors.nationality}>
                 <select {...register("nationality")} className={INPUT_STYLE}>
-                  <option value="UAE Citizen">UAE Citizen</option>
-                  <option value="Expat">Expat</option>
+                  <option value="" disabled>
+                    Select Nationality
+                  </option>
+
+                  {NATIONALITIES.map((nation: string) => (
+                    <option key={nation} value={nation}>
+                      {nation}
+                    </option>
+                  ))}
                 </select>
               </FormField>
 
               <FormField label="Emirates ID" error={errors.emiratesId}>
-                <input
+                <select
+                  defaultValue=""
                   {...register("emiratesId")}
-                  placeholder="GRP-2024-11111"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select Emirate
+                  </option>
+
+                  {EMIRATES.map((emirate: string) => (
+                    <option key={emirate} value={emirate}>
+                      {emirate}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="ID-Expiry Date" error={errors.idExpiryDate}>
@@ -488,11 +521,21 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="Plate Source" error={errors.plateSource}>
-                <input
+                <select
+                  defaultValue=""
                   {...register("plateSource")}
-                  placeholder="Dubai"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select Plate Source
+                  </option>
+
+                  {PLATE_SOURCES.map((source: string) => (
+                    <option key={source} value={source}>
+                      {source}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="TCF No." error={errors.tcfNo}>
@@ -504,22 +547,42 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="NCD Years" error={errors.ncdYears}>
-                <input
+                <select
+                  defaultValue=""
                   {...register("ncdYears")}
-                  placeholder="5"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select NCD Years
+                  </option>
+
+                  {NCD_YEARS.map((year: string) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField
                 label="Traffic Tran Type"
                 error={errors.trafficTranType}
               >
-                <input
+                <select
+                  defaultValue=""
                   {...register("trafficTranType")}
-                  placeholder="Transfer"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select Traffic Tran Type
+                  </option>
+
+                  {TRAFFIC_TRAN_TYPES.map((type: string) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField
@@ -549,11 +612,21 @@ export const DealForm: React.FC = () => {
             {/* Right Column: Vehicle Details */}
             <div className="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-5">
               <FormField label="Model Year" error={errors.modelYear}>
-                <input
+                <select
+                  defaultValue=""
                   {...register("modelYear")}
-                  placeholder="2014"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select Model Year
+                  </option>
+
+                  {MODEL_YEARS.map((year: number) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="Make ID" error={errors.makeId}>

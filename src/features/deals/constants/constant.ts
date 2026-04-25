@@ -22,3 +22,27 @@ export const STAGES = [
   "Billing",
   "Lost Cases & Future Prospects",
 ];
+
+export const EMIRATES: string[] = [
+  "DUBAI",
+  "SHARJAH.  U.A.E",
+  "RAS AL-KHAIMAH",
+  "ABU DHABI",
+  "UMM AL-QUWAIN",
+  "FUJAIRAH",
+  "AJMAN",
+];
+
+export const TRAFFIC_TRAN_TYPES: string[] = [
+  "New Vehicle Registration",
+  "Change Vehicle Ownership",
+  "Vehicle Renewal",
+  "Import Vehicle",
+  "Export Certificate",
+  "Update Registration Information",
+  "Issue Trade Plate",
+  "Renewal Trade Plate",
+  "Vehicle Renewal with Change Number",
+];
+
+export const NCD_YEARS: string[] = ["0 Year", "1 Year", "2 Years", "3+ Years"];
