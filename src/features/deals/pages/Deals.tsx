@@ -25,10 +25,7 @@ type DealsBoardStage = {
 };
 
 const Deals = () => {
-  const breadcrumbs: BreadcrumbStep[] = [
-    { label: "Dashboard", href: "#" },
-    { label: "Deals", href: "#" },
-  ];
+  const breadcrumbs: BreadcrumbStep[] = [{ label: "Deals" }];
 
   const board = useQuery({
     queryKey: ["deals", "board"],

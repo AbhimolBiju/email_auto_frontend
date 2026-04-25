@@ -4,7 +4,8 @@ import Stepper from "@/components/ui/Stepper";
 import phoneIcon from "../../../assets/phone.svg";
 import emailIcon from "../../../assets/email.svg";
 import chatbotIcon from "../../../assets/chatbot.svg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { STAGES } from "../constants/constant";
 
 interface Card {
   id: number;
@@ -252,24 +253,6 @@ const StageDealRow = ({ deal }: { deal: Card }) => (
   </tr>
 );
 
-const STAGES = [
-  "Potential Customer",
-  "Awaiting Additional Documents",
-  "Quotation",
-  "Follow up",
-  "High Value Leads",
-  "Hot/Responded",
-  "Documentation Request",
-  "Insurer Submission",
-  "Pending with Insurer",
-  "Payment Collection",
-  "Payment Pending",
-  "Payment Done",
-  "Policy Issuance",
-  "Billing",
-  "Lost Cases & Future Prospects",
-];
-
 const dealSteps: Step[] = [
   { id: 1, label: "Potential Customer", color: "#AE2600" },
   { id: 2, label: "Awaiting Additional Documents", color: "#C82F04" },
@@ -356,6 +339,7 @@ const DealComponents = ({
   const [expandedDealId, setExpandedDealId] = useState<number | null>(null);
   const [searchValue, setSearchValue] = useState("");
 
+  const navigate = useNavigate();
   const stageCards = useMemo(() => mapBoardToCards(boardStages), [boardStages]);
   const stageDealsByStageId = useMemo(() => {
     const map = new Map<number, DealsBoardDeal[]>();
@@ -434,10 +418,13 @@ const DealComponents = ({
     setExpandedDealId(stageId);
   };
 
-  // const getColorFromClass = (colorClass: string) => {
-  //   const match = colorClass.match(/#[0-9A-Fa-f]{6}/);
-  //   return match ? match[0] : "#5D5FEF";
-  // };
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate("/home"); // fallback route
+    }
+  };
 
   return (
     <>
@@ -446,13 +433,14 @@ const DealComponents = ({
           <div className="space-y-6">
             <section className="py-6 rounded-2xl bg-white shadow-sm border border-gray-100">
               <div className="flex pl-10 pt-1 items-center">
-                <div className="flex items-center gap-3 group cursor-pointer">
+                <div
+                  onClick={handleBack}
+                  className="flex items-center gap-3 group cursor-pointer"
+                >
                   <div className="size-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-transform group-active:scale-90">
                     <ChevronLeft size={20} className="text-[#5D5FEF]" />
                   </div>
-                  <span className="text-[#5D5FEF] text-sm font-bold">
-                    &lt;&lt; prev
-                  </span>
+                  <span className="text-[#5D5FEF] text-sm font-bold">Back</span>
                 </div>
               </div>
               <Stepper

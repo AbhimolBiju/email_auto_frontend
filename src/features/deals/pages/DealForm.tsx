@@ -10,7 +10,7 @@ import { useId, useState } from "react";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { PLATE_CODES } from "../constants/plateCodes";
 export const DealForm: React.FC = () => {
   const navigate = useNavigate();
@@ -637,12 +637,14 @@ export const DealForm: React.FC = () => {
             >
               {isSubmitting ? "Submitting..." : "Submit"}
             </button>
-            <button
-              type="button"
-              className="px-10 py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-600 rounded-lg font-bold text-sm transition-all"
-            >
-              Cancel
-            </button>
+            <Link to={"/deals"}>
+              <button
+                type="button"
+                className="px-10 cursor-pointer py-2.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-600 rounded-lg font-bold text-sm transition-all"
+              >
+                Cancel
+              </button>
+            </Link>
           </div>
         </div>
       </form>
