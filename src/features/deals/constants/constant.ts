@@ -45,7 +45,12 @@ export const TRAFFIC_TRAN_TYPES: string[] = [
   "Vehicle Renewal with Change Number",
 ];
 
-export const NCD_YEARS: string[] = ["0 Year", "1 Year", "2 Years", "3+ Years"];
+export const NCD_YEARS: Array<{ label: string; value: string }> = [
+  { label: "0 Year", value: "0" },
+  { label: "1 Year", value: "1" },
+  { label: "2 Years", value: "2" },
+  { label: "3+ Years", value: "3" },
+];
 
 export const ENGINE_CAPACITIES: string[] = [
   "1.0 L",

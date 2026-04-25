@@ -558,9 +558,9 @@ export const DealForm: React.FC = () => {
                     Select NCD Years
                   </option>
 
-                  {NCD_YEARS.map((year: string) => (
-                    <option key={year} value={year}>
-                      {year}
+                  {NCD_YEARS.map((year) => (
+                    <option key={year.value} value={year.value}>
+                      {year.label}
                     </option>
                   ))}
                 </select>
