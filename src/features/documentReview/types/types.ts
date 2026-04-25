@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 export type DocumentStatus = 'Verified' | 'Pending' | 'Low-confidence' | 'Rejected';
 export interface DocumentData {
   id: string;
+  rawId: number;
   leadId: string;
   name: string;
   type: string;
@@ -10,6 +11,17 @@ export interface DocumentData {
   date: string;
   confidence: number;
   status: DocumentStatus;
+  path?: string;
+  source?: string | null;
+  ocrStatus?: string;
+}
+
+export interface DocumentStats {
+  total_documents: number;
+  verified_count: number;
+  pending_review: number;
+  rejected_count: number;
+  low_confidence_count: number;
 }
 
 export interface StatsCardProps {

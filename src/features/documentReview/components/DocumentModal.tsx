@@ -92,10 +92,28 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
                   <span className="text-slate-700 font-bold truncate ml-2 text-right">
                     {document.name}
                   </span>
+                  </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">Type:</span>
+                  <span className="text-slate-700 font-bold truncate ml-2 text-right">
+                    {document.type}
+                  </span>
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">Product:</span>
+                  <span className="text-slate-700 font-bold truncate ml-2 text-right">
+                    {document.product}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center text-[12px]">
                   <span className="text-slate-500">OCR Confidence:</span>
                   <ConfidenceBadge score={document.confidence} />
+                </div>
+                <div className="flex justify-between items-center text-[12px]">
+                  <span className="text-slate-500">OCR Status:</span>
+                  <span className="text-slate-700 font-bold truncate ml-2 text-right">
+                    {document.ocrStatus || "Pending"}
+                  </span>
                 </div>
               </div>
             </section>
@@ -107,26 +125,26 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
               <div className="bg-slate-50 rounded-xl p-4 space-y-3">
                 <div className="space-y-0.5">
                   <span className="text-[10px] font-bold text-slate-400 uppercase">
-                    Licence Number
+                    Source
                   </span>
                   <p className="text-[12px] text-slate-700 font-bold">
-                    TL-123456
+                    {document.source || "Not available"}
                   </p>
                 </div>
                 <div className="space-y-0.5">
                   <span className="text-[10px] font-bold text-slate-400 uppercase">
-                    Company Name
+                    File Path
                   </span>
-                  <p className="text-[12px] text-slate-700 font-bold">
-                    Tech Solutions LLC
+                  <p className="text-[12px] text-slate-700 font-bold break-all">
+                    {document.path || "Not available"}
                   </p>
                 </div>
                 <div className="space-y-0.5">
                   <span className="text-[10px] font-bold text-slate-400 uppercase">
-                    Expiry Date
+                    Upload Date
                   </span>
                   <p className="text-[12px] text-slate-700 font-bold">
-                    2025-06-15
+                    {document.date}
                   </p>
                 </div>
               </div>

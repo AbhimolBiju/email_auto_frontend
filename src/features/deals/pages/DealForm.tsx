@@ -45,6 +45,7 @@ export const DealForm: React.FC = () => {
   } = useForm<DealsFormData>({
     resolver: zodResolver(dealsSchema) as Resolver<DealsFormData>,
     defaultValues: {
+      emiratesId: "",
       nationality: "",
       isVehicleBrandNew: "Yes",
       agencyRepair: "Yes",
@@ -401,8 +402,8 @@ export const DealForm: React.FC = () => {
 
               <FormField label="Emirates ID" error={errors.emiratesId}>
                 <input
-                  {...register("emirate")}
-                  placeholder="field is empty"
+                  {...register("emiratesId")}
+                  placeholder="GRP-2024-11111"
                   className={INPUT_STYLE}
                 />
               </FormField>
