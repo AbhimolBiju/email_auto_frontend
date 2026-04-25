@@ -63,7 +63,7 @@ function mapRecordToLead(row: Record<string, unknown>): Lead {
   const delivery =
     (sourceInfo?.source as DeliveryChannel | undefined) ??
     (row.delivery_channel as DeliveryChannel | undefined) ??
-    "agent";
+    "call";
 
   const isFavoriteRaw = row.is_favorite;
   const is_favorite =

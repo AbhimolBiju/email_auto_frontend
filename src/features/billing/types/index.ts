@@ -1,4 +1,5 @@
 import type { FieldError, RefCallBack } from "react-hook-form";
+import type { Option } from "../components/Select";
 
 export interface Invoice {
   id: string;

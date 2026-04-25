@@ -7,18 +7,16 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setError("");
     setLoading(true);
     try {
       await login(email, password);
       navigate("/", { replace: true });
     } catch {
-      setError("Invalid email or password.");
+      // Keeping behavior minimal until the page surfaces auth errors.
     } finally {
       setLoading(false);
     }

@@ -3,7 +3,6 @@ import {
   Bell,
   ChevronDown,
   ChevronUp,
-  LogOut,
   Menu,
   Search,
 } from "lucide-react";
@@ -21,6 +20,7 @@ import {
 function AdminLayout() {
   const navigate = useNavigate();
   const [loggingOut, setLoggingOut] = useState(false);
+  void loggingOut;
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [openMenus, setOpenMenus] = useState<string[]>(["Lead Management"]);
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);

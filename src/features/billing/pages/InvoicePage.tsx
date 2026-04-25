@@ -9,7 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "../components/FormField";
 import { Select } from "../components/Select";
 import { Input } from "../components/Input";
-import { CalendarIcon, Loader2, Download, Upload } from "lucide-react";
+import { CalendarIcon, Loader2, Upload } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { InvoiceIllustration } from "../../policy/components/InvoiceIllustration";
 export default function InvoicePage() {

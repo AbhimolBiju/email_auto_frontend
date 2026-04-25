@@ -1,7 +1,3 @@
-import { cn } from "@/lib/utils";
-// import type { FormFieldProps } from "../types";
-
-// components/ui/FormField.tsx
 import { type ReactNode } from "react";
 import { type FieldError } from "react-hook-form";
 
@@ -14,7 +10,7 @@ export interface FormFieldProps {
 
 export function FormField({
   label,
-  error,
+  error: _error,
   children,
   className,
 }: FormFieldProps) {

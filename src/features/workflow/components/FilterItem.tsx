@@ -1,13 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import type { FilterItemProps } from "../types/types";
-import type {
-  Key,
-  ReactElement,
-  JSXElementConstructor,
-  ReactNode,
-  ReactPortal,
-  FC,
-} from "react";
+import type { FC } from "react";
 
 export const FilterItem: FC<FilterItemProps> = ({
   label,

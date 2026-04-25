@@ -1,13 +1,10 @@
 import {
   ChevronRight,
-  Clock,
-  MoreVertical,
-  PhoneCall,
   User,
   X,
 } from "lucide-react";
 import { WORKFLOW_HISTORY } from "../constants/Constants";
-import { useState, type FC, type SetStateAction } from "react";
+import type { FC } from "react";
 import type { WorkflowSidebarProps } from "../types/types";
 
 export const WorkflowSidebar: FC<WorkflowSidebarProps> = ({

@@ -1,4 +1,4 @@
-import type { StatData } from "@/features/workflow/types";
+import type { StatData } from "../types";
 import type { Invoice, ReconciliationItem } from "../types";
 import { useMemo, useState } from "react";
 

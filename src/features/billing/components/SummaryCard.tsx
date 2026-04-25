@@ -1,4 +1,4 @@
-import type { StatData } from "@/features/workflow/types";
+import type { StatData } from "../types";
 import { AlertCircle, CheckCircle2, Clock, DollarSign } from "lucide-react";
 
 

@@ -1,14 +1,4 @@
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  DollarSign, 
-  Users, 
-  UserCheck, 
-  Clock, 
-   
-  FileText,
-  Briefcase
-} from 'lucide-react';
+import { DollarSign, Users, UserCheck, Clock, FileText, Briefcase } from "lucide-react";
 import { useMemo } from "react";
 import type { LeadRecord, StatData } from "../types/type";
 

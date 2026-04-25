@@ -1,7 +1,5 @@
 import React from "react";
 import type { PolicyRecord } from "../types";
-import { Eye, Download } from "lucide-react";
-import ActionMenuIcon from "@/assets/icons/ActionMenuIcon";
 import { Link } from "react-router-dom";
 import Policy from "@/assets/Policy Issuance.svg";
 interface PolicyTableProps {
@@ -123,12 +121,13 @@ export const PolicyTable: React.FC<PolicyTableProps> = ({ data }) => {
               </td>
               <td className="px-4 py-3 text-slate-600 text-xs">{row.method}</td>
               <td className="px-4 py-3">
-                <button className="inline-flex h-10 w-10 items-center justify-center rounded-full  text-slate-600 hover:bg-slate-200 transition-colors">
+                <div className="inline-flex items-center gap-2">
                   <Link to="/policy-info">
-                    <button className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200 transition-colors">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200 transition-colors">
                       <img src={Policy} alt="" />
-                    </button>
+                    </span>
                   </Link>
+                  <button className="inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-600 hover:bg-slate-200 transition-colors">
                   <svg
                     width="16"
                     height="18"
@@ -161,7 +160,8 @@ export const PolicyTable: React.FC<PolicyTableProps> = ({ data }) => {
                       fill="currentColor"
                     />
                   </svg>
-                </button>
+                  </button>
+                </div>
               </td>
             </tr>
           ))}

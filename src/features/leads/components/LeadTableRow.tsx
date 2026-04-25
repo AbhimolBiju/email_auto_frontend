@@ -1,5 +1,5 @@
 import { Menu, User } from "lucide-react";
-import type { LeadRecord } from "../types/type";
+import type { LeadRecord } from "../types/types";
 
 export const LeadTableRow: React.FC<{ lead: LeadRecord; idx: number }> = ({
   lead,

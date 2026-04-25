@@ -1,7 +1,12 @@
-import type { FC } from "react";
 import type { StatCardProps } from "../types/types";
 
-export const StatCard = ({ label, value, icon: Icon, color, border }) => (
+export const StatCard = ({
+  label,
+  value,
+  icon: Icon,
+  color,
+  border,
+}: StatCardProps) => (
   <div
     className="bg-white rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.03)] border border-gray-100 flex flex-col items-center relative overflow-hidden shrink-0"
     style={{ width: "135px", height: "96px" }}

@@ -1,4 +1,4 @@
-import { useState, type FC } from "react";
+import { useState } from "react";
 import { INITIAL_TABLE_DATA, STATS, STEPS } from "../constants/Constants";
 import { StatCard } from "../components/StatCard";
 import React from "react";
@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 
 import { History } from "lucide-react";
-import type { TableRowData } from "../types/types";
 import { WorkflowSidebar } from "../components/WorkFlowSidebar";
 export default function Workflow() {
   const [activeTab, setActiveTab] = useState("7 days");
