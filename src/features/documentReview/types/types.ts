@@ -14,6 +14,7 @@ export interface DocumentData {
   path?: string;
   source?: string | null;
   ocrStatus?: string;
+  ocrResponse?: Record<string, unknown> | null;
 }
 
 export interface DocumentStats {
@@ -43,4 +44,6 @@ export interface ConfidenceBadgeProps {
 export interface DocumentModalProps {
   document: DocumentData | null;
   onClose: () => void;
+  onFetchOcr?: (document: DocumentData) => void;
+  isFetchingOcr?: boolean;
 }

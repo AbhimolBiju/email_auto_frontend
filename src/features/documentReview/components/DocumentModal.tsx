@@ -16,11 +16,41 @@ import type { DocumentModalProps } from "../types/types";
 import ConfidenceBadge from "./ConfidenceBadge";
 import { Button } from "@/components/ui/button";
 
+const HIDDEN_OCR_KEYS = new Set(["raw_text", "engine", "model_id", "source_file"]);
+
+function formatLabel(key: string) {
+  return key
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+function formatValue(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "-";
+  if (
+    typeof value === "string" ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+  ) {
+    return String(value);
+  }
+  return JSON.stringify(value);
+}
+
 export const DocumentModal: React.FC<DocumentModalProps> = ({
   document,
   onClose,
+  onFetchOcr,
+  isFetchingOcr = false,
 }) => {
   if (!document) return null;
+
+  const extractedEntries = Object.entries(document.ocrResponse ?? {}).filter(
+    ([key, value]) => !HIDDEN_OCR_KEYS.has(key) && value !== null && value !== "",
+  );
+  const rawText =
+    typeof document.ocrResponse?.raw_text === "string"
+      ? document.ocrResponse.raw_text
+      : "";
 
   return (
     <Dialog open={!!document} onOpenChange={(open) => !open && onClose()}>
@@ -67,9 +97,12 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
               <Button
                 variant="outline"
                 size="sm"
+                onClick={() => onFetchOcr?.(document)}
+                disabled={isFetchingOcr || !onFetchOcr}
                 className="col-span-2 sm:flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 whitespace-nowrap rounded-xl"
               >
-                <RefreshCcw className="w-3.5 h-3.5" /> Re-Upload
+                <RefreshCcw className={`w-3.5 h-3.5 ${isFetchingOcr ? "animate-spin" : ""}`} />
+                {isFetchingOcr ? "Fetching..." : "Fetch OCR"}
               </Button>
             </div>
           </div>
@@ -147,6 +180,32 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
                     {document.date}
                   </p>
                 </div>
+                {extractedEntries.length === 0 ? (
+                  <p className="pt-2 text-[12px] text-slate-400 font-semibold">
+                    Extracted values are not available yet.
+                  </p>
+                ) : (
+                  extractedEntries.map(([key, value]) => (
+                    <div key={key} className="space-y-0.5 border-t border-slate-100 pt-3">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase">
+                        {formatLabel(key)}
+                      </span>
+                      <p className="text-[12px] text-slate-700 font-bold break-words">
+                        {formatValue(value)}
+                      </p>
+                    </div>
+                  ))
+                )}
+                {rawText ? (
+                  <details className="border-t border-slate-100 pt-3">
+                    <summary className="cursor-pointer text-[10px] font-bold uppercase text-slate-400">
+                      Raw OCR Text
+                    </summary>
+                    <p className="mt-2 max-h-32 overflow-y-auto whitespace-pre-wrap rounded-lg bg-white p-2 text-[11px] text-slate-500">
+                      {rawText}
+                    </p>
+                  </details>
+                ) : null}
               </div>
             </section>
 

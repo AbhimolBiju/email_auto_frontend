@@ -8,9 +8,10 @@ import {
   Search,
   SlidersHorizontal,
   XCircle,
+  RefreshCcw,
 } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -37,6 +38,16 @@ type DocumentListRow = {
   upload_date: string | null;
   confidence_score: number;
   status: BackendDocumentStatus;
+};
+
+type DocumentDetailRow = DocumentListRow & {
+  id: number;
+  name: string;
+  file_type: string | null;
+  path: string;
+  ocr_status: string;
+  ocr_response: Record<string, unknown> | null;
+  source: string | null;
 };
 
 type DocumentListMeta = {
@@ -91,9 +102,22 @@ function mapRowToDocument(row: DocumentListRow): DocumentData {
   };
 }
 
+function mapDetailToDocument(row: DocumentDetailRow): DocumentData {
+  const base = mapRowToDocument(row);
+  return {
+    ...base,
+    rawId: row.id,
+    path: row.path,
+    source: row.source ?? base.source,
+    ocrStatus: row.ocr_status,
+    ocrResponse: row.ocr_response,
+  };
+}
+
 export default function DocumentReview() {
   const [visibleCount, setVisibleCount] = useState<number>(5);
   const [selectedDoc, setSelectedDoc] = useState<DocumentData | null>(null);
+  const queryClient = useQueryClient();
 
   const form = useForm<SearchFormValues>({
     resolver: zodResolver(SearchSchema),
@@ -149,6 +173,42 @@ export default function DocumentReview() {
     refetchOnWindowFocus: true,
   });
 
+  const selectedDocumentQuery = useQuery({
+    queryKey: ["documents", "detail", selectedDoc?.rawId],
+    queryFn: async () => {
+      const { data } = await apiClient.get<ApiEnvelope<DocumentDetailRow>>(
+        `/documents/${selectedDoc?.rawId}/details/`,
+      );
+      if (!data.success) throw new Error(data.message);
+      return mapDetailToDocument(data.data);
+    },
+    enabled: !!selectedDoc?.rawId,
+    staleTime: 0,
+    refetchOnMount: "always",
+  });
+
+  const fetchOcrMutation = useMutation({
+    mutationFn: async (documentId: number) => {
+      const { data } = await apiClient.post<ApiEnvelope<{ ocr_status: string }>>(
+        `/documents/${documentId}/fetch-ocr/`,
+      );
+      if (!data.success) throw new Error(data.message);
+      return data.data;
+    },
+    onSuccess: async (_data, documentId) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["documents", "list"] }),
+        queryClient.invalidateQueries({ queryKey: ["documents", "stats"] }),
+        queryClient.invalidateQueries({ queryKey: ["documents", "detail", documentId] }),
+      ]);
+    },
+  });
+
+  const handleFetchOcr = (document: DocumentData) => {
+    if (!document.rawId || fetchOcrMutation.isPending) return;
+    fetchOcrMutation.mutate(document.rawId);
+  };
+
   useEffect(() => {
     setVisibleCount(5);
   }, [currentFilter, deferredSearchQuery, currentTimeframe]);
@@ -179,8 +239,10 @@ export default function DocumentReview() {
       <div className="max-w-[1440px] mx-auto">
         {selectedDoc && (
           <DocumentModal
-            document={selectedDoc}
+            document={selectedDocumentQuery.data ?? selectedDoc}
             onClose={() => setSelectedDoc(null)}
+            onFetchOcr={handleFetchOcr}
+            isFetchingOcr={fetchOcrMutation.isPending}
           />
         )}
 
@@ -418,6 +480,21 @@ export default function DocumentReview() {
                                 className="text-slate-400 hover:text-[#584FF7] transition-colors p-1"
                               >
                                 <Eye className="w-5 h-5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleFetchOcr(doc)}
+                                disabled={fetchOcrMutation.isPending}
+                                className="text-slate-400 hover:text-[#584FF7] disabled:opacity-50 transition-colors p-1"
+                                title="Fetch OCR"
+                              >
+                                <RefreshCcw
+                                  className={`w-5 h-5 ${
+                                    fetchOcrMutation.isPending
+                                      ? "animate-spin"
+                                      : ""
+                                  }`}
+                                />
                               </button>
                               {(doc.status === "Low-confidence" ||
                                 doc.status === "Pending") && (
