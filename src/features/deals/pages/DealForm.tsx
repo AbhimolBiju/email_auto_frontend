@@ -3,6 +3,7 @@ import { FormField } from "../components/FormField";
 import {
   CARD_STYLE,
   EMIRATES,
+  ENGINE_CAPACITIES,
   INPUT_STYLE,
   LABEL_STYLE,
   NCD_YEARS,
@@ -47,9 +48,9 @@ export const DealForm: React.FC = () => {
     defaultValues: {
       emiratesId: "",
       nationality: "",
-      isVehicleBrandNew: "Yes",
-      agencyRepair: "Yes",
-      engineCapacity: "500 HP",
+      isVehicleBrandNew: "No",
+      agencyRepair: "No",
+      engineCapacity: "",
       isGccSpec: "UAE-3223-213",
       mileage: "18",
       plateCode: "",
@@ -594,8 +595,8 @@ export const DealForm: React.FC = () => {
                   {...register("isVehicleBrandNew")}
                   className={INPUT_STYLE}
                 >
-                  <option value="Yes">Yes</option>
                   <option value="No">No</option>
+                  <option value="Yes">Yes</option>
                 </select>
               </FormField>
 
@@ -666,9 +667,20 @@ export const DealForm: React.FC = () => {
                 label="Engine Capacity ID"
                 error={errors.engineCapacity}
               >
-                <select {...register("engineCapacity")} className={INPUT_STYLE}>
-                  <option value="500 HP">500 HP</option>
-                  <option value="600 HP">600 HP</option>
+                <select
+                  defaultValue=""
+                  {...register("engineCapacity")}
+                  className={INPUT_STYLE}
+                >
+                  <option value="" disabled hidden>
+                    Select Engine Capacity
+                  </option>
+
+                  {ENGINE_CAPACITIES.map((capacity: string) => (
+                    <option key={capacity} value={capacity}>
+                      {capacity}
+                    </option>
+                  ))}
                 </select>
               </FormField>
 

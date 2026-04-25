@@ -46,3 +46,17 @@ export const TRAFFIC_TRAN_TYPES: string[] = [
 ];
 
 export const NCD_YEARS: string[] = ["0 Year", "1 Year", "2 Years", "3+ Years"];
+
+export const ENGINE_CAPACITIES: string[] = [
+  "1.0 L",
+  "1.2 L",
+  "1.5 L",
+  "2.0 L",
+  "2.5 L",
+  "0 CC TO 100 CC",
+  "101 CC TO 150 CC",
+  "151 CC TO 180 CC",
+  "181 CC TO 200 CC",
+  "201 CC TO 250 CC",
+  "251 CC TO 1000 CC",
+];
