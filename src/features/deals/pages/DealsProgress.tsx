@@ -107,7 +107,8 @@ const DealsProgress: React.FC = () => {
         searchParams.get("productType") ||
         preview?.productType ||
         "",
-      deliveryChannel: lead?.delivery_channel || "",
+      deliveryChannel:
+        lead?.delivery_channel || dealDetailQuery.data?.deliveryChannel || "",
       stageLabel:
         dealSteps.find((step) => step.id === currentActiveStep)?.label ||
         dealDetailQuery.data?.stageLabel ||
@@ -172,6 +173,20 @@ const DealsProgress: React.FC = () => {
       label: viewModel.leadName,
     },
   ];
+
+  const handleEditDeal = () => {
+    if (!viewModel.dealId) return;
+
+    const params = new URLSearchParams({
+      dealId: String(viewModel.dealId),
+    });
+
+    if (viewModel.leadId) {
+      params.set("leadId", String(viewModel.leadId));
+    }
+
+    navigate(`/deal-form?${params.toString()}`);
+  };
 
   const globalTabs = [
     "General",
@@ -249,6 +264,7 @@ const DealsProgress: React.FC = () => {
               deal={viewModel}
               currentStep={currentActiveStep}
               steps={dealSteps}
+              onEditDeal={handleEditDeal}
             />
           </div>
           <div className="col-span-12 lg:col-span-6 xl:col-span-7">

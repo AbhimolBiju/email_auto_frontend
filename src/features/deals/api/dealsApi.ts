@@ -1,7 +1,12 @@
 import axios from "axios";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
-import type { DealDetail, DealsBoardStage } from "../types";
+import type {
+  DealDetail,
+  DealEditDetail,
+  DealSavePayload,
+  DealsBoardStage,
+} from "../types";
 
 function asRecord(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null
@@ -63,6 +68,7 @@ function normalizeDealDetail(row: Record<string, unknown>): DealDetail {
         row.status,
     ),
     productType: asString(lead?.product_type ?? row.product_type),
+    deliveryChannel: asString(lead?.delivery_channel ?? row.delivery_channel),
     responsibleName: asString(
       row.responsible_name ??
         assignment?.responsible_name ??
@@ -92,5 +98,25 @@ export const dealsApi = {
       }
       throw error;
     }
+  },
+
+  getForEdit: async (dealId: string): Promise<DealEditDetail> => {
+    const { data } = await apiClient.get<ApiEnvelope<DealEditDetail>>(
+      `/deals/${dealId}/`,
+    );
+    if (!data.success) throw new Error(data.message);
+    return data.data;
+  },
+
+  update: async (
+    dealId: string,
+    payload: DealSavePayload,
+  ): Promise<DealEditDetail> => {
+    const { data } = await apiClient.patch<ApiEnvelope<DealEditDetail>>(
+      `/deals/${dealId}/`,
+      payload,
+    );
+    if (!data.success) throw new Error(data.message);
+    return data.data;
   },
 };

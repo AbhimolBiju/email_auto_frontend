@@ -11,6 +11,8 @@ import {
 } from "../constants/constant";
 import { Modal } from "../components/Modal";
 import type {
+  DealEditDetail,
+  DealSavePayload,
   DealsFormData,
   UploadedDocumentIdsState,
   UploadedFilesState,
@@ -18,16 +20,89 @@ import type {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver, type SubmitHandler } from "react-hook-form";
 import { dealsSchema } from "../validation/validation";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { PLATE_CODES } from "../constants/plateCodes";
 import { NATIONALITIES } from "../constants/nationality";
 import { PLATE_SOURCES } from "../constants/plateSource";
+import { useQuery } from "@tanstack/react-query";
+import { dealsApi } from "../api/dealsApi";
+
+const emptyUploadedFiles: UploadedFilesState = {
+  driving_license_front: null,
+  driving_license_back: null,
+  emirates_id_front: null,
+  emirates_id_back: null,
+  mulkiya_id_front: null,
+  mulkiya_id_back: null,
+};
+
+const defaultDealValues: Partial<DealsFormData> = {
+  emiratesId: "",
+  nationality: "",
+  isVehicleBrandNew: "No",
+  agencyRepair: "No",
+  engineCapacity: "",
+  isGccSpec: "UAE-3223-213",
+  mileage: "18",
+  plateCode: "",
+};
+
+function valueOrEmpty(value: unknown): string {
+  if (value === null || value === undefined) return "";
+  return String(value);
+}
+
+function dateOnly(value: string | null | undefined): string {
+  if (!value) return "";
+  return value.slice(0, 10);
+}
+
+function toFormValues(deal: DealEditDetail): DealsFormData {
+  return {
+    name: deal.lead?.name ?? "",
+    email: deal.lead?.email ?? "",
+    mobile: deal.lead?.mobile_number || deal.lead?.phone_number || "",
+    nationality: valueOrEmpty(deal.nationality),
+    emiratesId: valueOrEmpty(deal.emirates_id),
+    idExpiryDate: dateOnly(deal.id_expiry_dt),
+    dob: dateOnly(deal.date_of_birth),
+    gender: valueOrEmpty(deal.gender) || "Male",
+    emirate: valueOrEmpty(deal.emirate),
+    licenseNo: valueOrEmpty(deal.license_no),
+    licenseFromDate: dateOnly(deal.license_from_dt),
+    licenseToDate: dateOnly(deal.license_to_dt),
+    chassisNo: valueOrEmpty(deal.chassis_number),
+    registrationNo: valueOrEmpty(deal.reg_number),
+    registrationDate: dateOnly(deal.reg_dt),
+    plateCode: valueOrEmpty(deal.plate_code),
+    plateSource: valueOrEmpty(deal.plate_source),
+    tcfNo: valueOrEmpty(deal.tcf_number),
+    ncdYears: valueOrEmpty(deal.ncd_years),
+    trafficTranType: valueOrEmpty(deal.traffic_tran_type),
+    isVehicleBrandNew: deal.is_veh_brand_new ? "Yes" : "No",
+    agencyRepair: deal.agency_repair ? "Yes" : "No",
+    modelYear: valueOrEmpty(deal.model_year),
+    makeId: valueOrEmpty(deal.make_id),
+    modelId: valueOrEmpty(deal.model_id),
+    trimId: valueOrEmpty(deal.trim_id),
+    bodyTypeId: valueOrEmpty(deal.body_type_id),
+    engineCapacity: valueOrEmpty(deal.engine_capacity_id),
+    transmissionId: valueOrEmpty(deal.transmission_id),
+    isGccSpec: deal.is_gcc_spec ? "Yes" : "No",
+    mileage: valueOrEmpty(deal.mileage),
+    valuationDate: dateOnly(deal.valuation_date),
+  };
+}
+
 export const DealForm: React.FC = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const editDealId = searchParams.get("dealId");
+  const isEditMode = !!editDealId;
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isUploadingDocuments, setIsUploadingDocuments] =
     useState<boolean>(false);
@@ -37,12 +112,7 @@ export const DealForm: React.FC = () => {
   const [uploadError, setUploadError] = useState("");
 
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFilesState>({
-    driving_license_front: null,
-    driving_license_back: null,
-    emirates_id_front: null,
-    emirates_id_back: null,
-    mulkiya_id_front: null,
-    mulkiya_id_back: null,
+    ...emptyUploadedFiles,
   });
   const [uploadedDocumentIds, setUploadedDocumentIds] =
     useState<UploadedDocumentIdsState>({});
@@ -51,20 +121,33 @@ export const DealForm: React.FC = () => {
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<DealsFormData>({
     resolver: zodResolver(dealsSchema) as Resolver<DealsFormData>,
-    defaultValues: {
-      emiratesId: "",
-      nationality: "",
-      isVehicleBrandNew: "No",
-      agencyRepair: "No",
-      engineCapacity: "",
-      isGccSpec: "UAE-3223-213",
-      mileage: "18",
-      plateCode: "",
-    },
+    defaultValues: defaultDealValues,
   });
+
+  const dealQuery = useQuery({
+    queryKey: ["deals", "edit", editDealId],
+    queryFn: () => dealsApi.getForEdit(editDealId ?? ""),
+    enabled: isEditMode,
+    staleTime: 1000 * 30,
+  });
+
+  useEffect(() => {
+    if (!dealQuery.data) return;
+    reset(toFormValues(dealQuery.data));
+    setUploadedFiles({ ...emptyUploadedFiles });
+    setUploadedDocumentIds(
+      Object.fromEntries(
+        dealQuery.data.documents.map((document) => [
+          document.document_type as keyof UploadedFilesState,
+          document.id,
+        ]),
+      ) as UploadedDocumentIdsState,
+    );
+  }, [dealQuery.data, reset]);
 
   const uploadSelectedDocuments = async (): Promise<number[]> => {
     setUploadError("");
@@ -106,7 +189,10 @@ export const DealForm: React.FC = () => {
     }
   };
 
-  const buildDealPayload = (data: DealsFormData, documentIds: number[]) => ({
+  const buildDealPayload = (
+    data: DealsFormData,
+    documentIds: number[],
+  ): DealSavePayload => ({
     name: data.name,
     email: data.email,
     mobile_number: data.mobile,
@@ -149,14 +235,18 @@ export const DealForm: React.FC = () => {
       const documentIds = await uploadSelectedDocuments();
       const payload = buildDealPayload(data, documentIds);
 
-      const resp = await apiClient.post<ApiEnvelope<{ id: number }>>(
-        "/deals/create_deal/",
-        payload,
-      );
-      if (!resp.data.success) throw new Error(resp.data.message);
-
+      if (isEditMode && editDealId) {
+        await dealsApi.update(editDealId, payload);
+        setCreatedDealId(Number(editDealId));
+      } else {
+        const resp = await apiClient.post<ApiEnvelope<{ id: number }>>(
+          "/deals/create_deal/",
+          payload,
+        );
+        if (!resp.data.success) throw new Error(resp.data.message);
+        setCreatedDealId(resp.data.data?.id ?? null);
+      }
       setIsUploadModalOpen(false);
-      setCreatedDealId(resp.data.data?.id ?? null);
       setSuccessOpen(true);
     } catch (err) {
       console.error("Submission Error:", err);
@@ -220,6 +310,31 @@ export const DealForm: React.FC = () => {
     (_, index) => currentYear - index,
   );
 
+  if (isEditMode && dealQuery.isLoading) {
+    return (
+      <div className="flex min-h-[360px] items-center justify-center">
+        <div className="h-8 w-8 rounded-full border-2 border-[#6366F1] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  if (isEditMode && dealQuery.isError) {
+    return (
+      <div className="flex min-h-[360px] flex-col items-center justify-center gap-4 text-center">
+        <p className="text-sm font-semibold text-red-500">
+          Failed to load deal details.
+        </p>
+        <button
+          type="button"
+          onClick={() => navigate("/deals")}
+          className="text-sm font-bold text-[#6366F1] underline"
+        >
+          Back to deals
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       {/* Upload Documents Modal */}
@@ -258,14 +373,14 @@ export const DealForm: React.FC = () => {
                       <div className="mt-2 text-sm font-semibold text-slate-800 truncate">
                         {file?.name ?? doc.placeholder}
                       </div>
-                      {!file ? (
+                      {documentId ? (
+                        <div className="mt-1 text-[10px] text-emerald-600 font-medium">
+                          Uploaded document #{documentId}
+                        </div>
+                      ) : !file ? (
                         <div className="mt-1 flex items-center gap-1 text-[10px] text-amber-600 font-medium">
                           <FileWarning size={10} />
                           <span>file not selected</span>
-                        </div>
-                      ) : documentId ? (
-                        <div className="mt-1 text-[10px] text-emerald-600 font-medium">
-                          Uploaded document #{documentId}
                         </div>
                       ) : (
                         <div className="mt-1 text-[10px] text-emerald-600 font-medium">
@@ -359,7 +474,9 @@ export const DealForm: React.FC = () => {
       {/* Success Modal */}
       <Modal isOpen={successOpen} onClose={() => setSuccessOpen(false)}>
         <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-          <h3 className="font-bold text-slate-800">Deal created</h3>
+          <h3 className="font-bold text-slate-800">
+            {isEditMode ? "Deal updated" : "Deal created"}
+          </h3>
           <button
             onClick={() => setSuccessOpen(false)}
             className="text-slate-400 hover:text-slate-600 transition-colors bg-white border border-slate-200 p-1.5 rounded-full"
@@ -369,7 +486,7 @@ export const DealForm: React.FC = () => {
         </div>
         <div className="p-6">
           <p className="text-sm text-slate-600">
-            Your deal was created successfully
+            Your deal was {isEditMode ? "updated" : "created"} successfully
             {createdDealId ? (
               <span className="font-semibold text-slate-800">
                 {" "}
@@ -384,7 +501,11 @@ export const DealForm: React.FC = () => {
             type="button"
             onClick={() => {
               setSuccessOpen(false);
-              navigate("/deals");
+              navigate(
+                isEditMode && createdDealId
+                  ? `/deals-progress/${createdDealId}`
+                  : "/deals",
+              );
             }}
             className="flex-1 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-lg font-bold text-sm shadow-md shadow-indigo-200 transition-all active:scale-[0.98]"
           >
@@ -399,10 +520,12 @@ export const DealForm: React.FC = () => {
           <div className="flex justify-between items-start mb-8">
             <div>
               <h2 className="text-lg font-bold text-slate-800">
-                Quick New Deal
+                {isEditMode ? "Edit Deal" : "Quick New Deal"}
               </h2>
               <p className="text-sm text-slate-500">
-                Create a New Deal with your Potential Customer
+                {isEditMode
+                  ? "Update the selected deal and customer details"
+                  : "Create a New Deal with your Potential Customer"}
               </p>
             </div>
             <img src={Newgroup} alt="" />
@@ -787,7 +910,11 @@ export const DealForm: React.FC = () => {
               disabled={isSubmitting || isUploadingDocuments}
               className="px-10 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] disabled:bg-indigo-300 text-white rounded-lg font-bold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center min-w-[120px]"
             >
-              {isSubmitting || isUploadingDocuments ? "Submitting..." : "Submit"}
+              {isSubmitting || isUploadingDocuments
+                ? "Submitting..."
+                : isEditMode
+                  ? "Save Changes"
+                  : "Submit"}
             </button>
             <Link to={"/deals"}>
               <button

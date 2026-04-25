@@ -34,10 +34,111 @@ export interface DealDetail {
   updatedAt: string;
   stageLabel: string;
   productType: string;
+  deliveryChannel: string;
   responsibleName: string;
   source: string;
   status: string;
 }
+
+export interface DealDocumentSummary {
+  id: number;
+  document_type: string;
+  file: string | null;
+  file_name: string;
+  uploaded_at: string;
+}
+
+export interface DealEditDetail {
+  id: number;
+  lead: {
+    id: number;
+    name: string;
+    email: string;
+    mobile_number: string;
+    phone_number: string;
+    product_type: string;
+    delivery_channel: string;
+    status: string;
+    stage: string;
+    responsible: string;
+    created_at: string;
+    updated_at: string;
+  } | null;
+  documents: DealDocumentSummary[];
+  stage_label: string;
+  nationality: string | null;
+  emirates_id: string | null;
+  id_expiry_dt: string | null;
+  date_of_birth: string | null;
+  gender: string | null;
+  emirate: string | null;
+  license_no: string | null;
+  license_from_dt: string | null;
+  license_to_dt: string | null;
+  chassis_number: string | null;
+  reg_number: string | null;
+  reg_dt: string | null;
+  plate_code: string | null;
+  plate_source: string | null;
+  tcf_number: string | null;
+  ncd_years: number | string | null;
+  traffic_tran_type: string | null;
+  is_veh_brand_new: boolean;
+  agency_repair: boolean;
+  model_year: number | string | null;
+  make_id: string | null;
+  model_id: string | null;
+  trim_id: string | null;
+  body_type_id: string | null;
+  engine_capacity_id: string | null;
+  transmission_id: string | null;
+  is_gcc_spec: boolean;
+  mileage: number | string | null;
+  valuation_date: string | null;
+  stage_id: number;
+  additional_field: string | null;
+  insurance_type: string | null;
+  sub_type: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type DealSavePayload = {
+  name: string;
+  email: string;
+  mobile_number?: string;
+  phone_number?: string;
+  nationality: string;
+  emirates_id: string;
+  id_expiry_dt: string;
+  date_of_birth: string;
+  gender: string;
+  emirate?: string;
+  license_no: string;
+  license_from_dt: string;
+  license_to_dt: string;
+  chassis_number: string;
+  reg_number: string;
+  reg_dt: string;
+  plate_code: string;
+  plate_source: string;
+  tcf_number: string;
+  ncd_years: string;
+  traffic_tran_type: string;
+  is_veh_brand_new: boolean;
+  agency_repair: boolean;
+  model_year: string;
+  make_id: string;
+  model_id: string;
+  trim_id: string;
+  body_type_id: string;
+  engine_capacity_id: string;
+  transmission_id: string;
+  is_gcc_spec: boolean;
+  mileage: string;
+  valuation_date: string;
+  document_ids: number[];
+};
 
 export interface DealsProgressPreview {
   dealId: number | null;

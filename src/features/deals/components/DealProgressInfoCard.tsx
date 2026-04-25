@@ -6,6 +6,7 @@ interface DealProgressInfoCardProps {
   currentStep?: number;
   steps?: Array<{ id: number; label: string; color: string }>;
   deal?: DealsProgressViewModel;
+  onEditDeal?: () => void;
 }
 
 function formatDate(value: string): string {
@@ -36,6 +37,7 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
   currentStep,
   steps,
   deal,
+  onEditDeal,
 }) => {
   const activeStepLabel =
     steps?.find((step) => step.id === currentStep)?.label ??
@@ -122,7 +124,12 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
             <h2 className="text-[16px] font-bold text-[#444444] flex items-center gap-2 uppercase">
               Deal Information <Info size={16} className="text-gray-400" />
             </h2>
-            <button className="text-[13px] text-gray-400 hover:underline">
+            <button
+              type="button"
+              onClick={onEditDeal}
+              disabled={!onEditDeal}
+              className="text-[13px] text-gray-400 hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+            >
               Edit
             </button>
           </div>
