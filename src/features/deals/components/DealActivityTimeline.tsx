@@ -3,7 +3,7 @@ import { Info, MessageSquare, Plus, User } from "lucide-react";
 import { MessagesSquare, Eye, Zap } from "lucide-react";
 import { useState } from "react";
 
-const DealActivityTimeline: React.FC = () => {
+const DealActivityTimeline: React.FC<{ subject?: string }> = ({ subject }) => {
   const [activeTab, setActiveTab] = useState("Comment");
   const tabs = [
     "Comment",
@@ -123,6 +123,7 @@ const DealActivityTimeline: React.FC = () => {
 
               <span className="text-gray-400">Customer</span>
               <span className="text-[#333333] font-bold">Saudi Ismail</span>
+              <span className="hidden">{subject}</span>
 
               <span className="text-gray-400">Channel</span>
               <span className="text-[#333333] font-bold">Live Chat</span>
@@ -183,7 +184,7 @@ const DealActivityTimeline: React.FC = () => {
 
             {/* Description Text */}
             <div className="text-[15px] text-[#777777] mb-3 leading-relaxed">
-              Website Enquiry “ Quick Enquiry Form - Health Insurance”
+              {subject || "Website Enquiry “ Quick Enquiry Form - Health Insurance”"}
             </div>
 
             {/* Linked Text */}
@@ -193,7 +194,7 @@ const DealActivityTimeline: React.FC = () => {
                 href="#"
                 className="text-[#0091CA] font-medium hover:underline"
               >
-                Website Enquiry “ Quick Enquiry Form - Health Insurance”
+                {subject || "Website Enquiry “ Quick Enquiry Form - Health Insurance”"}
               </a>
             </div>
           </div>

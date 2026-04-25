@@ -1,12 +1,47 @@
 import React from "react";
 import { Info, UserCircle2 } from "lucide-react";
+import type { DealsProgressViewModel } from "../types";
 
 interface DealProgressInfoCardProps {
   currentStep?: number;
   steps?: Array<{ id: number; label: string; color: string }>;
+  deal?: DealsProgressViewModel;
 }
 
-const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
+function formatDate(value: string): string {
+  if (!value) return "field is empty";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
+function formatDateTime(value: string): string {
+  if (!value) return "field is empty";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(date);
+}
+
+const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
+  currentStep,
+  steps,
+  deal,
+}) => {
+  const activeStepLabel =
+    steps?.find((step) => step.id === currentStep)?.label ??
+    deal?.stageLabel ??
+    "Potential Customer";
+
   return (
     <div className="rounded-2xl shadow-sm border border-gray-100 h-[600px] flex flex-col overflow-hidden">
       {/* Scrollable Content Area */}
@@ -23,13 +58,15 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
           </div>
 
           <div className="inline-block bg-[#3E3E70] text-white text-[11px] font-bold px-3 py-1 rounded-full mb-6">
-            ID: 80234
+            ID: {deal?.dealId ?? "-"}
           </div>
 
           <div className="space-y-4">
             <div>
               <p className="text-gray-400 text-[13px]">Sales Qualified Date</p>
-              <p className="text-[#111111] text-[16px] font-bold">20/08/2025</p>
+              <p className="text-[#111111] text-[16px] font-bold">
+                {formatDate(deal?.createdAt ?? "")}
+              </p>
             </div>
 
             <div>
@@ -38,19 +75,19 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
                 <div>
                   <p className="text-gray-400 text-[12px]">Contact</p>
                   <p className="text-[#111111] font-bold text-[15px]">
-                    Saud Ismail
+                    {deal?.leadName || "field is empty"}
                   </p>
                 </div>
                 <div>
                   <p className="text-gray-400 text-[12px]">Phone</p>
                   <p className="text-[#444444] font-medium text-[15px] underline underline-offset-2">
-                    +971 52 411 8600
+                    {deal?.phone || "field is empty"}
                   </p>
                 </div>
                 <div className="col-span-2">
                   <p className="text-gray-400 text-[12px]">Email</p>
                   <p className="text-[#111111] font-bold text-[15px]">
-                    saudismail89@gmail.com
+                    {deal?.email || "field is empty"}
                   </p>
                 </div>
               </div>
@@ -94,7 +131,7 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
             <div>
               <p className="text-gray-400 text-[13px]">Created on</p>
               <p className="text-[#111111] text-[16px] font-bold">
-                Aug 20, 2025 11:02 am
+                {formatDateTime(deal?.createdAt ?? "")}
               </p>
             </div>
 
@@ -105,16 +142,23 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
               <div className="flex items-center gap-2">
                 <UserCircle2 size={32} className="text-[#5D5FEF]" />
                 <span className="text-[#111111] font-bold text-[16px]">
-                  Munzira Muneer
+                  {deal?.responsibleName || "field is empty"}
                 </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-5">
               {[
-                { label: "Source", value: "Insurance Inquiry New" },
-                { label: "Modified on", value: "Aug 20, 2025 11:15 am" },
-                { label: "Stage", value: "Potential Customer" },
+                { label: "Source", value: deal?.source || "field is empty" },
+                {
+                  label: "Modified on",
+                  value: formatDateTime(deal?.updatedAt ?? ""),
+                },
+                { label: "Stage", value: activeStepLabel },
+                {
+                  label: "Product Type",
+                  value: deal?.productType || "field is empty",
+                },
                 { label: "DEAL SCORING", value: "field is empty", empty: true },
                 {
                   label: "Existing Insurance Expiry",
@@ -126,13 +170,21 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = () => {
                   value: "field is empty",
                   empty: true,
                 },
-                { label: "UTM Parameters", value: "None" },
+                {
+                  label: "Delivery Channel",
+                  value: deal?.deliveryChannel || "field is empty",
+                  empty: !deal?.deliveryChannel,
+                },
                 {
                   label: "Quote Sharing Date & Time",
                   value: "field is empty",
                   empty: true,
                 },
-                { label: "Salary Scale", value: "> 4000 AED" },
+                {
+                  label: "Status",
+                  value: deal?.status || "field is empty",
+                  empty: !deal?.status,
+                },
                 {
                   label: "Members Details",
                   value: "field is empty",

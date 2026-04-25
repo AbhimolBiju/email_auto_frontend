@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import AppBreadcrumb, {
   type BreadcrumbStep,
@@ -7,6 +7,14 @@ import Stepper from "@/components/ui/Stepper";
 import DealProgressInfoCard from "../components/DealProgressInfoCard";
 import DealActivityTimeline from "../components/DealActivityTimeline";
 import { cn } from "@/lib/utils";
+import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { dealsApi } from "../api/dealsApi";
+import { useLead } from "@/features/leads/hooks/useLeads";
+import type {
+  DealsProgressPreview,
+  DealsProgressViewModel,
+} from "../types";
 
 interface Step {
   id: number;
@@ -15,7 +23,13 @@ interface Step {
 }
 
 const DealsProgress: React.FC = () => {
-  const [currentActiveStep, setCurrentActiveStep] = useState(1);
+  const navigate = useNavigate();
+  const { dealId } = useParams<{ dealId: string }>();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+  const preview =
+    (location.state as { preview?: DealsProgressPreview } | null)?.preview ??
+    null;
   const [activeGlobalTab, setActiveGlobalTab] = useState("General");
 
   const dealSteps: Step[] = useMemo(
@@ -39,12 +53,123 @@ const DealsProgress: React.FC = () => {
     [],
   );
 
+  const dealDetailQuery = useQuery({
+    queryKey: ["deals", "detail", dealId],
+    queryFn: () => dealsApi.getDetail(dealId ?? ""),
+    enabled: !!dealId,
+    staleTime: 1000 * 60 * 2,
+  });
+
+  const resolvedLeadId =
+    searchParams.get("leadId") ??
+    (preview?.leadId != null ? String(preview.leadId) : "") ??
+    "";
+  const { data: lead, isLoading: leadLoading, isError: leadError } =
+    useLead(resolvedLeadId);
+
+  const initialStageLabel =
+    dealDetailQuery.data?.stageLabel ||
+    preview?.stageLabel ||
+    "Potential Customer";
+  const initialStep = Math.max(
+    1,
+    dealSteps.findIndex((step) => step.label === initialStageLabel) + 1,
+  );
+  const [currentActiveStep, setCurrentActiveStep] = useState(initialStep);
+
+  useEffect(() => {
+    setCurrentActiveStep(initialStep);
+  }, [initialStep]);
+
+  const viewModel: DealsProgressViewModel = useMemo(
+    () => ({
+      dealId:
+        dealDetailQuery.data?.dealId ??
+        (dealId ? Number(dealId) : null) ??
+        preview?.dealId ??
+        null,
+      leadId:
+        lead?.id != null
+          ? Number(lead.id)
+          : dealDetailQuery.data?.leadId ?? preview?.leadId ?? null,
+      leadName:
+        lead?.name ||
+        dealDetailQuery.data?.leadName ||
+        preview?.leadName ||
+        "Deal",
+      email:
+        lead?.email || dealDetailQuery.data?.email || preview?.email || "",
+      phone:
+        lead?.mobile || dealDetailQuery.data?.phone || preview?.phone || "",
+      productType:
+        lead?.product_type ||
+        dealDetailQuery.data?.productType ||
+        searchParams.get("productType") ||
+        preview?.productType ||
+        "",
+      deliveryChannel: lead?.delivery_channel || "",
+      stageLabel:
+        dealSteps.find((step) => step.id === currentActiveStep)?.label ||
+        dealDetailQuery.data?.stageLabel ||
+        preview?.stageLabel ||
+        "Potential Customer",
+      source:
+        dealDetailQuery.data?.source || preview?.source || lead?.stage || "",
+      status:
+        dealDetailQuery.data?.status || preview?.status || lead?.stage || "",
+      responsibleName:
+        dealDetailQuery.data?.responsibleName || lead?.responsible || "",
+      createdAt: dealDetailQuery.data?.createdAt || lead?.created_at || "",
+      updatedAt:
+        dealDetailQuery.data?.updatedAt ||
+        lead?.modified_at ||
+        preview?.updatedAt ||
+        "",
+    }),
+    [
+      currentActiveStep,
+      dealDetailQuery.data,
+      dealId,
+      lead,
+      preview,
+      searchParams,
+      dealSteps,
+    ],
+  );
+
+  const isLoading =
+    !preview && (dealDetailQuery.isLoading || (resolvedLeadId !== "" && leadLoading));
+
+  const isError = !preview && dealDetailQuery.isError && leadError;
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen bg-[#F0F2F5]">
+        <div className="w-8 h-8 rounded-full border-2 border-[#5D5FEF] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen bg-[#F0F2F5] gap-4">
+        <p className="text-red-400 font-semibold text-sm">
+          Failed to load deal details.
+        </p>
+        <button
+          onClick={() => navigate("/deals")}
+          className="text-[#5D5FEF] text-sm font-bold underline"
+        >
+          Back to deals
+        </button>
+      </div>
+    );
+  }
+
   const breadcrumbs: BreadcrumbStep[] = [
-    // { label: "Home", href: "#" },
-    { label: "Dashboard", href: "#" },
-    { label: "Deals", href: "#" },
+    { label: "Deals", href: "/deals" },
     {
-      label: `Website Enquiry "Quick Enquiry Form - Health Insurance"`,
+      label: viewModel.leadName,
     },
   ];
 
@@ -68,7 +193,10 @@ const DealsProgress: React.FC = () => {
         {/* Progress bar section */}
         <section className="py-4 mt-2 rounded-2xl bg-white shadow-sm border border-gray-100">
           <div className="flex pl-10 pt-2 items-center">
-            <div className="flex items-center gap-3 group cursor-pointer">
+            <div
+              className="flex items-center gap-3 group cursor-pointer"
+              onClick={() => navigate(-1)}
+            >
               <div className="size-8 rounded-full border border-[#5D5FEF] flex items-center justify-center transition-transform group-active:scale-90">
                 <ChevronLeft size={20} className="text-[#5D5FEF]" />
               </div>
@@ -78,9 +206,13 @@ const DealsProgress: React.FC = () => {
             <div className="flex items-center gap-4 ml-2">
               <span className="text-gray-300 text-lg font-light">||</span>
               <h1 className="text-[#4A4A4A] text-[15px] font-normal tracking-tight">
-                Website Enquiry{" "}
+                {viewModel.source || "Deal"}{" "}
                 <span className="font-semibold text-gray-800">
-                  "Quick Enquiry Form - Health Insurance"
+                  "
+                  {[viewModel.productType, viewModel.leadName]
+                    .filter(Boolean)
+                    .join(" — ")}
+                  "
                 </span>
               </h1>
             </div>
@@ -114,12 +246,17 @@ const DealsProgress: React.FC = () => {
         <div className="grid grid-cols-12 gap-8 pt-4">
           <div className="col-span-12 lg:col-span-6 xl:col-span-5">
             <DealProgressInfoCard
+              deal={viewModel}
               currentStep={currentActiveStep}
               steps={dealSteps}
             />
           </div>
           <div className="col-span-12 lg:col-span-6 xl:col-span-7">
-            <DealActivityTimeline />
+            <DealActivityTimeline
+              subject={[viewModel.productType, viewModel.leadName]
+                .filter(Boolean)
+                .join(" — ")}
+            />
           </div>
         </div>
       </div>

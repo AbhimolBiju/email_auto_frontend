@@ -1,6 +1,74 @@
 import type { FieldError } from "react-hook-form";
 import type { dealsSchema } from "../validation/validation";
 import * as z from "zod";
+
+export type DealsBoardLead = {
+  id: number | null;
+  name: string;
+  email: string;
+  status: string;
+  mobile_number: string;
+  updated_at: string;
+  product_type?: string | null;
+};
+
+export type DealsBoardDeal = {
+  deal_id: number;
+  lead: DealsBoardLead | null;
+};
+
+export type DealsBoardStage = {
+  stage_id: number;
+  label: string;
+  deal_count: number;
+  deals: DealsBoardDeal[];
+};
+
+export interface DealDetail {
+  dealId: number | null;
+  leadId: number | null;
+  leadName: string;
+  email: string;
+  phone: string;
+  createdAt: string;
+  updatedAt: string;
+  stageLabel: string;
+  productType: string;
+  responsibleName: string;
+  source: string;
+  status: string;
+}
+
+export interface DealsProgressPreview {
+  dealId: number | null;
+  leadId: number | null;
+  leadName: string;
+  email: string;
+  phone: string;
+  updatedAt: string;
+  stageLabel: string;
+  productType?: string;
+  source?: string;
+  status?: string;
+  responsibleName?: string;
+}
+
+export interface DealsProgressViewModel {
+  dealId: number | null;
+  leadId: number | null;
+  leadName: string;
+  email: string;
+  phone: string;
+  productType: string;
+  deliveryChannel: string;
+  stageLabel: string;
+  source: string;
+  status: string;
+  responsibleName: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type Card = {
   id: number;
   title: string;
@@ -14,10 +82,15 @@ export type Card = {
     avatar?: string;
   };
   source?: string;
+  sourceUrl?: string;
   modifiedDate?: string;
   email?: string;
   phone?: string;
   count?: number;
+  dealId?: number | null;
+  leadId?: number | null;
+  productType?: string;
+  stageLabel?: string;
 };
 
 export type DealCardProps = {

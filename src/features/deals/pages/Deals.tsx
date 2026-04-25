@@ -3,36 +3,14 @@ import AppBreadcrumb, {
 } from "@/components/ui/AppBreadcrumb";
 import DealComponents from "../components/DealComponents";
 import { useQuery } from "@tanstack/react-query";
-import { apiClient } from "@/lib/apiClient";
-
-type DealsBoardDeal = {
-  deal_id: number;
-  lead: {
-    id: number | null;
-    name: string;
-    email: string;
-    status: string;
-    mobile_number: string;
-    updated_at: string;
-  } | null;
-};
-
-type DealsBoardStage = {
-  stage_id: number;
-  label: string;
-  deal_count: number;
-  deals: DealsBoardDeal[];
-};
+import { dealsApi } from "../api/dealsApi";
 
 const Deals = () => {
   const breadcrumbs: BreadcrumbStep[] = [{ label: "Deals" }];
 
   const board = useQuery({
     queryKey: ["deals", "board"],
-    queryFn: async () => {
-      const { data } = await apiClient.get<DealsBoardStage[]>("/deals/board/");
-      return data;
-    },
+    queryFn: () => dealsApi.getBoard(),
     staleTime: 1000 * 60,
   });
 

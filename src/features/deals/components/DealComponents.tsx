@@ -6,48 +6,18 @@ import emailIcon from "../../../assets/email.svg";
 import chatbotIcon from "../../../assets/chatbot.svg";
 import { Link, useNavigate } from "react-router-dom";
 import { STAGES } from "../constants/constant";
-
-interface Card {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  value: string;
-  colorClass: string;
-  count: number;
-  responsiblePerson: {
-    name: string;
-    avatar: string;
-  };
-  source: string;
-  sourceUrl?: string;
-  modifiedDate: string;
-}
+import type {
+  Card,
+  DealsBoardDeal,
+  DealsBoardStage,
+  DealsProgressPreview,
+} from "../types";
 
 interface Step {
   id: number;
   label: string;
   color: string;
 }
-
-export type DealsBoardDeal = {
-  deal_id: number;
-  lead: {
-    id: number | null;
-    name: string;
-    email: string;
-    status: string;
-    mobile_number: string;
-    updated_at: string;
-  } | null;
-};
-
-export type DealsBoardStage = {
-  stage_id: number;
-  label: string;
-  deal_count: number;
-  deals: DealsBoardDeal[];
-};
 
 const LeadSource = ({
   card,
@@ -57,6 +27,33 @@ const LeadSource = ({
   compact?: boolean;
 }) => {
   const isPotentialCustomer = card.category === "Potential Customer";
+  const progressSearch = new URLSearchParams();
+  if (card.leadId != null) progressSearch.set("leadId", String(card.leadId));
+  if (card.productType) progressSearch.set("productType", card.productType);
+
+  const progressPreview: DealsProgressPreview = {
+    dealId: card.dealId ?? null,
+    leadId: card.leadId ?? null,
+    leadName: card.description || card.title || "",
+    email: card.email ?? card.sourceUrl ?? "",
+    phone: card.phone ?? "",
+    updatedAt: card.modifiedDate ?? "",
+    stageLabel: card.stageLabel ?? card.category ?? "",
+    productType: card.productType,
+    source: card.source,
+    responsibleName: card.responsiblePerson?.name,
+  };
+
+  const progressTarget =
+    card.dealId != null
+      ? {
+          pathname: `/deals-progress/${card.dealId}`,
+          search: progressSearch.toString()
+            ? `?${progressSearch.toString()}`
+            : "",
+        }
+      : null;
+
   if (compact) {
     return (
       <div className="w-full h-full p-2 ">
@@ -126,9 +123,8 @@ const LeadSource = ({
         <div className="w-full h-px bg-gray-300 my-2" />
 
         {/* Show this preview only when API has deals for this stage */}
-        {card.count > 0 ? (
-          // change /deals-progress/:id once implemented
-          <Link to={"/deals-progress"}>
+        {(card.count ?? 0) > 0 && progressTarget ? (
+          <Link to={progressTarget} state={{ preview: progressPreview }}>
             <div
               className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
               style={{
@@ -165,7 +161,9 @@ const LeadSource = ({
                 </div>
                 <div>
                   <p className="text-gray-400">ID</p>
-                  <p className="font-semibold text-gray-800">{card.id}</p>
+                  <p className="font-semibold text-gray-800">
+                    {card.dealId ?? "-"}
+                  </p>
                 </div>
                 <div>
                   <p className="text-gray-400">Responsible Person</p>
@@ -222,12 +220,12 @@ const StageDealRow = ({ deal }: { deal: Card }) => (
     <td className="px-4 py-2.5 align-top">
       <div className="flex items-center gap-2">
         <img
-          src={deal.responsiblePerson.avatar}
-          alt={deal.responsiblePerson.name}
+          src={deal.responsiblePerson?.avatar ?? "https://i.pravatar.cc/40"}
+          alt={deal.responsiblePerson?.name ?? "Responsible person"}
           className="w-6 h-6 rounded-full"
         />
         <span className="text-sm font-semibold text-indigo-600">
-          {deal.responsiblePerson.name}
+          {deal.responsiblePerson?.name ?? "-"}
         </span>
       </div>
     </td>
@@ -315,7 +313,7 @@ function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
     return {
       id: stage?.stage_id ?? 83700 + idx,
       title: stage?.deals?.[0]?.lead?.name ?? "",
-      description: "",
+      description: stage?.deals?.[0]?.lead?.name ?? "",
       category: label,
       value: String(stage?.deal_count ?? 0),
       colorClass: colorClassForStage(label),
@@ -324,6 +322,12 @@ function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
       source: stage?.deals?.[0]?.lead?.status ?? "",
       sourceUrl: stage?.deals?.[0]?.lead?.email ?? "",
       modifiedDate: stage?.deals?.[0]?.lead?.updated_at ?? "",
+      email: stage?.deals?.[0]?.lead?.email ?? "",
+      phone: stage?.deals?.[0]?.lead?.mobile_number ?? "",
+      dealId: stage?.deals?.[0]?.deal_id ?? null,
+      leadId: stage?.deals?.[0]?.lead?.id ?? null,
+      productType: stage?.deals?.[0]?.lead?.product_type ?? undefined,
+      stageLabel: label,
     };
   });
 }
@@ -373,7 +377,7 @@ const DealComponents = ({
       .map((d) => ({
         ...stage,
         id: d.deal_id,
-        title: stage.category,
+        title: stage.category ?? "",
         sourceUrl: d.lead?.email ?? "",
         value: stage.value,
         source: d.lead?.status ?? "",

@@ -73,7 +73,7 @@ function App() {
               <Route path="renewal" element={<PageNotFound />} />
               <Route path="sales-reports" element={<PageNotFound />} />
               <Route path="calendar" element={<PageNotFound />} />
-              <Route path="deals-progress" element={<DealsProgress />} />
+              <Route path="deals-progress/:dealId" element={<DealsProgress />} />
               <Route path="quotations" element={<Quotation />} />
               <Route path="tasks" element={<ComparisonTablePage />} />
 
