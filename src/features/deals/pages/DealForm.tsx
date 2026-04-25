@@ -11,6 +11,7 @@ import { apiClient } from "@/lib/apiClient";
 import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import Newgroup from "@/assets/undraw_business-deal_nx2n 1 (1).svg";
 import { useNavigate } from "react-router-dom";
+import { PLATE_CODES } from "../constants/plateCodes";
 export const DealForm: React.FC = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -44,7 +45,6 @@ export const DealForm: React.FC = () => {
     },
   });
 
-  // Explicitly typing the submit handler solves the 'TFieldValues' mismatch error
   const onSubmit: SubmitHandler<DealsFormData> = async (data) => {
     setIsSubmitting(true);
     try {
@@ -474,11 +474,17 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="Plate Code" error={errors.plateCode}>
-                <input
-                  {...register("plateCode")}
-                  placeholder="A"
-                  className={INPUT_STYLE}
-                />
+                <select {...register("plateCode")} className={INPUT_STYLE}>
+                  <option value="" disabled>
+                    Select Plate Code
+                  </option>
+
+                  {PLATE_CODES.map((code: string) => (
+                    <option key={code} value={code}>
+                      {code}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="Plate Source" error={errors.plateSource}>
