@@ -25,6 +25,7 @@ import GmDashboard from "./features/dashboard/pages/GmDashboard";
 import Workflow from "./features/workflow/pages/Workflow";
 import PolicyIssue from "./features/policy/pages/PolicyIssue";
 import { DealForm } from "./features/deals/pages/DealForm";
+import { PolicyOrchestratorContent } from "./features/policy/pages/PolicyOrchestratorContent";
 function App() {
   return (
     <ErrorBoundary fallback={<GlobalErrorPage />}>
@@ -63,7 +64,10 @@ function App() {
               <Route path="/leads/:id" element={<LeadDetails />} />
 
               <Route path="/policy" element={<PolicyIssue />} />
-
+              <Route
+                path="policy-info"
+                element={<PolicyOrchestratorContent />}
+              />
               <Route path="deals" element={<Deals />} />
               <Route path="document-review" element={<DocumentReview />} />
               <Route path="renewal" element={<PageNotFound />} />

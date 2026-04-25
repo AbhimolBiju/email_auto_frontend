@@ -27,3 +27,15 @@ export const invoiceSchema = z.object({
   remarks: z.string().max(200, "Remarks must be under 200 chars").optional(),
 });
 export type InvoiceFormData = z.infer<typeof invoiceSchema>;
+
+export const policySchema = z.object({
+  customerName: z.string().min(2, "Customer name is required"),
+  productType: z.string().min(1, "Product type is required"),
+  insurerName: z.string().min(1, "Insurer name is required"),
+  premiumCurrency: z.string().min(1, "Currency is required"),
+  premiumAmount: z.string().min(1, "Amount is required"),
+  policyNumber: z.string().min(5, "Valid policy number required"),
+  issueDate: z.string().min(1, "Issue date is required"),
+});
+
+export type PolicyFormData = z.infer<typeof policySchema>;

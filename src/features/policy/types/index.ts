@@ -22,3 +22,14 @@ export interface PolicyRecord {
 }
  
 
+export interface PolicyDetails {
+  customerName: string;
+  productType: string;
+  insurerName: string;
+  premiumCurrency: string;
+  premiumAmount: string;
+  policyNumber: string;
+  issueDate: string;
+  issuanceMethod: string;
+  status: string;
+}
