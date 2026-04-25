@@ -10,7 +10,11 @@ import {
   TRAFFIC_TRAN_TYPES,
 } from "../constants/constant";
 import { Modal } from "../components/Modal";
-import type { DealsFormData, UploadedFilesState } from "../types";
+import type {
+  DealsFormData,
+  UploadedDocumentIdsState,
+  UploadedFilesState,
+} from "../types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type Resolver, type SubmitHandler } from "react-hook-form";
 import { dealsSchema } from "../validation/validation";
@@ -25,9 +29,12 @@ import { PLATE_SOURCES } from "../constants/plateSource";
 export const DealForm: React.FC = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [isUploadingDocuments, setIsUploadingDocuments] =
+    useState<boolean>(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
   const [successOpen, setSuccessOpen] = useState(false);
   const [createdDealId, setCreatedDealId] = useState<number | null>(null);
+  const [uploadError, setUploadError] = useState("");
 
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFilesState>({
     driving_license_front: null,
@@ -37,6 +44,8 @@ export const DealForm: React.FC = () => {
     mulkiya_id_front: null,
     mulkiya_id_back: null,
   });
+  const [uploadedDocumentIds, setUploadedDocumentIds] =
+    useState<UploadedDocumentIdsState>({});
   const fileInputIdBase = useId();
 
   const {
@@ -57,68 +66,92 @@ export const DealForm: React.FC = () => {
     },
   });
 
+  const uploadSelectedDocuments = async (): Promise<number[]> => {
+    setUploadError("");
+    setIsUploadingDocuments(true);
+    try {
+      const nextIds: UploadedDocumentIdsState = { ...uploadedDocumentIds };
+
+      for (const [key, file] of Object.entries(uploadedFiles) as Array<
+        [keyof UploadedFilesState, File | null]
+      >) {
+        if (!file || nextIds[key]) continue;
+
+        const documentForm = new FormData();
+        documentForm.append("document_type", key);
+        documentForm.append("file", file);
+        documentForm.append("source", "deal_form_upload");
+
+        const { data } = await apiClient.post<
+          ApiEnvelope<{ id: number; file_name: string; document_type: string }>
+        >("/deals/documents/upload/", documentForm, {
+          headers: { "Content-Type": "multipart/form-data" },
+        });
+
+        if (!data.success) throw new Error(data.message);
+        nextIds[key] = data.data.id;
+      }
+
+      setUploadedDocumentIds(nextIds);
+      return Object.values(nextIds).filter(
+        (id): id is number => typeof id === "number",
+      );
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to upload documents.";
+      setUploadError(message);
+      throw err;
+    } finally {
+      setIsUploadingDocuments(false);
+    }
+  };
+
+  const buildDealPayload = (data: DealsFormData, documentIds: number[]) => ({
+    name: data.name,
+    email: data.email,
+    mobile_number: data.mobile,
+    phone_number: data.mobile,
+    nationality: data.nationality,
+    emirates_id: data.emiratesId,
+    id_expiry_dt: data.idExpiryDate,
+    date_of_birth: data.dob,
+    gender: data.gender,
+    emirate: data.emirate,
+    license_no: data.licenseNo,
+    license_from_dt: data.licenseFromDate,
+    license_to_dt: data.licenseToDate,
+    chassis_number: data.chassisNo,
+    reg_number: data.registrationNo,
+    reg_dt: data.registrationDate,
+    plate_code: data.plateCode,
+    plate_source: data.plateSource,
+    tcf_number: data.tcfNo,
+    ncd_years: data.ncdYears,
+    traffic_tran_type: data.trafficTranType,
+    is_veh_brand_new: data.isVehicleBrandNew === "Yes",
+    agency_repair: data.agencyRepair === "Yes",
+    model_year: data.modelYear,
+    make_id: data.makeId,
+    model_id: data.modelId,
+    trim_id: data.trimId,
+    body_type_id: data.bodyTypeId,
+    engine_capacity_id: data.engineCapacity,
+    transmission_id: data.transmissionId,
+    is_gcc_spec: Boolean(data.isGccSpec),
+    mileage: data.mileage,
+    valuation_date: data.valuationDate,
+    document_ids: documentIds,
+  });
+
   const onSubmit: SubmitHandler<DealsFormData> = async (data) => {
     setIsSubmitting(true);
     try {
-      const form = new FormData();
-
-      // Map UI (camelCase) -> backend Deal model (snake_case)
-      // Lead info (required if you want backend to auto-create Lead)
-      form.append("name", data.name);
-      form.append("email", data.email);
-      if (data.mobile) {
-        form.append("mobile_number", data.mobile);
-        form.append("phone_number", data.mobile);
-      }
-
-      form.append("nationality", data.nationality);
-      form.append("emirates_id", data.emiratesId);
-      form.append("id_expiry_dt", data.idExpiryDate);
-      form.append("date_of_birth", data.dob);
-      form.append("gender", data.gender);
-      if (data.emirate) form.append("emirate", data.emirate);
-      form.append("license_no", data.licenseNo);
-      form.append("license_from_dt", data.licenseFromDate);
-      form.append("license_to_dt", data.licenseToDate);
-      form.append("chassis_number", data.chassisNo);
-      form.append("reg_number", data.registrationNo);
-      form.append("reg_dt", data.registrationDate);
-      form.append("plate_code", data.plateCode);
-      form.append("plate_source", data.plateSource);
-      form.append("tcf_number", data.tcfNo);
-      form.append("ncd_years", data.ncdYears);
-      form.append("traffic_tran_type", data.trafficTranType);
-      form.append("is_veh_brand_new", String(data.isVehicleBrandNew === "Yes"));
-      form.append("agency_repair", String(data.agencyRepair === "Yes"));
-
-      // Vehicle details
-      form.append("model_year", data.modelYear);
-      form.append("make_id", data.makeId);
-      form.append("model_id", data.modelId);
-      form.append("trim_id", data.trimId);
-      form.append("body_type_id", data.bodyTypeId);
-      form.append("engine_capacity_id", data.engineCapacity);
-      form.append("transmission_id", data.transmissionId);
-      form.append("is_gcc_spec", String(Boolean(data.isGccSpec)));
-      form.append("mileage", data.mileage);
-      form.append("valuation_date", data.valuationDate);
-
-      // Documents are sent once under their typed backend fields.
-      (
-        Object.entries(uploadedFiles) as Array<
-          [keyof UploadedFilesState, File | null]
-        >
-      ).forEach(([key, file]) => {
-        if (!file) return;
-        form.append(String(key), file);
-      });
+      const documentIds = await uploadSelectedDocuments();
+      const payload = buildDealPayload(data, documentIds);
 
       const resp = await apiClient.post<ApiEnvelope<{ id: number }>>(
         "/deals/create_deal/",
-        form,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-        },
+        payload,
       );
       if (!resp.data.success) throw new Error(resp.data.message);
 
@@ -129,6 +162,15 @@ export const DealForm: React.FC = () => {
       console.error("Submission Error:", err);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleSaveDocuments = async () => {
+    try {
+      await uploadSelectedDocuments();
+      setIsUploadModalOpen(false);
+    } catch (err) {
+      console.error("Document Upload Error:", err);
     }
   };
 
@@ -170,6 +212,7 @@ export const DealForm: React.FC = () => {
   ];
 
   const docCount = Object.values(uploadedFiles).filter(Boolean).length;
+  const uploadedDocCount = Object.values(uploadedDocumentIds).filter(Boolean).length;
 
   const currentYear = new Date().getFullYear();
   const MODEL_YEARS: number[] = Array.from(
@@ -197,6 +240,7 @@ export const DealForm: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {docFields.map((doc, idx) => {
               const file = uploadedFiles[doc.id];
+              const documentId = uploadedDocumentIds[doc.id];
               const inputId = `${fileInputIdBase}-${idx}`;
               return (
                 <div
@@ -219,6 +263,10 @@ export const DealForm: React.FC = () => {
                           <FileWarning size={10} />
                           <span>file not selected</span>
                         </div>
+                      ) : documentId ? (
+                        <div className="mt-1 text-[10px] text-emerald-600 font-medium">
+                          Uploaded document #{documentId}
+                        </div>
                       ) : (
                         <div className="mt-1 text-[10px] text-emerald-600 font-medium">
                           Ready to upload
@@ -238,6 +286,11 @@ export const DealForm: React.FC = () => {
                             ...prev,
                             [doc.id]: next,
                           }));
+                          setUploadedDocumentIds((prev) => {
+                            const nextIds = { ...prev };
+                            delete nextIds[doc.id];
+                            return nextIds;
+                          });
                         }}
                       />
                       <label
@@ -252,12 +305,17 @@ export const DealForm: React.FC = () => {
                           type="button"
                           className="inline-flex items-center justify-center h-9 w-9 rounded-md border border-slate-200 hover:bg-slate-50 text-slate-500 transition"
                           title="Remove"
-                          onClick={() =>
+                          onClick={() => {
                             setUploadedFiles((prev) => ({
                               ...prev,
                               [doc.id]: null,
-                            }))
-                          }
+                            }));
+                            setUploadedDocumentIds((prev) => {
+                              const nextIds = { ...prev };
+                              delete nextIds[doc.id];
+                              return nextIds;
+                            });
+                          }}
                         >
                           <X size={14} />
                         </button>
@@ -270,18 +328,27 @@ export const DealForm: React.FC = () => {
           </div>
 
           <p className="mt-4 text-xs text-slate-400 italic">
-            {docCount} of {docFields.length} documents selected
+            {uploadedDocCount} uploaded, {docCount} selected
           </p>
+          {uploadError ? (
+            <p className="mt-2 text-xs font-medium text-red-500">
+              {uploadError}
+            </p>
+          ) : null}
         </div>
         <div className="p-6 pt-0 flex gap-3">
           <button
-            onClick={() => setIsUploadModalOpen(false)}
+            type="button"
+            onClick={handleSaveDocuments}
+            disabled={isUploadingDocuments || docCount === 0}
             className="flex-1 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-lg font-bold text-sm shadow-md shadow-indigo-200 transition-all active:scale-[0.98]"
           >
-            Save & Continue
+            {isUploadingDocuments ? "Uploading..." : "Save & Continue"}
           </button>
           <button
+            type="button"
             onClick={() => setIsUploadModalOpen(false)}
+            disabled={isUploadingDocuments}
             className="flex-1 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 rounded-lg font-bold text-sm transition-all"
           >
             Cancel
@@ -354,7 +421,7 @@ export const DealForm: React.FC = () => {
                 Upload Files
               </button>
               <span className="text-xs text-slate-400 italic">
-                {docCount} documents selected
+                {uploadedDocCount} uploaded, {docCount} selected
               </span>
             </div>
           </div>
@@ -717,10 +784,10 @@ export const DealForm: React.FC = () => {
           <div className="mt-10 pt-6 border-t border-slate-100 flex gap-3">
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isUploadingDocuments}
               className="px-10 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] disabled:bg-indigo-300 text-white rounded-lg font-bold text-sm transition-all shadow-md active:scale-[0.98] flex items-center justify-center min-w-[120px]"
             >
-              {isSubmitting ? "Submitting..." : "Submit"}
+              {isSubmitting || isUploadingDocuments ? "Submitting..." : "Submit"}
             </button>
             <Link to={"/deals"}>
               <button

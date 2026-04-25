@@ -128,3 +128,7 @@ export interface UploadedFilesState {
   mulkiya_id_front: File | null;
   mulkiya_id_back: File | null;
 }
+
+export type UploadedDocumentIdsState = Partial<
+  Record<keyof UploadedFilesState, number>
+>;
