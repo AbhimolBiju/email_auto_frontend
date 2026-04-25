@@ -400,21 +400,11 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="Emirates ID" error={errors.emiratesId}>
-                <select
-                  defaultValue=""
-                  {...register("emiratesId")}
+                <input
+                  {...register("emirate")}
+                  placeholder="field is empty"
                   className={INPUT_STYLE}
-                >
-                  <option value="" disabled hidden>
-                    Select Emirate
-                  </option>
-
-                  {EMIRATES.map((emirate: string) => (
-                    <option key={emirate} value={emirate}>
-                      {emirate}
-                    </option>
-                  ))}
-                </select>
+                />
               </FormField>
 
               <FormField label="ID-Expiry Date" error={errors.idExpiryDate}>
@@ -441,11 +431,21 @@ export const DealForm: React.FC = () => {
               </FormField>
 
               <FormField label="Emirate" error={errors.emirate}>
-                <input
+                <select
+                  defaultValue=""
                   {...register("emirate")}
-                  placeholder="field is empty"
                   className={INPUT_STYLE}
-                />
+                >
+                  <option value="" disabled hidden>
+                    Select Emirate
+                  </option>
+
+                  {EMIRATES.map((emirate: string) => (
+                    <option key={emirate} value={emirate}>
+                      {emirate}
+                    </option>
+                  ))}
+                </select>
               </FormField>
 
               <FormField label="License No." error={errors.licenseNo}>
