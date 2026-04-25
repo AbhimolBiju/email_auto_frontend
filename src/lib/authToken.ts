@@ -19,9 +19,39 @@ function readStoredAccess(): string | null {
   }
 }
 
+function decodeJwtPayload(token: string): Record<string, unknown> | null {
+  try {
+    const [, payload] = token.split(".");
+    if (!payload) return null;
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(
+      normalized.length + ((4 - (normalized.length % 4)) % 4),
+      "=",
+    );
+    const json = atob(padded);
+    return JSON.parse(json) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+function isTokenExpired(token: string): boolean {
+  const payload = decodeJwtPayload(token);
+  const exp = payload?.exp;
+  if (typeof exp !== "number") {
+    return false;
+  }
+
+  return exp * 1000 <= Date.now();
+}
+
 let accessToken: string | null = readStoredAccess();
 
 export function getAccessToken(): string | null {
+  if (accessToken && isTokenExpired(accessToken)) {
+    setAccessToken(null);
+    return null;
+  }
   return accessToken;
 }
 
