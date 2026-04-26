@@ -43,10 +43,12 @@ type DocumentListRow = {
 type DocumentDetailRow = DocumentListRow & {
   id: number;
   name: string;
+  file_url: string | null;
   file_type: string | null;
   path: string;
   ocr_status: string;
   ocr_response: Record<string, unknown> | null;
+  ocr_data: Record<string, unknown> | null;
   source: string | null;
 };
 
@@ -55,6 +57,11 @@ type DocumentListMeta = {
   limit: number;
   total: number;
   pages: number;
+};
+
+type DocumentStatusUpdate = {
+  document_id: string;
+  status: BackendDocumentStatus;
 };
 
 const TIMEFRAME_MAP = {
@@ -107,10 +114,13 @@ function mapDetailToDocument(row: DocumentDetailRow): DocumentData {
   return {
     ...base,
     rawId: row.id,
+    fileUrl: row.file_url,
+    fileType: row.file_type,
     path: row.path,
     source: row.source ?? base.source,
     ocrStatus: row.ocr_status,
     ocrResponse: row.ocr_response,
+    ocrData: row.ocr_data,
   };
 }
 
@@ -204,9 +214,90 @@ export default function DocumentReview() {
     },
   });
 
+  const replaceDocumentMutation = useMutation({
+    mutationFn: async ({
+      documentId,
+      file,
+    }: {
+      documentId: number;
+      file: File;
+    }) => {
+      const formData = new FormData();
+      formData.append("file", file);
+      const { data } = await apiClient.post<ApiEnvelope<DocumentDetailRow>>(
+        `/documents/${documentId}/reupload/`,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+        },
+      );
+      if (!data.success) throw new Error(data.message);
+      return mapDetailToDocument(data.data);
+    },
+    onSuccess: async (updatedDocument) => {
+      setSelectedDoc(updatedDocument);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["documents", "list"] }),
+        queryClient.invalidateQueries({ queryKey: ["documents", "stats"] }),
+        queryClient.invalidateQueries({
+          queryKey: ["documents", "detail", updatedDocument.rawId],
+        }),
+      ]);
+    },
+  });
+
+  const updateDocumentStatusMutation = useMutation({
+    mutationFn: async ({
+      documentId,
+      action,
+    }: {
+      documentId: number;
+      action: "verify" | "reject";
+    }) => {
+      const { data } = await apiClient.patch<ApiEnvelope<DocumentStatusUpdate>>(
+        `/documents/${documentId}/${action}/`,
+      );
+      if (!data.success) throw new Error(data.message);
+      return { documentId, status: data.data.status };
+    },
+    onSuccess: async ({ documentId, status }) => {
+      setSelectedDoc((current) =>
+        current?.rawId === documentId
+          ? { ...current, status: status as DocumentStatus }
+          : current,
+      );
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["documents", "list"] }),
+        queryClient.invalidateQueries({ queryKey: ["documents", "stats"] }),
+        queryClient.invalidateQueries({ queryKey: ["documents", "detail", documentId] }),
+      ]);
+    },
+  });
+
   const handleFetchOcr = (document: DocumentData) => {
     if (!document.rawId || fetchOcrMutation.isPending) return;
     fetchOcrMutation.mutate(document.rawId);
+  };
+
+  const handleReplaceDocument = (document: DocumentData, file: File) => {
+    if (!document.rawId || replaceDocumentMutation.isPending) return;
+    replaceDocumentMutation.mutate({ documentId: document.rawId, file });
+  };
+
+  const handleApproveDocument = (document: DocumentData) => {
+    if (!document.rawId || updateDocumentStatusMutation.isPending) return;
+    updateDocumentStatusMutation.mutate({
+      documentId: document.rawId,
+      action: "verify",
+    });
+  };
+
+  const handleRejectDocument = (document: DocumentData) => {
+    if (!document.rawId || updateDocumentStatusMutation.isPending) return;
+    updateDocumentStatusMutation.mutate({
+      documentId: document.rawId,
+      action: "reject",
+    });
   };
 
   useEffect(() => {
@@ -241,8 +332,11 @@ export default function DocumentReview() {
           <DocumentModal
             document={selectedDocumentQuery.data ?? selectedDoc}
             onClose={() => setSelectedDoc(null)}
-            onFetchOcr={handleFetchOcr}
-            isFetchingOcr={fetchOcrMutation.isPending}
+            onReplaceDocument={handleReplaceDocument}
+            isReplacingDocument={replaceDocumentMutation.isPending}
+            onApprove={handleApproveDocument}
+            onReject={handleRejectDocument}
+            isUpdatingStatus={updateDocumentStatusMutation.isPending}
           />
         )}
 
@@ -384,8 +478,8 @@ export default function DocumentReview() {
                 {errorMessage}
               </div>
             ) : (
-              <div className="overflow-hidden border border-slate-100 rounded-xl">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto overflow-y-hidden border border-slate-100 rounded-xl">
+                <table className="w-full min-w-[1120px] text-left border-collapse">
                   <thead>
                     <tr className="bg-[#2D2D5F] text-white text-[12px] font-bold tracking-wider">
                       <th className="py-5 px-6 w-12 text-center">
@@ -499,10 +593,22 @@ export default function DocumentReview() {
                               {(doc.status === "Low-confidence" ||
                                 doc.status === "Pending") && (
                                 <>
-                                  <button className="text-[#3CCB6B] hover:opacity-75 transition-opacity">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleApproveDocument(doc)}
+                                    disabled={updateDocumentStatusMutation.isPending}
+                                    className="text-[#3CCB6B] hover:opacity-75 disabled:opacity-40 transition-opacity"
+                                    title="Approve document"
+                                  >
                                     <FileCheck className="w-5 h-5" />
                                   </button>
-                                  <button className="text-[#FF5C5C] hover:opacity-75 transition-opacity">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleRejectDocument(doc)}
+                                    disabled={updateDocumentStatusMutation.isPending}
+                                    className="text-[#FF5C5C] hover:opacity-75 disabled:opacity-40 transition-opacity"
+                                    title="Reject document"
+                                  >
                                     <FileX className="w-5 h-5" />
                                   </button>
                                 </>

@@ -126,6 +126,8 @@ const DealsProgress: React.FC = () => {
         lead?.modified_at ||
         preview?.updatedAt ||
         "",
+      detailFields: dealDetailQuery.data?.detailFields ?? {},
+      documents: dealDetailQuery.data?.documents ?? [],
     }),
     [
       currentActiveStep,

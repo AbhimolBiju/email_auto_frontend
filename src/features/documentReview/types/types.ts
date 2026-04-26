@@ -11,10 +11,13 @@ export interface DocumentData {
   date: string;
   confidence: number;
   status: DocumentStatus;
+  fileUrl?: string | null;
+  fileType?: string | null;
   path?: string;
   source?: string | null;
   ocrStatus?: string;
   ocrResponse?: Record<string, unknown> | null;
+  ocrData?: Record<string, unknown> | null;
 }
 
 export interface DocumentStats {
@@ -46,4 +49,9 @@ export interface DocumentModalProps {
   onClose: () => void;
   onFetchOcr?: (document: DocumentData) => void;
   isFetchingOcr?: boolean;
+  onReplaceDocument?: (document: DocumentData, file: File) => void;
+  isReplacingDocument?: boolean;
+  onApprove?: (document: DocumentData) => void;
+  onReject?: (document: DocumentData) => void;
+  isUpdatingStatus?: boolean;
 }

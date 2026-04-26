@@ -38,6 +38,8 @@ export interface DealDetail {
   responsibleName: string;
   source: string;
   status: string;
+  detailFields: Record<string, unknown>;
+  documents: DealDocumentSummary[];
 }
 
 export interface DealDocumentSummary {
@@ -168,6 +170,8 @@ export interface DealsProgressViewModel {
   responsibleName: string;
   createdAt: string;
   updatedAt: string;
+  detailFields: Record<string, unknown>;
+  documents: DealDocumentSummary[];
 }
 
 export type Card = {

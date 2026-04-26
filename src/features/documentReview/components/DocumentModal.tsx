@@ -4,8 +4,9 @@ import {
   FileText,
   FileX,
   Maximize2,
-  RefreshCcw,
+  Upload,
 } from "lucide-react";
+import { useRef } from "react";
 import {
   Dialog,
   DialogContent,
@@ -15,6 +16,7 @@ import {
 import type { DocumentModalProps } from "../types/types";
 import ConfidenceBadge from "./ConfidenceBadge";
 import { Button } from "@/components/ui/button";
+import { API_BASE } from "@/lib/apiClient";
 
 const HIDDEN_OCR_KEYS = new Set(["raw_text", "engine", "model_id", "source_file"]);
 
@@ -36,21 +38,63 @@ function formatValue(value: unknown): string {
   return JSON.stringify(value);
 }
 
+function absoluteFileUrl(value?: string | null): string {
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${API_BASE}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function isPdf(document: DocumentModalProps["document"], url: string): boolean {
+  return (
+    document?.fileType?.toLowerCase().includes("pdf") ||
+    /\.pdf(?:$|\?)/i.test(url)
+  );
+}
+
+function isImage(document: DocumentModalProps["document"], url: string): boolean {
+  return (
+    document?.fileType?.toLowerCase().startsWith("image/") ||
+    /\.(png|jpe?g|gif|webp|bmp)(?:$|\?)/i.test(url)
+  );
+}
+
 export const DocumentModal: React.FC<DocumentModalProps> = ({
   document,
   onClose,
-  onFetchOcr,
-  isFetchingOcr = false,
+  onReplaceDocument,
+  isReplacingDocument = false,
+  onApprove,
+  onReject,
+  isUpdatingStatus = false,
 }) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   if (!document) return null;
 
-  const extractedEntries = Object.entries(document.ocrResponse ?? {}).filter(
+  const extractedEntries = Object.entries(document.ocrData ?? document.ocrResponse ?? {}).filter(
     ([key, value]) => !HIDDEN_OCR_KEYS.has(key) && value !== null && value !== "",
   );
   const rawText =
     typeof document.ocrResponse?.raw_text === "string"
       ? document.ocrResponse.raw_text
       : "";
+  const fileUrl = absoluteFileUrl(document.fileUrl);
+  const canPreviewImage = isImage(document, fileUrl);
+  const canPreviewPdf = isPdf(document, fileUrl);
+  const canRequestReupload = document.status !== "Verified";
+  const canReplaceDocument =
+    canRequestReupload && Boolean(onReplaceDocument) && !isReplacingDocument;
+  const canReviewDocument =
+    document.status === "Pending" || document.status === "Low-confidence";
+
+  const handleReplacementFileChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file || !onReplaceDocument) return;
+    onReplaceDocument(document, file);
+  };
 
   return (
     <Dialog open={!!document} onOpenChange={(open) => !open && onClose()}>
@@ -70,39 +114,68 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
           {/* Left Side: Document Preview Area */}
           <div className="flex-1 flex flex-col gap-4 min-h-[300px] md:min-h-0">
             <div className="flex-1 bg-slate-50 rounded-xl border border-slate-200 overflow-hidden flex flex-col p-4">
-              <div className="w-full flex-1 border-2 border-dashed border-slate-200 rounded-lg flex flex-col items-center justify-center text-slate-300 opacity-60">
-                <FileText className="w-10 h-10 mb-2" />
-                <span className="text-[10px] font-bold tracking-widest uppercase">
-                  PREVIEW UNAVAILABLE
-                </span>
-              </div>
+              {canPreviewImage ? (
+                <img
+                  src={fileUrl}
+                  alt={document.name}
+                  className="h-full w-full rounded-lg object-contain"
+                />
+              ) : canPreviewPdf ? (
+                <iframe
+                  src={fileUrl}
+                  title={document.name}
+                  className="h-full w-full rounded-lg border-0 bg-white"
+                />
+              ) : (
+                <div className="w-full flex-1 border-2 border-dashed border-slate-200 rounded-lg flex flex-col items-center justify-center text-slate-300 opacity-60">
+                  <FileText className="w-10 h-10 mb-2" />
+                  <span className="text-[10px] font-bold tracking-widest uppercase">
+                    {fileUrl ? "PREVIEW NOT SUPPORTED" : "PREVIEW UNAVAILABLE"}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Preview Action Buttons */}
-            <div className="grid grid-cols-2 sm:flex gap-2">
+            <div className={`grid gap-2 ${canRequestReupload ? "grid-cols-3" : "grid-cols-2"}`}>
+              {canRequestReupload ? (
+                <>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*,.pdf"
+                    className="hidden"
+                    onChange={handleReplacementFileChange}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={!canReplaceDocument}
+                    className="text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+                  >
+                    <Upload className="w-3.5 h-3.5" />
+                    {isReplacingDocument ? "Uploading..." : "Re-Upload"}
+                  </Button>
+                </>
+              ) : null}
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+                onClick={() => fileUrl && window.open(fileUrl, "_blank", "noopener,noreferrer")}
+                disabled={!fileUrl}
+                className="text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
               >
                 <Download className="w-3.5 h-3.5" /> Download
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
+                onClick={() => fileUrl && window.open(fileUrl, "_blank", "noopener,noreferrer")}
+                disabled={!fileUrl}
+                className="text-[11px] font-bold text-slate-600 h-9 gap-1.5 rounded-xl"
               >
                 <Maximize2 className="w-3.5 h-3.5" /> Full View
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => onFetchOcr?.(document)}
-                disabled={isFetchingOcr || !onFetchOcr}
-                className="col-span-2 sm:flex-1 text-[11px] font-bold text-slate-600 h-9 gap-1.5 whitespace-nowrap rounded-xl"
-              >
-                <RefreshCcw className={`w-3.5 h-3.5 ${isFetchingOcr ? "animate-spin" : ""}`} />
-                {isFetchingOcr ? "Fetching..." : "Fetch OCR"}
               </Button>
             </div>
           </div>
@@ -210,16 +283,38 @@ export const DocumentModal: React.FC<DocumentModalProps> = ({
             </section>
 
             {/* Sticky/Bottom Footer Actions */}
-            <div className="mt-auto pt-4 flex gap-3 border-t border-slate-100 md:border-t-0">
-              <Button className="flex-1 py-6 bg-[#584FF7] hover:bg-[#473ecf] text-white rounded-xl text-[13px] font-bold shadow-md gap-1.5">
-                <FileCheck className="w-4 h-4" /> Approve
-              </Button>
-              <Button
-                variant="outline"
-                className="flex-1 py-6 border-slate-200 text-slate-600 rounded-xl text-[13px] font-bold hover:bg-slate-50 gap-1.5"
-              >
-                <FileX className="w-4 h-4" /> Reject
-              </Button>
+            <div className="mt-auto pt-4 space-y-3 border-t border-slate-100 md:border-t-0">
+              {canRequestReupload ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11 w-fit rounded-lg border-slate-300 px-4 text-[13px] font-semibold text-slate-600 hover:bg-slate-50 gap-2"
+                >
+                  <Upload className="w-4 h-4" /> Request Re-Upload
+                </Button>
+              ) : null}
+
+              {canReviewDocument ? (
+                <div className="flex gap-3">
+                  <Button
+                    type="button"
+                    onClick={() => onApprove?.(document)}
+                    disabled={isUpdatingStatus || !onApprove}
+                    className="flex-1 py-6 bg-[#584FF7] hover:bg-[#473ecf] text-white rounded-xl text-[13px] font-bold shadow-md gap-1.5 disabled:opacity-50"
+                  >
+                    <FileCheck className="w-4 h-4" /> Approve
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => onReject?.(document)}
+                    disabled={isUpdatingStatus || !onReject}
+                    className="flex-1 py-6 border-slate-200 text-slate-600 rounded-xl text-[13px] font-bold hover:bg-slate-50 gap-1.5 disabled:opacity-50"
+                  >
+                    <FileX className="w-4 h-4" /> Reject
+                  </Button>
+                </div>
+              ) : null}
             </div>
           </div>
         </div>

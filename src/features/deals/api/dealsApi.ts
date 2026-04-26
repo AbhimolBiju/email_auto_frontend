@@ -45,6 +45,9 @@ function unwrapMaybeEnvelope<T>(payload: ApiEnvelope<T> | T): T {
 function normalizeDealDetail(row: Record<string, unknown>): DealDetail {
   const lead = asRecord(row.lead);
   const assignment = asRecord(row.assignment);
+  const documents = Array.isArray(row.documents)
+    ? (row.documents as DealDetail["documents"])
+    : [];
 
   return {
     dealId: asNumber(row.deal_id ?? row.id),
@@ -73,10 +76,13 @@ function normalizeDealDetail(row: Record<string, unknown>): DealDetail {
       row.responsible_name ??
         assignment?.responsible_name ??
         assignment?.responsible ??
-        row.responsible,
+        row.responsible ??
+        lead?.responsible,
     ),
     source: asString(row.source ?? lead?.status ?? row.status),
     status: asString(row.status ?? lead?.status),
+    detailFields: row,
+    documents,
   };
 }
 

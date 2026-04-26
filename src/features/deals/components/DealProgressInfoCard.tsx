@@ -1,6 +1,7 @@
 import React from "react";
-import { Info, UserCircle2 } from "lucide-react";
-import type { DealsProgressViewModel } from "../types";
+import { Download, Info, Link as LinkIcon, UserCircle2 } from "lucide-react";
+import { API_BASE } from "@/lib/apiClient";
+import type { DealDocumentSummary, DealsProgressViewModel } from "../types";
 
 interface DealProgressInfoCardProps {
   currentStep?: number;
@@ -33,16 +34,103 @@ function formatDateTime(value: string): string {
   }).format(date);
 }
 
+function formatValue(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "field is empty";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "number") return String(value);
+  if (typeof value === "string") return value;
+  return String(value);
+}
+
+function isEmptyValue(value: unknown): boolean {
+  return value === null || value === undefined || value === "";
+}
+
+function fileUrl(value: string | null): string {
+  if (!value) return "#";
+  if (/^https?:\/\//i.test(value)) return value;
+  return `${API_BASE}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function documentFileName(document: DealDocumentSummary): string {
+  if (document.file_name) return document.file_name;
+  if (!document.file) return "Document";
+  return document.file.split("/").pop() || "Document";
+}
+
+const MOTOR_DETAIL_FIELDS: Array<{ key: string; label: string }> = [
+  { key: "nationality", label: "Nationality" },
+  { key: "emirates_id", label: "Emirates Id" },
+  { key: "id_expiry_dt", label: "ID-Expiry Date" },
+  { key: "date_of_birth", label: "Date of Birth" },
+  { key: "gender", label: "Gender" },
+  { key: "emirate", label: "Emirate" },
+  { key: "license_no", label: "License No." },
+  { key: "license_from_dt", label: "License From Date" },
+  { key: "license_to_dt", label: "License To Date" },
+  { key: "chassis_number", label: "Chassis No./Vin No" },
+  { key: "reg_number", label: "Registration No." },
+  { key: "reg_dt", label: "Registration Date" },
+  { key: "plate_code", label: "Plate Code" },
+  { key: "plate_source", label: "Plate Source" },
+  { key: "tcf_number", label: "TCF No." },
+  { key: "ncd_years", label: "NCD Years" },
+  { key: "traffic_tran_type", label: "Traffic Tran Type" },
+  { key: "is_veh_brand_new", label: "Is Vehicle Brand New?" },
+  { key: "agency_repair", label: "Agency Repair" },
+  { key: "model_year", label: "Model Year" },
+  { key: "make_id", label: "Make ID" },
+  { key: "model_id", label: "Model ID" },
+  { key: "trim_id", label: "Trim ID" },
+  { key: "body_type_id", label: "Body Type Id" },
+  { key: "engine_capacity_id", label: "Engine Capacity id" },
+  { key: "transmission_id", label: "Transmission ID" },
+  { key: "is_gcc_spec", label: "IsGccSpec" },
+  { key: "mileage", label: "Mileage" },
+  { key: "valuation_date", label: "Valuation Date" },
+  { key: "insurance_type", label: "Insurance Type" },
+  { key: "sub_type", label: "Sub Type" },
+];
+
+const DETAIL_FIELD_DENYLIST = new Set([
+  "id",
+  "lead",
+  "documents",
+  "stage_label",
+  "stage_id",
+  "created_at",
+  "updated_at",
+  "document_lists",
+]);
+
+function genericDetailFields(fields: Record<string, unknown>) {
+  return Object.entries(fields)
+    .filter(([key]) => !DETAIL_FIELD_DENYLIST.has(key))
+    .map(([key, value]) => ({
+      label: key.replace(/_/g, " ").replace(/\b\w/g, (char) => char.toUpperCase()),
+      value,
+    }));
+}
+
+function documentTypeLabel(value: string): string {
+  return (value || "Document")
+    .replace(/_/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
 const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
-  currentStep,
-  steps,
   deal,
   onEditDeal,
 }) => {
-  const activeStepLabel =
-    steps?.find((step) => step.id === currentStep)?.label ??
-    deal?.stageLabel ??
-    "Potential Customer";
+  const productLabel = (deal?.productType || "Motor").toUpperCase();
+  const detailItems =
+    deal?.productType?.toLowerCase() === "motor" || !deal?.productType
+      ? MOTOR_DETAIL_FIELDS.map(({ key, label }) => ({
+          label,
+          value: deal?.detailFields?.[key],
+        }))
+      : genericDetailFields(deal?.detailFields ?? {});
+  const documents = deal?.documents ?? [];
 
   return (
     <div className="rounded-2xl shadow-sm border border-gray-100 h-[600px] flex flex-col overflow-hidden">
@@ -122,7 +210,8 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
         <section className="rounded-[24px] border border-gray-100 bg-white p-6 shadow-sm">
           <div className="flex items-center justify-between border-b border-gray-100 pb-2 mb-4">
             <h2 className="text-[16px] font-bold text-[#444444] flex items-center gap-2 uppercase">
-              Deal Information <Info size={16} className="text-gray-400" />
+              Deal Information - {productLabel}{" "}
+              <Info size={16} className="text-gray-400" />
             </h2>
             <button
               type="button"
@@ -154,65 +243,60 @@ const DealProgressInfoCard: React.FC<DealProgressInfoCardProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-5">
-              {[
-                { label: "Source", value: deal?.source || "field is empty" },
-                {
-                  label: "Modified on",
-                  value: formatDateTime(deal?.updatedAt ?? ""),
-                },
-                { label: "Stage", value: activeStepLabel },
-                {
-                  label: "Product Type",
-                  value: deal?.productType || "field is empty",
-                },
-                { label: "DEAL SCORING", value: "field is empty", empty: true },
-                {
-                  label: "Existing Insurance Expiry",
-                  value: "field is empty",
-                  empty: true,
-                },
-                {
-                  label: "Existing Insurer",
-                  value: "field is empty",
-                  empty: true,
-                },
-                {
-                  label: "Delivery Channel",
-                  value: deal?.deliveryChannel || "field is empty",
-                  empty: !deal?.deliveryChannel,
-                },
-                {
-                  label: "Quote Sharing Date & Time",
-                  value: "field is empty",
-                  empty: true,
-                },
-                {
-                  label: "Status",
-                  value: deal?.status || "field is empty",
-                  empty: !deal?.status,
-                },
-                {
-                  label: "Members Details",
-                  value: "field is empty",
-                  empty: true,
-                },
-                { label: "Emirates of visa", value: "Dubai" },
-                {
-                  label: "Submission Date & Time old",
-                  value: "field is empty",
-                  empty: true,
-                },
-              ].map((item, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-5 border-t border-gray-100 pt-4">
+              {detailItems.map((item, idx) => {
+                const empty = isEmptyValue(item.value);
+                return (
                 <div key={idx}>
                   <p className="text-gray-400 text-[13px] mb-1">{item.label}</p>
                   <p
-                    className={`text-[15px] ${item.empty ? "text-gray-300 italic font-normal" : "text-[#111111] font-bold"}`}
+                    className={`text-[15px] break-words ${empty ? "text-gray-300 italic font-normal" : "text-[#444444] font-semibold"}`}
                   >
-                    {item.value}
+                    {formatValue(item.value)}
                   </p>
                 </div>
-              ))}
+                );
+              })}
+            </div>
+
+            <div className="border-t border-gray-100 pt-7">
+              <h3 className="mb-5 flex items-center gap-2 text-[15px] font-bold text-[#333333]">
+                Document List <Info size={15} className="text-gray-400" />
+              </h3>
+
+              {documents.length === 0 ? (
+                <p className="text-[14px] italic text-gray-300">
+                  field is empty
+                </p>
+              ) : (
+                <div className="divide-y divide-gray-100 border-y border-gray-100">
+                  {documents.map((document) => (
+                    <div
+                      key={document.id}
+                      className="grid grid-cols-[140px_1fr] gap-3 py-3 text-[13px]"
+                    >
+                      <p className="font-bold text-[#333333]">
+                        {documentTypeLabel(document.document_type)}:
+                      </p>
+                      <div className="flex min-w-0 items-center gap-3 text-[#555555]">
+                        <LinkIcon className="h-4 w-4 shrink-0 text-gray-400" />
+                        <span className="truncate">{documentFileName(document)}</span>
+                        {document.file ? (
+                          <a
+                            href={fileUrl(document.file)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="ml-auto shrink-0 rounded p-1 text-gray-400 hover:bg-gray-50 hover:text-[#5D5FEF]"
+                            aria-label={`Download ${documentFileName(document)}`}
+                          >
+                            <Download className="h-4 w-4" />
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
