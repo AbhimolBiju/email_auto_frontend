@@ -8,13 +8,21 @@ export type DealsBoardLead = {
   email: string;
   status: string;
   mobile_number: string;
+  phone_number?: string;
   updated_at: string;
   product_type?: string | null;
+  responsible?: {
+    id: number;
+    name: string;
+    email: string;
+  } | null;
 };
 
 export type DealsBoardDeal = {
   deal_id: number;
+  product_type?: string | null;
   lead: DealsBoardLead | null;
+  lead_details?: DealsBoardLead | null;
 };
 
 export type DealsBoardStage = {
@@ -48,6 +56,8 @@ export interface DealDocumentSummary {
   file: string | null;
   file_name: string;
   uploaded_at: string;
+  ocr_status?: string | null;
+  ocr_data?: Record<string, unknown> | null;
 }
 
 export interface DealEditDetail {
@@ -196,6 +206,7 @@ export type Card = {
   leadId?: number | null;
   productType?: string;
   stageLabel?: string;
+  items?: Card[];
 };
 
 export type DealCardProps = {

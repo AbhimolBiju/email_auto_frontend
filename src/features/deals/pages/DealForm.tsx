@@ -51,6 +51,18 @@ const defaultDealValues: Partial<DealsFormData> = {
   plateCode: "",
 };
 
+type DocumentOcrDetail = {
+  id: number;
+  document_type: string;
+  ocr_status: string;
+  ocr_data: Record<string, unknown> | null;
+};
+
+type OcrAutoFillSource = {
+  documentType: string;
+  data: Record<string, unknown>;
+};
+
 function valueOrEmpty(value: unknown): string {
   if (value === null || value === undefined) return "";
   return String(value);
@@ -59,6 +71,120 @@ function valueOrEmpty(value: unknown): string {
 function dateOnly(value: string | null | undefined): string {
   if (!value) return "";
   return value.slice(0, 10);
+}
+
+function normalizeDateInput(value: unknown): string {
+  if (typeof value !== "string" || !value) return "";
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10);
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toISOString().slice(0, 10);
+}
+
+function asAutoFillString(value: unknown): string {
+  if (value === null || value === undefined || value === "") return "";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  return String(value);
+}
+
+function readOcrValue(
+  data: Record<string, unknown>,
+  keys: string[],
+): unknown {
+  for (const key of keys) {
+    const value = data[key];
+    if (value !== null && value !== undefined && value !== "") return value;
+  }
+
+  const additionalFields = data.additional_fields;
+  if (typeof additionalFields === "object" && additionalFields !== null) {
+    const nested = additionalFields as Record<string, unknown>;
+    for (const key of keys) {
+      const value = nested[key];
+      if (value !== null && value !== undefined && value !== "") return value;
+    }
+  }
+
+  return "";
+}
+
+function buildAutoFillValues(
+  sources: OcrAutoFillSource[],
+): Partial<Record<keyof DealsFormData, string>> {
+  const allData = Object.assign({}, ...sources.map((source) => source.data));
+  const emiratesData = Object.assign(
+    {},
+    ...sources
+      .filter((source) => source.documentType.includes("emirates_id"))
+      .map((source) => source.data),
+  );
+  const licenseData = Object.assign(
+    {},
+    ...sources
+      .filter((source) => source.documentType.includes("driving_license"))
+      .map((source) => source.data),
+  );
+  const vehicleData = Object.assign(
+    {},
+    ...sources
+      .filter(
+        (source) =>
+          source.documentType.includes("mulkiya") ||
+          source.documentType.includes("vehicle_registration"),
+      )
+      .map((source) => source.data),
+  );
+  const values: Partial<Record<keyof DealsFormData, string>> = {};
+
+  const setText = (
+    field: keyof DealsFormData,
+    keys: string[],
+    data: Record<string, unknown> = allData,
+  ) => {
+    const value = asAutoFillString(readOcrValue(data, keys));
+    if (value) values[field] = value;
+  };
+  const setDate = (
+    field: keyof DealsFormData,
+    keys: string[],
+    data: Record<string, unknown> = allData,
+  ) => {
+    const value = normalizeDateInput(readOcrValue(data, keys));
+    if (value) values[field] = value;
+  };
+
+  setText("name", ["full_name", "name", "customer_name", "insured_name"], emiratesData);
+  setText("nationality", ["nationality"], emiratesData);
+  setText("emiratesId", ["emirates_id", "id_number", "identity_number"], emiratesData);
+  setDate("idExpiryDate", ["id_expiry_date", "expiry_date", "valid_until"], emiratesData);
+  setDate("dob", ["dob", "date_of_birth", "birth_date"], emiratesData);
+  setText("gender", ["gender"], emiratesData);
+  setText("emirate", ["emirate"], emiratesData);
+  setText("licenseNo", ["license_no", "licence_no", "license_number"], licenseData);
+  setDate("licenseFromDate", ["license_from_date", "issue_date", "valid_from"], licenseData);
+  setDate("licenseToDate", ["license_to_date", "license_expiry_date", "expiry_date"], licenseData);
+  setText("chassisNo", ["chassis_no", "chassis_number", "vin"], vehicleData);
+  setText("registrationNo", ["reg_number", "registration_no", "plate_no"], vehicleData);
+  setDate("registrationDate", ["registration_date", "reg_dt"], vehicleData);
+  setText("plateCode", ["plate_code"], vehicleData);
+  setText("plateSource", ["plate_source", "origin"], vehicleData);
+  setText("tcfNo", ["tcf_number", "traffic_file_no"], vehicleData);
+  setText("ncdYears", ["ncd_years"], vehicleData);
+  setText("trafficTranType", ["traffic_tran_type", "traffic_transaction_type"], vehicleData);
+  setText("isVehicleBrandNew", ["is_veh_brand_new", "is_vehicle_brand_new"], vehicleData);
+  setText("agencyRepair", ["agency_repair"], vehicleData);
+  setText("modelYear", ["model_year", "year"], vehicleData);
+  setText("makeId", ["make_id", "manufacturer", "make"], vehicleData);
+  setText("modelId", ["model_id", "model"], vehicleData);
+  setText("trimId", ["trim_id", "trim"], vehicleData);
+  setText("bodyTypeId", ["body_type_id", "body_type", "vehicle_type"], vehicleData);
+  setText("engineCapacity", ["engine_capacity_id", "engine_capacity"], vehicleData);
+  setText("transmissionId", ["transmission_id", "transmission"], vehicleData);
+  setText("isGccSpec", ["is_gcc_spec", "gcc_spec"], vehicleData);
+  setText("mileage", ["mileage"], vehicleData);
+  setDate("valuationDate", ["valuation_date"], vehicleData);
+
+  return values;
 }
 
 function toFormValues(deal: DealEditDetail): DealsFormData {
@@ -107,9 +233,11 @@ export const DealForm: React.FC = () => {
   const [isUploadingDocuments, setIsUploadingDocuments] =
     useState<boolean>(false);
   const [isUploadModalOpen, setIsUploadModalOpen] = useState<boolean>(false);
+  const [isAutofilling, setIsAutofilling] = useState<boolean>(false);
   const [successOpen, setSuccessOpen] = useState(false);
   const [createdDealId, setCreatedDealId] = useState<number | null>(null);
   const [uploadError, setUploadError] = useState("");
+  const [autofillMessage, setAutofillMessage] = useState("");
 
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFilesState>({
     ...emptyUploadedFiles,
@@ -122,6 +250,8 @@ export const DealForm: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<DealsFormData>({
     resolver: zodResolver(dealsSchema) as Resolver<DealsFormData>,
@@ -187,6 +317,76 @@ export const DealForm: React.FC = () => {
     } finally {
       setIsUploadingDocuments(false);
     }
+  };
+
+  const autoFillFromDocuments = async (documentIds: number[]) => {
+    const uniqueIds = Array.from(new Set(documentIds)).filter(Boolean);
+    if (uniqueIds.length === 0 || isAutofilling) return;
+
+    setAutofillMessage("");
+    setIsAutofilling(true);
+    try {
+      const details = await Promise.all(
+        uniqueIds.map(async (documentId) => {
+          const { data } = await apiClient.get<ApiEnvelope<DocumentOcrDetail>>(
+            `/documents/${documentId}/details/`,
+          );
+          if (!data.success) throw new Error(data.message);
+          return data.data;
+        }),
+      );
+      const ocrPayloads = details
+        .filter(
+          (detail): detail is DocumentOcrDetail & { ocr_data: Record<string, unknown> } =>
+            typeof detail.ocr_data === "object" && detail.ocr_data !== null,
+        )
+        .map((detail) => ({
+          documentType: detail.document_type,
+          data: detail.ocr_data,
+        }));
+
+      if (ocrPayloads.length === 0) {
+        setAutofillMessage(
+          "OCR data is not ready yet. Please click Auto-fill again after OCR completes.",
+        );
+        return;
+      }
+
+      const autoFillValues = buildAutoFillValues(ocrPayloads);
+      let filledCount = 0;
+
+      for (const [field, value] of Object.entries(autoFillValues) as Array<
+        [keyof DealsFormData, string]
+      >) {
+        if (!value || getValues(field)) continue;
+        setValue(field, value, {
+          shouldDirty: true,
+          shouldTouch: true,
+          shouldValidate: true,
+        });
+        filledCount += 1;
+      }
+
+      setAutofillMessage(
+        filledCount > 0
+          ? `Auto-filled ${filledCount} field${filledCount === 1 ? "" : "s"} from OCR.`
+          : "No empty matching fields were found to auto-fill.",
+      );
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to auto-fill from documents.";
+      setAutofillMessage(message);
+    } finally {
+      setIsAutofilling(false);
+    }
+  };
+
+  const handleAutoFillFromUploadedDocuments = async () => {
+    await autoFillFromDocuments(
+      Object.values(uploadedDocumentIds).filter(
+        (id): id is number => typeof id === "number",
+      ),
+    );
   };
 
   const buildDealPayload = (
@@ -257,7 +457,8 @@ export const DealForm: React.FC = () => {
 
   const handleSaveDocuments = async () => {
     try {
-      await uploadSelectedDocuments();
+      const documentIds = await uploadSelectedDocuments();
+      await autoFillFromDocuments(documentIds);
       setIsUploadModalOpen(false);
     } catch (err) {
       console.error("Document Upload Error:", err);
@@ -450,15 +651,24 @@ export const DealForm: React.FC = () => {
               {uploadError}
             </p>
           ) : null}
+          {autofillMessage ? (
+            <p className="mt-2 text-xs font-medium text-slate-500">
+              {autofillMessage}
+            </p>
+          ) : null}
         </div>
         <div className="p-6 pt-0 flex gap-3">
           <button
             type="button"
             onClick={handleSaveDocuments}
-            disabled={isUploadingDocuments || docCount === 0}
+            disabled={isUploadingDocuments || isAutofilling || docCount === 0}
             className="flex-1 py-2.5 bg-[#6366F1] hover:bg-[#4F46E5] text-white rounded-lg font-bold text-sm shadow-md shadow-indigo-200 transition-all active:scale-[0.98]"
           >
-            {isUploadingDocuments ? "Uploading..." : "Save & Continue"}
+            {isUploadingDocuments
+              ? "Uploading..."
+              : isAutofilling
+                ? "Auto-filling..."
+                : "Save & Continue"}
           </button>
           <button
             type="button"
@@ -543,10 +753,23 @@ export const DealForm: React.FC = () => {
                 <Upload size={16} />
                 Upload Files
               </button>
+              <button
+                type="button"
+                onClick={handleAutoFillFromUploadedDocuments}
+                disabled={isAutofilling || uploadedDocCount === 0}
+                className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isAutofilling ? "Auto-filling..." : "Auto-fill from OCR"}
+              </button>
               <span className="text-xs text-slate-400 italic">
                 {uploadedDocCount} uploaded, {docCount} selected
               </span>
             </div>
+            {autofillMessage ? (
+              <p className="mt-3 text-xs font-medium text-slate-500">
+                {autofillMessage}
+              </p>
+            ) : null}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

@@ -27,32 +27,30 @@ const LeadSource = ({
   compact?: boolean;
 }) => {
   const isPotentialCustomer = card.category === "Potential Customer";
-  const progressSearch = new URLSearchParams();
-  if (card.leadId != null) progressSearch.set("leadId", String(card.leadId));
-  if (card.productType) progressSearch.set("productType", card.productType);
 
-  const progressPreview: DealsProgressPreview = {
-    dealId: card.dealId ?? null,
-    leadId: card.leadId ?? null,
-    leadName: card.description || card.title || "",
-    email: card.email ?? card.sourceUrl ?? "",
-    phone: card.phone ?? "",
-    updatedAt: card.modifiedDate ?? "",
-    stageLabel: card.stageLabel ?? card.category ?? "",
-    productType: card.productType,
-    source: card.source,
-    responsibleName: card.responsiblePerson?.name,
+  const buildProgressPreview = (deal: Card): DealsProgressPreview => ({
+    dealId: deal.dealId ?? null,
+    leadId: deal.leadId ?? null,
+    leadName: deal.description || deal.title || "",
+    email: deal.email ?? deal.sourceUrl ?? "",
+    phone: deal.phone ?? "",
+    updatedAt: deal.modifiedDate ?? "",
+    stageLabel: deal.stageLabel ?? deal.category ?? "",
+    productType: deal.productType,
+    source: deal.source,
+    responsibleName: deal.responsiblePerson?.name,
+  });
+
+  const buildProgressTarget = (deal: Card) => {
+    if (deal.dealId == null) return null;
+    const search = new URLSearchParams();
+    if (deal.leadId != null) search.set("leadId", String(deal.leadId));
+    if (deal.productType) search.set("productType", deal.productType);
+    return {
+      pathname: `/deals-progress/${deal.dealId}`,
+      search: search.toString() ? `?${search.toString()}` : "",
+    };
   };
-
-  const progressTarget =
-    card.dealId != null
-      ? {
-          pathname: `/deals-progress/${card.dealId}`,
-          search: progressSearch.toString()
-            ? `?${progressSearch.toString()}`
-            : "",
-        }
-      : null;
 
   if (compact) {
     return (
@@ -88,7 +86,7 @@ const LeadSource = ({
             >
               + Quick Deal
             </Link>
-          ) : null}
+          ) : "+"}
         </div>
       </div>
     );
@@ -119,83 +117,100 @@ const LeadSource = ({
           >
             + Quick Deal
           </Link>
-        ) : null}
+        ) : "+"}
         <div className="w-full h-px bg-gray-300 my-2" />
 
-        {/* Show this preview only when API has deals for this stage */}
-        {(card.count ?? 0) > 0 && progressTarget ? (
-          <Link to={progressTarget} state={{ preview: progressPreview }}>
-            <div
-              className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
-              style={{
-                borderLeftColor:
-                  card.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] || "#FF0000",
-              }}
-            >
-              <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
-                {card.count}
-              </div>
+        {/* Show deal previews only when API has deals for this stage */}
+        {(card.items?.length ?? 0) > 0 ? (
+          <div className="space-y-5 overflow-y-auto pr-1">
+            {card.items?.map((deal) => {
+              const progressTarget = buildProgressTarget(deal);
+              if (!progressTarget) return null;
+              return (
+                <Link
+                  key={deal.id}
+                  className="block"
+                  to={progressTarget}
+                  state={{ preview: buildProgressPreview(deal) }}
+                >
+                  <div
+                    className="bg-white rounded-xl shadow-md border-l-4 p-4 relative flex-1 overflow-hidden"
+                    style={{
+                      borderLeftColor:
+                        deal.colorClass.match(/#[0-9A-Fa-f]{6}/)?.[0] ||
+                        "#FF0000",
+                    }}
+                  >
+                    <div className="absolute top-3 right-3 bg-gray-200 text-gray-500 text-xs px-2 py-0.5 rounded-full">
+                      {deal.dealId ?? deal.id}
+                    </div>
 
-              <div className="absolute top-12 right-3 flex flex-col gap-2">
-                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                  <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
-                </button>
-                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                  <img src={emailIcon} alt="Email" className="w-4 h-4" />
-                </button>
-                <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
-                  <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
-                </button>
-              </div>
+                    <div className="absolute top-12 right-3 flex flex-col gap-2">
+                      <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                        <img src={phoneIcon} alt="Phone" className="w-4 h-4" />
+                      </button>
+                      <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                        <img src={emailIcon} alt="Email" className="w-4 h-4" />
+                      </button>
+                      <button className="flex items-center justify-center w-7 h-7 rounded-full hover:bg-indigo-100 transition">
+                        <img src={chatbotIcon} alt="Chat" className="w-4 h-4" />
+                      </button>
+                    </div>
 
-              <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
-                {card.title}
-              </h3>
+                    <h3 className="text-indigo-800 font-bold text-sm leading-tight mb-2 line-clamp-2">
+                      {deal.title}
+                    </h3>
 
-              <div className="space-y-3 text-xs text-slate-700">
-                <div>
-                  <p className="text-gray-400">Customer</p>
-                  <p className="font-semibold text-gray-800 truncate">
-                    {card.description || "-"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-gray-400">ID</p>
-                  <p className="font-semibold text-gray-800">
-                    {card.dealId ?? "-"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-gray-400">Responsible Person</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <img
-                      src={card.responsiblePerson?.avatar}
-                      alt="avatar"
-                      className="w-6 h-6 rounded-full"
-                    />
-                    <span className="text-indigo-600 font-bold truncate">
-                      {card.responsiblePerson?.name || "-"}
-                    </span>
+                    <div className="space-y-3 text-xs text-slate-700">
+                      <div>
+                        <p className="text-gray-400">Customer</p>
+                        <p className="font-semibold text-gray-800 truncate">
+                          {deal.description || "-"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-gray-400">ID</p>
+                        <p className="font-semibold text-gray-800">
+                          {deal.dealId ?? "-"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-gray-400">Responsible Person</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <img
+                            src={
+                              deal.responsiblePerson?.avatar ??
+                              "https://i.pravatar.cc/40"
+                            }
+                            alt="avatar"
+                            className="w-6 h-6 rounded-full"
+                          />
+                          <span className="text-indigo-600 font-bold truncate">
+                            {deal.responsiblePerson?.name || "-"}
+                          </span>
+                        </div>
+                      </div>
+                      <div>
+                        <p className="text-gray-400">Source</p>
+                        <p className="font-semibold text-gray-800 truncate">
+                          {deal.source || "-"}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-gray-400">Modified on</p>
+                        <p className="font-semibold text-gray-800 truncate">
+                          {deal.modifiedDate || "-"}
+                        </p>
+                      </div>
+                      <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
+                        + Activity
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <p className="text-gray-400">Source</p>
-                  <p className="font-semibold text-gray-800 truncate">
-                    {card.source || "-"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-gray-400">Modified on</p>
-                  <p className="font-semibold text-gray-800 truncate">
-                    {card.modifiedDate || "-"}
-                  </p>
-                </div>
-                <div className="pt-2 text-gray-400 font-bold cursor-pointer hover:text-gray-600">
-                  + Activity
-                </div>
-              </div>
-            </div>
-          </Link>
+                </Link>
+              );
+            })}
+          </div>
         ) : null}
       </div>
     </div>
@@ -288,6 +303,31 @@ function colorClassForStage(label: string): string {
   return "bg-gray-500";
 }
 
+function dealToCard(stage: Card, deal: DealsBoardDeal): Card {
+  const lead = deal.lead_details ?? deal.lead;
+  const responsible = lead?.responsible;
+  return {
+    ...stage,
+    id: deal.deal_id,
+    dealId: deal.deal_id,
+    leadId: lead?.id ?? null,
+    title: lead?.name || stage.category || "",
+    description: lead?.name || "",
+    sourceUrl: lead?.email ?? "",
+    email: lead?.email ?? "",
+    phone: lead?.phone_number ?? lead?.mobile_number ?? "",
+    value: stage.value,
+    source: lead?.status ?? "",
+    modifiedDate: lead?.updated_at ?? "",
+    productType: deal.product_type ?? lead?.product_type ?? undefined,
+    stageLabel: stage.category,
+    responsiblePerson: {
+      name: responsible?.name ?? "",
+      avatar: "https://i.pravatar.cc/40",
+    },
+  };
+}
+
 function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
   if (!boardStages?.length) {
     return STAGES.map((category, i) => ({
@@ -310,7 +350,7 @@ function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
 
   return STAGES.map((label, idx) => {
     const stage = byLabel.get(label);
-    return {
+    const baseCard: Card = {
       id: stage?.stage_id ?? 83700 + idx,
       title: stage?.deals?.[0]?.lead?.name ?? "",
       description: stage?.deals?.[0]?.lead?.name ?? "",
@@ -329,6 +369,10 @@ function mapBoardToCards(boardStages?: DealsBoardStage[]): Card[] {
       productType: stage?.deals?.[0]?.lead?.product_type ?? undefined,
       stageLabel: label,
     };
+    return {
+      ...baseCard,
+      items: (stage?.deals ?? []).map((deal) => dealToCard(baseCard, deal)),
+    };
   });
 }
 
@@ -345,11 +389,6 @@ const DealComponents = ({
 
   const navigate = useNavigate();
   const stageCards = useMemo(() => mapBoardToCards(boardStages), [boardStages]);
-  const stageDealsByStageId = useMemo(() => {
-    const map = new Map<number, DealsBoardDeal[]>();
-    for (const s of boardStages ?? []) map.set(s.stage_id, s.deals ?? []);
-    return map;
-  }, [boardStages]);
 
   const itemsToShow = viewMode === "list" ? 3 : 5;
   const step = viewMode === "list" ? 3 : 1;
@@ -372,22 +411,12 @@ const DealComponents = ({
   // const selectedStage = stageCards[selectedStageIndex] ?? stageCards[0];
 
   const getStageDeals = (stage: Card, expanded: boolean) =>
-    (stageDealsByStageId.get(stage.id) ?? [])
-      .slice(0, expanded ? 50 : 5)
-      .map((d) => ({
-        ...stage,
-        id: d.deal_id,
-        title: stage.category ?? "",
-        sourceUrl: d.lead?.email ?? "",
-        value: stage.value,
-        source: d.lead?.status ?? "",
-        modifiedDate: d.lead?.updated_at ?? "",
-        description: d.lead?.name ?? "",
-      }));
+    (stage.items ?? [])
+      .slice(0, expanded ? 50 : 5);
 
   const getFilteredDeals = (stage: Card, expanded: boolean) =>
     getStageDeals(stage, expanded).filter((deal) =>
-      [deal.title, deal.sourceUrl, deal.source, deal.category]
+      [deal.title, deal.description, deal.sourceUrl, deal.source, deal.category]
         .join(" ")
         .toLowerCase()
         .includes(searchValue.toLowerCase()),

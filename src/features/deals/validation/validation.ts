@@ -6,7 +6,7 @@ export const dealsSchema = z.object({
   email: z.string().email("Invalid email"),
   mobile: z.string().optional(),
   nationality: z.string().min(1, "Required"),
-  emiratesId: z.string().regex(/^GRP-\d{4}-\d{5}$/, "Format: GRP-2024-11111"),
+  emiratesId: z.string().min(1, "Required"),
   idExpiryDate: z.string().min(1, "Required"),
   dob: z.string().min(1, "Required"),
   gender: z.string().min(1, "Required"),
