@@ -6,6 +6,7 @@ import { ChevronLeft } from "lucide-react";
 import { UserInfoBar } from "../components/UserInfoBar";
 import { ComparisonHeader } from "../components/ComparisonHeader";
 import { ComparisonTable } from "../components/ComparisonTable";
+import { Link } from "react-router-dom";
 
 export const ComparisonTablePage: React.FC = () => {
   const breadcrumbItems: BreadcrumbStep[] = [
@@ -32,25 +33,26 @@ export const ComparisonTablePage: React.FC = () => {
           >
             Car Insurance Comparison Table
           </h1>
+          <Link to="/quotations">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-4">
+              <button className="flex items-center gap-2 group self-start md:self-auto hover:opacity-80 transition-opacity">
+                <div
+                  style={{ borderColor: "#e2e8f0", color: BRAND_COLOR }}
+                  className="w-8 h-8 rounded-full border flex items-center justify-center"
+                >
+                  <ChevronLeft size={16} />
+                </div>
+                <span
+                  style={{ color: BRAND_COLOR }}
+                  className="text-[11px] font-semibold"
+                >
+                  Back
+                </span>
+              </button>
 
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-            <button className="flex items-center gap-2 group self-start md:self-auto hover:opacity-80 transition-opacity">
-              <div
-                style={{ borderColor: "#e2e8f0", color: BRAND_COLOR }}
-                className="w-8 h-8 rounded-full border flex items-center justify-center"
-              >
-                <ChevronLeft size={16} />
-              </div>
-              <span
-                style={{ color: BRAND_COLOR }}
-                className="text-[11px] font-semibold"
-              >
-                Back
-              </span>
-            </button>
-
-            <UserInfoBar />
-          </div>
+              <UserInfoBar />
+            </div>
+          </Link>
         </div>
 
         {/* Content Section */}
