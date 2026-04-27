@@ -10,7 +10,7 @@ import DocumentReview from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
 import Billing from "./features/billing/pages/billing";
 import Quotation from "./features/quotation/pages/quotation";
-import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
+// import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 import InvoicePage from "./features/billing/pages/InvoicePage";
 import CorporateInvoicePage from "./features/billing/pages/CorporateInvoicePage";
 import LeadsPage from "./features/leads/pages/LeadsPage";
@@ -73,9 +73,12 @@ function App() {
               <Route path="renewal" element={<PageNotFound />} />
               <Route path="sales-reports" element={<PageNotFound />} />
               <Route path="calendar" element={<PageNotFound />} />
-              <Route path="deals-progress/:dealId" element={<DealsProgress />} />
+              <Route
+                path="deals-progress/:dealId"
+                element={<DealsProgress />}
+              />
               <Route path="quotations" element={<Quotation />} />
-              <Route path="tasks" element={<ComparisonTablePage />} />
+              {/* <Route path="tasks" element={<ComparisonTablePage />} /> */}
 
               <Route path="invoice-page" element={<InvoicePage />} />
               <Route
