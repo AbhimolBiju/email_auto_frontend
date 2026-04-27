@@ -10,7 +10,7 @@ import DocumentReview from "./features/documentReview/pages/DocumentReview";
 import DealsProgress from "./features/deals/pages/DealsProgress";
 import Billing from "./features/billing/pages/billing";
 import Quotation from "./features/quotation/pages/quotation";
-// import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
+
 import InvoicePage from "./features/billing/pages/InvoicePage";
 import CorporateInvoicePage from "./features/billing/pages/CorporateInvoicePage";
 import LeadsPage from "./features/leads/pages/LeadsPage";
@@ -26,6 +26,7 @@ import Workflow from "./features/workflow/pages/Workflow";
 import PolicyIssue from "./features/policy/pages/PolicyIssue";
 import { DealForm } from "./features/deals/pages/DealForm";
 import { PolicyOrchestratorContent } from "./features/policy/pages/PolicyOrchestratorContent";
+import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
 function App() {
   return (
     <ErrorBoundary fallback={<GlobalErrorPage />}>
@@ -78,7 +79,7 @@ function App() {
                 element={<DealsProgress />}
               />
               <Route path="quotations" element={<Quotation />} />
-              {/* <Route path="tasks" element={<ComparisonTablePage />} /> */}
+              <Route path="tasks" element={<ComparisonTablePage />} />
 
               <Route path="invoice-page" element={<InvoicePage />} />
               <Route
