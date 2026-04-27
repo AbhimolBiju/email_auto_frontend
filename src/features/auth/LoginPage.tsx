@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { login } from "@/features/auth/authApi";
 import Frame from "@/assets/Frame 2610180 (2).svg";
 import { Bell } from "lucide-react";
+import Logo from "@/assets/icons/brand_logo.svg";
 export default function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -28,17 +29,8 @@ export default function LoginPage() {
       <header className="sticky top-0 z-50 flex h-20 items-center justify-between border-b border-slate-100 bg-white px-6 md:px-12 shadow-sm">
         {/* Logo Section */}
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 flex-col gap-1">
-            <div className="h-2 w-full bg-[#8b5e3c]"></div>
-            <div className="h-full w-2 bg-[#8b5e3c]"></div>
-          </div>
-          <div className="flex flex-col leading-tight">
-            <span className="text-xl font-bold tracking-tight text-slate-900 uppercase">
-              Promise
-            </span>
-            <span className="text-[10px] font-medium uppercase tracking-widest text-slate-500">
-              Insurance Services
-            </span>
+          <div className="flex items-center gap-3">
+            <img src={Logo} alt="logo" />
           </div>
         </div>
 
