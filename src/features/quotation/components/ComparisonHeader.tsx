@@ -1,4 +1,4 @@
-import { CONTENT_COLOR, GOLD_COLOR } from "../constants/data";
+import { GOLD_COLOR } from "../constants/data";
 import type { InsuranceCompany } from "../types";
 
 export const ComparisonHeader = ({

@@ -1,144 +1,145 @@
-import AppBreadcrumb, {
-  type BreadcrumbStep,
-} from "@/components/ui/AppBreadcrumb";
-import { BRAND_COLOR, COMPANIES } from "../constants/data";
-import { ChevronLeft } from "lucide-react";
-import { UserInfoBar } from "../components/UserInfoBar";
-import { ComparisonHeader } from "../components/ComparisonHeader";
-import { ComparisonTable } from "../components/ComparisonTable";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { ChevronLeft, Loader2, RefreshCw } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { QuoteComparisonTable } from "../components/QuoteComparisonTable";
+import {
+  fetchLatestQuoteForDeal,
+  fetchQuoteBatchDetail,
+  refreshQuotesForDeal,
+} from "../api/quotationApi";
+import type { QuoteBatchDetail } from "../types";
+import { formatDateTime, formatStatusLabel } from "../utils";
 
-export const ComparisonTablePage: React.FC = () => {
-  const breadcrumbItems: BreadcrumbStep[] = [
-    { label: "Quotations", href: "#" },
-    { label: "Quote Comparison - QT-601", href: "#" },
-    { label: "Car Insurance comparison table" },
-  ];
+export function ComparisonTablePage() {
+  const [searchParams] = useSearchParams();
+  const batchId = searchParams.get("batchId");
+  const dealId = searchParams.get("dealId");
+
+  const [batch, setBatch] = useState<QuoteBatchDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const load = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      if (batchId) {
+        setBatch(await fetchQuoteBatchDetail(Number(batchId)));
+      } else if (dealId) {
+        setBatch(await fetchLatestQuoteForDeal(Number(dealId)));
+      } else {
+        setBatch(null);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load detailed quotes.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void load();
+  }, [batchId, dealId]);
+
+  const handleRefresh = async () => {
+    if (!dealId) return;
+    try {
+      setRefreshing(true);
+      await refreshQuotesForDeal(Number(dealId));
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to refresh quotes.");
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   return (
-    <div className=" w-full bg-[#f8fafc] flex flex-col items-center overflow-hidden font-['Inter',_sans-serif]">
-      <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-        rel="stylesheet"
-      />
-
-      <div className="w-full max-w-[1440px] h-full bg-white flex flex-col border-x border-slate-200 shadow-2xl relative overflow-hidden">
-        {/* Header Section */}
-        <div className="flex-shrink-0 px-4 md:px-6 pt-3 pb-3">
-          <AppBreadcrumb items={breadcrumbItems} />
-
-          <h1
-            style={{ color: BRAND_COLOR }}
-            className="text-xl md:text-2xl font-bold text-center mb-4"
-          >
-            Car Insurance Comparison Table
-          </h1>
-          <Link to="/quotations">
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4">
-              <button className="flex items-center gap-2 group self-start md:self-auto hover:opacity-80 transition-opacity">
-                <div
-                  style={{ borderColor: "#e2e8f0", color: BRAND_COLOR }}
-                  className="w-8 h-8 rounded-full border flex items-center justify-center"
-                >
-                  <ChevronLeft size={16} />
-                </div>
-                <span
-                  style={{ color: BRAND_COLOR }}
-                  className="text-[11px] font-semibold"
-                >
-                  Back
-                </span>
-              </button>
-
-              <UserInfoBar />
-            </div>
-          </Link>
-        </div>
-
-        {/* Content Section */}
-        <div className="flex-grow flex flex-col overflow-hidden px-4 md:px-6 pb-4">
-          <div className="w-full h-full flex flex-col overflow-x-auto custom-scrollbar">
-            <div className="min-w-[1000px] flex-grow flex flex-col h-full">
-              <ComparisonHeader companies={COMPANIES} />
-              <ComparisonTable />
-
-              {/* <div className="mt-4 px-1 py-4 flex-shrink-0">
-                <p className="text-[12px] text-black leading-relaxed">
-                  Disclaimer: Quotes are based on the details you provided and
-                  may change after the insurer reviews your profile. If there
-                  are differences, the insurer's policy terms will apply.
-                  <br />
-                  Please check your policy once issued to ensure it meets your
-                  needs.
-                </p>
-              </div> */}
-
-              <div className="bg-[#5c5fbd] px-6 py-6 text-white shadow-[0_20px_40px_rgba(92,95,189,0.18)]">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="max-w-xl">
-                    <p className="text-base font-semibold">
-                      PromiseInvest is the registered trademark of Promise
-                      Insurance Services LLC
-                    </p>
-                    <p className="mt-2 text-sm text-white/80 leading-6">
-                      Promise Insurance Services LLC is a licensed Insurance
-                      Broking firm – Insurance Authority Broker Registration No.
-                      22 under UAE Insurance Law No.6 of 2007
-                    </p>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-4 border-l border-white/20 pl-4 sm:border-l-0 sm:pl-0">
-                      <p className="text-lg font-semibold">Get in Touch</p>
-                      <div className="space-y-3">
-                        <div className="flex items-start gap-3 text-sm text-white/90">
-                          <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                            📍
-                          </span>
-                          <div>
-                            <div>ACICO Business park,</div>
-                            <div>Port Saeed, Dubai</div>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-3 text-sm text-white/90">
-                          <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                            📍
-                          </span>
-                          <div>
-                            <div>Al Rumaihi, Building No: 1935 - 9,</div>
-                            <div>Abu-dhabi UAE</div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="space-y-4 sm:pl-4">
-                      <div className="flex items-start gap-3 text-sm text-white/90">
-                        <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                          📞
-                        </span>
-                        <div>04 428 9111</div>
-                      </div>
-                      <div className="flex items-start gap-3 text-sm text-white/90">
-                        <span className="mt-1 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10">
-                          ✉️
-                        </span>
-                        <div>info@promiseinsure.com</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+    <div className="min-h-screen bg-[#f5f7fb] px-4 py-6 md:px-8">
+      <div className="mx-auto max-w-[1600px]">
+        <div className="mb-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-4">
+            <Link
+              to="/quotations"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9e1ee] bg-white text-[#44577b] shadow-sm"
+            >
+              <ChevronLeft size={18} />
+            </Link>
+            <div>
+              <h1 className="text-3xl font-bold text-[#34476a]">
+                Detailed Quotes
+              </h1>
+              <p className="mt-1 text-sm text-[#6f809d]">
+                Benefit-by-benefit comparison across active providers
+              </p>
             </div>
           </div>
-        </div>
-      </div>
 
-      <style>{`
-        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-      `}</style>
+          {dealId ? (
+            <button
+              type="button"
+              onClick={() => void handleRefresh()}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-[16px] bg-[#6b63e6] px-5 font-semibold text-white shadow-sm"
+            >
+              {refreshing ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <RefreshCw size={16} />
+              )}
+              Refresh Quotes
+            </button>
+          ) : null}
+        </div>
+
+        {loading ? (
+          <div className="space-y-4">
+            <div className="h-20 animate-pulse rounded-[24px] bg-[#e8edf6]" />
+            <div className="h-[600px] animate-pulse rounded-[24px] bg-[#eef2f8]" />
+          </div>
+        ) : error ? (
+          <div className="rounded-[24px] border border-[#ffd7d7] bg-[#fff7f7] p-6 text-[#b44d4d]">
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => void load()}
+              className="mt-4 rounded-[14px] bg-white px-4 py-2 font-semibold text-[#44577b]"
+            >
+              Retry
+            </button>
+          </div>
+        ) : !batch ? (
+          <div className="rounded-[24px] border border-dashed border-[#d9e1ee] bg-white p-10 text-center">
+            <p className="text-lg font-semibold text-[#44577b]">
+              No live quote batch found for this deal.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="mb-6 grid gap-4 rounded-[24px] bg-[#463da0] p-5 text-white shadow-sm md:grid-cols-4">
+              <SummaryItem label="Customer" value={batch.customer_name} />
+              <SummaryItem label="Product" value={batch.product} />
+              <SummaryItem label="Created" value={formatDateTime(batch.requested_at)} />
+              <SummaryItem label="Status" value={formatStatusLabel(batch.status)} />
+            </div>
+
+            <div className="overflow-x-auto pb-6">
+              <div className="min-w-[1180px]">
+                <QuoteComparisonTable batch={batch} />
+              </div>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
-};
+}
+
+function SummaryItem({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p className="text-sm uppercase tracking-wide text-white/70">{label}</p>
+      <p className="mt-1 text-2xl font-semibold">{value}</p>
+    </div>
+  );
+}

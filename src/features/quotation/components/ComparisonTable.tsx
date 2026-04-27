@@ -1,7 +1,6 @@
 import React from "react";
 import {
   COMPARISON_SECTIONS,
-  CONTENT_COLOR,
   HEADER_BG_COLOR,
 } from "../constants/data";
 
