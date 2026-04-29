@@ -88,9 +88,10 @@ function App() {
                 path="invoice-page/corporate"
                 element={<CorporateInvoicePage />}
               />
+              <Route path="create-role" element={<CreateRole />} />
             </Route>
 
-            <Route path="create-role" element={<CreateRole />} />
+            {/* <Route path="create-role" element={<CreateRole />} /> */}
           </Route>
         </Routes>
       </Suspense>

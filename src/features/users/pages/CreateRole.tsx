@@ -285,7 +285,7 @@ const CreateRole = () => {
                         type="checkbox"
                         checked={row.fullAccess}
                         onChange={() => handleFullAccessChange(row.id)}
-                        className="h-4 w-4 rounded border-slate-300 text-[#6C66D2] focus:ring-[#6C66D2]"
+                        className="h-4 w-4 rounded border-slate-300 accent-[#6C66D2] focus:ring-[#6C66D2]"
                       />
                       <span>Full</span>
                     </label>
@@ -301,7 +301,7 @@ const CreateRole = () => {
                             checked={row.access[key]}
                             disabled={row.fullAccess}
                             onChange={() => handleAccessToggle(row.id, key)}
-                            className="h-4 w-4 rounded border-slate-300 text-[#6C66D2] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-4 w-4 rounded border-slate-300 accent-[#6C66D2] disabled:cursor-not-allowed disabled:opacity-50"
                           />
                           <span className="min-w-[40px] text-[13px]">
                             &nbsp;
