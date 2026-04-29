@@ -27,6 +27,8 @@ import PolicyIssue from "./features/policy/pages/PolicyIssue";
 import { DealForm } from "./features/deals/pages/DealForm";
 import { PolicyOrchestratorContent } from "./features/policy/pages/PolicyOrchestratorContent";
 import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTablePage";
+import CreateRole from "./features/users/pages/CreateRole";
+
 function App() {
   return (
     <ErrorBoundary fallback={<GlobalErrorPage />}>
@@ -87,6 +89,8 @@ function App() {
                 element={<CorporateInvoicePage />}
               />
             </Route>
+
+            <Route path="create-role" element={<CreateRole />} />
           </Route>
         </Routes>
       </Suspense>
