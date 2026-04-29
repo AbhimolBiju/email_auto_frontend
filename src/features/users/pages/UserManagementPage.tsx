@@ -1,0 +1,205 @@
+import { useForm } from "react-hook-form";
+import { useUserDispatch, useUserSelector } from "../hooks/hooks";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarIcon, CheckCircle2, X } from "lucide-react";
+import { InputField } from "../components/InputField";
+import { SelectField } from "../components/SelectField";
+import { Button } from "../components/Button";
+import {
+  useAddUserMutation,
+  userFormSchema,
+  type UserFormValues,
+} from "../statemanagement/state";
+
+export const UserManagementPage: React.FC = () => {
+  const dispatch = useUserDispatch();
+  const isModalOpen = useUserSelector((state) => state.isModalOpen);
+  const lastActionStatus = useUserSelector((state) => state.lastActionStatus);
+
+  const addUserMutation = useAddUserMutation();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<UserFormValues>({
+    resolver: zodResolver(userFormSchema),
+    defaultValues: {
+      firstName: "Saud",
+      lastName: "Ismail",
+      role: "Sales Manager",
+      mobile: "+971 52 411 8600",
+      email: "saudismail89@gmail.com",
+      gender: "Male",
+      modifiedOn: "2026-04-21",
+    },
+  });
+
+  const onSubmit = (data: UserFormValues) => {
+    addUserMutation.mutate(data, {
+      onSuccess: () => {
+        dispatch({ type: "setLastActionStatus", payload: "success" });
+        setTimeout(
+          () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
+          3000,
+        );
+      },
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f3f6f9] p-4 md:p-8 font-sans text-[#333]">
+      {/* Breadcrumbs */}
+      <nav className="flex items-center gap-2 text-[11px] font-semibold text-gray-400 mb-6 uppercase tracking-wider">
+        <span className="hover:text-indigo-600 cursor-pointer">Home</span>
+        <span>&gt;</span>
+        <span className="hover:text-indigo-600 cursor-pointer">
+          User Management
+        </span>
+        <span>&gt;</span>
+        <span className="text-gray-900 font-bold">Add User</span>
+      </nav>
+
+      {/* Main Modal Card */}
+      {isModalOpen && (
+        <div className="max-w-4xl bg-white rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-gray-100 overflow-hidden transition-all">
+          {/* Header */}
+          <div className="p-6 md:p-8 flex justify-between items-start">
+            <div>
+              <h1 className="text-2xl font-bold text-gray-800">Add User</h1>
+              <p className="text-sm text-gray-500 font-medium mt-1">
+                Add Users & Assign a role
+              </p>
+            </div>
+            <button
+              onClick={() => dispatch({ type: "toggleModal" })}
+              className="group p-1"
+            >
+              <X className="w-7 h-7 bg-gray-500 group-hover:bg-gray-600 text-white rounded-full p-1.5 transition-colors" />
+            </button>
+          </div>
+
+          {/* Success Notification */}
+          {lastActionStatus === "success" && (
+            <div className="mx-8 mb-6 p-4 bg-green-50 text-green-700 rounded-lg flex items-center gap-3 text-sm border border-green-100 animate-in slide-in-from-top-2">
+              <CheckCircle2 className="w-5 h-5 text-green-500" />
+              <span className="font-semibold">User successfully assigned!</span>
+            </div>
+          )}
+
+          {/* Form Content */}
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="p-8 pt-0 space-y-8"
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
+              {/* Row 1 */}
+              <InputField
+                label="First Name"
+                {...register("firstName")}
+                error={errors.firstName}
+              />
+              <InputField
+                label="Last Name"
+                {...register("lastName")}
+                error={errors.lastName}
+              />
+
+              {/* Row 2 - Selective width as per image */}
+              <div className="md:col-span-1">
+                <SelectField
+                  label="Select Role"
+                  options={[
+                    { value: "Sales Manager", label: "Sales Manager" },
+                    { value: "Admin", label: "Admin" },
+                    { value: "Developer", label: "Developer" },
+                  ]}
+                  {...register("role")}
+                  error={errors.role}
+                />
+              </div>
+              <div className="hidden md:block"></div>
+
+              {/* Row 3 */}
+              <InputField
+                label="Mobile"
+                {...register("mobile")}
+                error={errors.mobile}
+              />
+              <InputField
+                label="Email"
+                {...register("email")}
+                error={errors.email}
+              />
+
+              {/* Row 4 */}
+              <SelectField
+                label="Gender"
+                options={[
+                  { value: "Male", label: "Male" },
+                  { value: "Female", label: "Female" },
+                ]}
+                {...register("gender")}
+                error={errors.gender}
+              />
+
+              <div className="flex flex-col gap-1.5 relative">
+                <label className="text-sm font-medium text-gray-500">
+                  Modified on
+                </label>
+                <div className="relative">
+                  <input
+                    type="date"
+                    className="w-full pl-4 pr-10 py-2.5 bg-white border border-gray-200 rounded-lg outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all text-gray-700"
+                    {...register("modifiedOn")}
+                  />
+                  <CalendarIcon className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+                </div>
+                {errors.modifiedOn && (
+                  <span className="text-xs text-red-500 font-medium">
+                    {errors.modifiedOn.message}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* Form Buttons */}
+            <div className="flex gap-4 pt-6 border-t border-gray-50">
+              <Button
+                type="submit"
+                isLoading={addUserMutation.isPending}
+                className="min-w-[140px] bg-indigo-500 shadow-md shadow-indigo-100"
+              >
+                Assign Now
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                className="min-w-[140px]"
+                onClick={() => reset()}
+              >
+                Cancel
+              </Button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {!isModalOpen && (
+        <div className="flex flex-col items-center justify-center h-80 bg-white rounded-xl border-2 border-dashed border-gray-200 max-w-4xl mx-auto shadow-sm">
+          <div className="bg-gray-50 p-4 rounded-full mb-4">
+            <CheckCircle2 className="w-10 h-10 text-gray-300" />
+          </div>
+          <h2 className="text-lg font-bold text-gray-700">Form Closed</h2>
+          <p className="text-gray-400 mb-6">
+            User management data has been saved locally.
+          </p>
+          <Button onClick={() => dispatch({ type: "toggleModal" })}>
+            Add New User
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+};
