@@ -1,0 +1,118 @@
+{
+  "title": "Car Insurance Comparison Table",
+  "customer": {
+    "name": "Saud Ismail",
+    "product": "Group Medical - 45 employees",
+    "created": "2024-11-22T11:00:00"
+  },
+  "insurers": [
+    {
+      "id": "al_wathba",
+      "name": "Al Wathba",
+      "short_name": "AWNIC",
+      "type": "3rd Party",
+      "logo": "al_wathba_logo.png",
+      "pricing": {
+        "total": 1050.00,
+        "base": 1000.00,
+        "vat": 50.00,
+        "currency": "AED",
+        "is_best_value": false
+      },
+      "vehicle_detail": {
+        "excess": "TBA",
+        "ancillary_excess": "TBA",
+        "vehicle_value": "N/A"
+      },
+      "benefits": {
+        "loss_or_damage_to_insured_vehicle": false,
+        "third_party_property_liability": "Up to 2 Million",
+        "blood_money": "Unlimited",
+        "fire_and_theft_cover": false,
+        "storm_flood": false,
+        "natural_perils_riot_and_strike": false,
+        "repairs": "TPL",
+        "emergency_medical_expenses": false,
+        "personal_belongings": false,
+        "oman_cover_orange_card_not_included": false,
+        "off_road_cover": false,
+        "guaranteed_repairs": false,
+        "24_hour_accident_and_breakdown_recovery": false,
+        "ambulance_cover": "Up to 6,770",
+        "excess_for_windscreen_damage": false
+      }
+    },
+    {
+      "id": "gig_gulf",
+      "name": "GIG Gulf",
+      "short_name": "GIG",
+      "type": "3rd Party",
+      "logo": "gig_gulf_logo.png",
+      "pricing": {
+        "total": 840.00,
+        "base": 800.00,
+        "vat": 50.00,
+        "currency": "AED",
+        "is_best_value": false
+      },
+      "vehicle_detail": {
+        "excess": "TBA",
+        "ancillary_excess": "TBA",
+        "vehicle_value": "N/A"
+      },
+      "benefits": {
+        "loss_or_damage_to_insured_vehicle": false,
+        "third_party_property_liability": "Up to 3.5 Million",
+        "blood_money": "Unlimited",
+        "fire_and_theft_cover": false,
+        "storm_flood": false,
+        "natural_perils_riot_and_strike": false,
+        "repairs": "TPL",
+        "emergency_medical_expenses": false,
+        "personal_belongings": false,
+        "oman_cover_orange_card_not_included": false,
+        "off_road_cover": false,
+        "guaranteed_repairs": false,
+        "24_hour_accident_and_breakdown_recovery": true,
+        "ambulance_cover": "Up to 6,770",
+        "excess_for_windscreen_damage": false
+      }
+    },
+    {
+      "id": "sukoon",
+      "name": "Sukoon",
+      "short_name": "Oman",
+      "type": "3rd Party",
+      "logo": "sukoon_logo.png",
+      "pricing": {
+        "total": 829.50,
+        "base": 790.00,
+        "vat": 39.50,
+        "currency": "AED",
+        "is_best_value": true
+      },
+      "vehicle_detail": {
+        "excess": "TBA",
+        "ancillary_excess": "TBA",
+        "vehicle_value": "N/A"
+      },
+      "benefits": {
+        "loss_or_damage_to_insured_vehicle": false,
+        "third_party_property_liability": "Up to 2 Million",
+        "blood_money": "Unlimited",
+        "fire_and_theft_cover": false,
+        "storm_flood": false,
+        "natural_perils_riot_and_strike": false,
+        "repairs": "TPL",
+        "emergency_medical_expenses": false,
+        "personal_belongings": false,
+        "oman_cover_orange_card_not_included": false,
+        "off_road_cover": false,
+        "guaranteed_repairs": false,
+        "24_hour_accident_and_breakdown_recovery": true,
+        "ambulance_cover": "Up to 6,770",
+        "excess_for_windscreen_damage": false
+      }
+    }
+  ]
+}

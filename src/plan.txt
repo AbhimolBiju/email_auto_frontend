@@ -1,0 +1,2 @@
+Update ComparisonTable.tsx to use JSON data.
+Update ComparisonTablePage.tsx to simply render ComparisonTable.
