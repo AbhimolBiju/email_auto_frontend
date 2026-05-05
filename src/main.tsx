@@ -13,6 +13,7 @@ import App from "./App.tsx";
 import { store } from "./app/store.ts";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "@/features/auth/AuthProvider";
+import { UserProvider } from "./features/users/statemanagement/state";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,7 +30,9 @@ createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <AuthProvider>
-            <App />
+            <UserProvider>
+              <App />
+            </UserProvider>
           </AuthProvider>
         </BrowserRouter>
         <ReactQueryDevtools initialIsOpen={false} />
