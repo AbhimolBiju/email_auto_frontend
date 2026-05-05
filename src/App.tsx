@@ -30,6 +30,7 @@ import { ComparisonTablePage } from "./features/quotation/pages/ComparisonTableP
 import CreateRole from "./features/users/pages/CreateRole";
 
 import { UserManagementPage } from "./features/users/pages/UserManagementPage";
+import ListUsers from "./features/users/pages/ListUsers";
 
 function App() {
   return (
@@ -92,6 +93,8 @@ function App() {
               />
               <Route path="create-role" element={<CreateRole />} />
               <Route path="user-management" element={<UserManagementPage />} />
+              <Route path="list-users" element={<ListUsers />} />
+
             </Route>
 
             {/* <Route path="create-role" element={<CreateRole />} /> */}
