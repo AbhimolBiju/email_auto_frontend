@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 import { useUserDispatch, useUserSelector } from "../hooks/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarIcon, CheckCircle2, X } from "lucide-react";
@@ -17,6 +18,10 @@ export const UserManagementPage: React.FC = () => {
   const lastActionStatus = useUserSelector((state) => state.lastActionStatus);
 
   const addUserMutation = useAddUserMutation();
+  const [toast, setToast] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
   const {
     register,
@@ -36,16 +41,49 @@ export const UserManagementPage: React.FC = () => {
     },
   });
 
-  const onSubmit = (data: UserFormValues) => {
-    addUserMutation.mutate(data, {
-      onSuccess: () => {
-        dispatch({ type: "setLastActionStatus", payload: "success" });
-        setTimeout(
-          () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
-          3000,
-        );
-      },
-    });
+  // const onSubmit = (data: UserFormValues) => {
+  //   addUserMutation.mutate(data, {
+  //     onSuccess: () => {
+  //       dispatch({ type: "setLastActionStatus", payload: "success" });
+  //       setTimeout(
+  //         () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
+  //         3000,
+  //       );
+  //     },
+  //   });
+  // };
+
+  const showToast = (type: "success" | "error", message: string) => {
+    setToast({ type, message });
+    window.setTimeout(() => setToast(null), 4500);
+  };
+
+  const onSubmit = async (data: UserFormValues) => {
+    const payload = {
+      first_name: data.firstName,
+      last_name: data.lastName,
+      email: data.email,
+      mobile: data.mobile.replace(/\s/g, ""), // remove spaces
+      gender: data.gender.toLowerCase(),
+      role: data.role.toLowerCase().replace(/\s/g, "_"),
+    };
+
+    try {
+      await addUserMutation.mutate(payload, {
+        onSuccess: () => {
+          dispatch({ type: "setLastActionStatus", payload: "success" });
+          showToast("success", "User created successfully.");
+          setTimeout(
+            () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
+            3000,
+          );
+        },
+      });
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Unable to create user.";
+      showToast("error", message);
+    }
   };
 
   return (
@@ -111,9 +149,15 @@ export const UserManagementPage: React.FC = () => {
                 <SelectField
                   label="Select Role"
                   options={[
-                    { value: "Sales Manager", label: "Sales Manager" },
-                    { value: "Admin", label: "Admin" },
-                    { value: "Developer", label: "Developer" },
+                    { value: "sales_manager", label: "Sales Manager" },
+                    { value: "superadmin", label: "Superadmin" },
+                    { value: "general_manager", label: "General Manager" },
+                    { value: "operations_manager", label: "Operations Manager" },
+                    { value: "department_head", label: "Department Head" },
+                    { value: "underwriter", label: "Underwriter" },
+                    { value: "telecallers", label: "Telecallers" },
+                    { value: "customers", label: "Customers" },
+                    { value: "accounts", label: "Accounts" },
                   ]}
                   {...register("role")}
                   error={errors.role}
@@ -183,6 +227,18 @@ export const UserManagementPage: React.FC = () => {
               </Button>
             </div>
           </form>
+        </div>
+      )}
+
+      {toast && (
+        <div
+          className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all ${
+            toast.type === "success"
+              ? "bg-emerald-600"
+              : "bg-rose-600"
+          }`}
+        >
+          {toast.message}
         </div>
       )}
 

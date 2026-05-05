@@ -1,5 +1,7 @@
 import { createContext, useCallback, useReducer, useState, type ReactNode } from "react";
 import type { UserAction, UserContextType, UserState } from "../types/types";
+import { apiClient } from "@/lib/apiClient";
+import type { ApiEnvelope } from "@/lib/apiEnvelope";
 import z from "zod";
 
 export const initialState: UserState = {
@@ -29,27 +31,50 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   );
 };
 
+export type UserCreatePayload = {
+  first_name: string;
+  last_name: string;
+  email: string;
+  mobile: string;
+  gender?: string;
+  role: string;
+};
+
 export interface MutationOptions {
-  onSuccess: (data: UserFormValues) => void;
+  onSuccess: (data: UserCreatePayload) => void;
 }
 
 export const useAddUserMutation = () => {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const mutate = useCallback(async (data: UserFormValues, options: MutationOptions) => {
-    setIsPending(true);
-    setError(null);
-    try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 1200));
+  const mutate = useCallback(
+    async (data: UserCreatePayload, options: MutationOptions) => {
+      setIsPending(true);
+      setError(null);
+      try {
+        const { data: responseData } = await apiClient.post<ApiEnvelope<null>>(
+          "/api/users/create/",
+          data,
+        );
+
+        if (!responseData.success) {
+        const backendError = responseData?.errors
+          ? JSON.stringify(responseData.errors)
+          : responseData.message || "Failed to create user.";
+        throw new Error(backendError);
+      }
+
       options.onSuccess(data);
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error('Unknown error occurred'));
-    } finally {
-      setIsPending(false);
-    }
-  }, []);
+      } catch (err) {
+        setError(err instanceof Error ? err : new Error("Unknown error occurred"));
+        throw err;
+      } finally {
+        setIsPending(false);
+      }
+    },
+    [],
+  );
 
   return { mutate, isPending, error };
 };
