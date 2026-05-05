@@ -1,3 +1,4 @@
+import axios from "axios";
 import {
   createContext,
   useCallback,
@@ -78,10 +79,24 @@ export const useAddUserMutation = () => {
 
         options.onSuccess(data);
       } catch (err) {
-        setError(
-          err instanceof Error ? err : new Error("Unknown error occurred"),
-        );
-        throw err;
+        let errorToThrow: Error;
+
+        if (axios.isAxiosError(err) && err.response?.data) {
+          const responseData = err.response.data as Record<string, unknown>;
+          if (responseData.errors) {
+            errorToThrow = new Error(JSON.stringify(responseData.errors));
+          } else if (responseData.message) {
+            errorToThrow = new Error(String(responseData.message));
+          } else {
+            errorToThrow = new Error(err.message);
+          }
+        } else {
+          errorToThrow =
+            err instanceof Error ? err : new Error("Unknown error occurred");
+        }
+
+        setError(errorToThrow);
+        throw errorToThrow;
       } finally {
         setIsPending(false);
       }
@@ -110,17 +125,8 @@ export const useGetUsersMutation = () => {
     setIsPending(true);
     setError(null);
     try {
-      const { data: responseData } =
-        await apiClient.get<ApiEnvelope<User[]>>("/api/users/");
-
-      if (!responseData.success) {
-        const backendError = responseData?.errors
-          ? JSON.stringify(responseData.errors)
-          : responseData.message || "Failed to fetch users.";
-        throw new Error(backendError);
-      }
-
-      onSuccess(responseData.data || []);
+      const { data } = await apiClient.get<User[]>("/api/users/list/");
+      onSuccess(data || []);
     } catch (err) {
       setError(
         err instanceof Error ? err : new Error("Unknown error occurred"),

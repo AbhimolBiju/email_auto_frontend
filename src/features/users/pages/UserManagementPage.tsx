@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useUserDispatch, useUserSelector } from "../hooks/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarIcon, CheckCircle2, X } from "lucide-react";
@@ -13,6 +14,7 @@ import {
 } from "../statemanagement/state";
 
 export const UserManagementPage: React.FC = () => {
+  const navigate = useNavigate();
   const dispatch = useUserDispatch();
   const isModalOpen = useUserSelector((state) => state.isModalOpen);
   const lastActionStatus = useUserSelector((state) => state.lastActionStatus);
@@ -33,8 +35,8 @@ export const UserManagementPage: React.FC = () => {
     defaultValues: {
       firstName: "Saud",
       lastName: "Ismail",
-      role: "Sales Manager",
-      mobile: "+971 52 411 8600",
+      role: "sales_manager",
+      mobile: "+971524118600",
       email: "saudismail89@gmail.com",
       gender: "Male",
       modifiedOn: "2026-04-21",
@@ -77,6 +79,7 @@ export const UserManagementPage: React.FC = () => {
             () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
             3000,
           );
+          navigate("/list-users");
         },
       });
     } catch (err) {
@@ -152,7 +155,10 @@ export const UserManagementPage: React.FC = () => {
                     { value: "sales_manager", label: "Sales Manager" },
                     { value: "superadmin", label: "Superadmin" },
                     { value: "general_manager", label: "General Manager" },
-                    { value: "operations_manager", label: "Operations Manager" },
+                    {
+                      value: "operations_manager",
+                      label: "Operations Manager",
+                    },
                     { value: "department_head", label: "Department Head" },
                     { value: "underwriter", label: "Underwriter" },
                     { value: "telecallers", label: "Telecallers" },
@@ -213,14 +219,14 @@ export const UserManagementPage: React.FC = () => {
               <Button
                 type="submit"
                 isLoading={addUserMutation.isPending}
-                className="min-w-[140px] bg-indigo-500 shadow-md shadow-indigo-100"
+                className="min-w-35 bg-indigo-500 shadow-md shadow-indigo-100"
               >
                 Assign Now
               </Button>
               <Button
                 type="button"
                 variant="secondary"
-                className="min-w-[140px]"
+                className="min-w-35"
                 onClick={() => reset()}
               >
                 Cancel
@@ -233,9 +239,7 @@ export const UserManagementPage: React.FC = () => {
       {toast && (
         <div
           className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all ${
-            toast.type === "success"
-              ? "bg-emerald-600"
-              : "bg-rose-600"
+            toast.type === "success" ? "bg-emerald-600" : "bg-rose-600"
           }`}
         >
           {toast.message}

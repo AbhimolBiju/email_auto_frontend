@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Search,
   Edit2,
@@ -6,10 +6,9 @@ import {
   Plus,
   ChevronLeft,
   ChevronRight,
-  Link,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useGetUsersMutation, type User } from "../statemanagement/state";
-import { Button } from "../components/Button";
 
 const ListUsers = () => {
   const [users, setUsers] = useState<User[]>([]);
@@ -17,26 +16,31 @@ const ListUsers = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const itemsPerPage = 10;
 
   const getUsersMutation = useGetUsersMutation();
 
-  useEffect(() => {
-    const fetchUsers = async () => {
-      setIsLoading(true);
-      try {
-        await getUsersMutation.mutate((data) => {
-          setUsers(data);
-          setFilteredUsers(data);
-        });
-      } catch (error) {
-        console.error("Failed to fetch users:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const fetchUsers = async () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    try {
+      await getUsersMutation.mutate((data) => {
+        setUsers(data);
+        setFilteredUsers(data);
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to fetch users.";
+      setErrorMessage(message);
+      console.error("Failed to fetch users:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-    fetchUsers();
+  useEffect(() => {
+    void fetchUsers();
   }, []);
 
   // Search and filter
@@ -85,10 +89,24 @@ const ListUsers = () => {
             Manage all users and their roles
           </p>
         </div>
-        <Button className="flex items-center gap-2 w-fit">
-          <Plus className="w-4 h-4" />
+
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={fetchUsers}
+            disabled={isLoading}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition-colors disabled:opacity-50"
+          >
+            Refresh
+          </button>
+          <Link
+            to="/user-management"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-indigo-600 text-white shadow-sm shadow-indigo-100 hover:bg-indigo-700 transition-colors"
+          >
+            <Plus className="w-4 h-4" />
             Add User
-        </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Main Card */}
@@ -105,6 +123,11 @@ const ListUsers = () => {
               className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
             />
           </div>
+          {errorMessage && (
+            <div className="mt-4 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+              {errorMessage}
+            </div>
+          )}
         </div>
 
         {/* Table */}
