@@ -117,6 +117,11 @@ export type User = {
   role: string;
 };
 
+export type UserRoleUpdatePayload = {
+  userId: number;
+  role: string;
+};
+
 export const useGetUsersMutation = () => {
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<Error | null>(null);
@@ -136,6 +141,46 @@ export const useGetUsersMutation = () => {
       setIsPending(false);
     }
   }, []);
+
+  return { mutate, isPending, error };
+};
+
+export const useUpdateUserRoleMutation = () => {
+  const [isPending, setIsPending] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const mutate = useCallback(
+    async (payload: UserRoleUpdatePayload) => {
+      setIsPending(true);
+      setError(null);
+
+      try {
+        await apiClient.patch(`/api/users/update-role/${payload.userId}/`, {
+          role: payload.role,
+        });
+      } catch (err) {
+        let errorToThrow: Error;
+        if (axios.isAxiosError(err) && err.response?.data) {
+          const responseData = err.response.data as Record<string, unknown>;
+          if (responseData.errors) {
+            errorToThrow = new Error(JSON.stringify(responseData.errors));
+          } else if (responseData.message) {
+            errorToThrow = new Error(String(responseData.message));
+          } else {
+            errorToThrow = new Error(err.message);
+          }
+        } else {
+          errorToThrow = err instanceof Error ? err : new Error("Unknown error occurred");
+        }
+
+        setError(errorToThrow);
+        throw errorToThrow;
+      } finally {
+        setIsPending(false);
+      }
+    },
+    [],
+  );
 
   return { mutate, isPending, error };
 };
