@@ -245,7 +245,10 @@ const ListUsers = () => {
                         className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                       >
                         {roleOptions.map((roleOption) => (
-                          <option key={roleOption.value} value={roleOption.value}>
+                          <option
+                            key={roleOption.value}
+                            value={roleOption.value}
+                          >
                             {roleOption.label}
                           </option>
                         ))}

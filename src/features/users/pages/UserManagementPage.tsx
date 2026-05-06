@@ -65,10 +65,12 @@ export const UserManagementPage: React.FC = () => {
       first_name: data.firstName,
       last_name: data.lastName,
       email: data.email,
-      mobile: data.mobile.replace(/\s/g, ""), // remove spaces
-      gender: data.gender.toLowerCase(),
-      role: data.role.toLowerCase().replace(/\s/g, "_"),
+      mobile: data.mobile.replace(/\s/g, ""), // remove spaces only
+      gender: data.gender, // Keep original case from SelectField
+      role: data.role.toLowerCase().replace(/\s/g, "_"), // Convert to snake_case if needed
     };
+
+    console.log("Form submission with payload:", payload);
 
     try {
       await addUserMutation.mutate(payload, {
@@ -83,8 +85,30 @@ export const UserManagementPage: React.FC = () => {
         },
       });
     } catch (err) {
-      const message =
+      let message =
         err instanceof Error ? err.message : "Unable to create user.";
+
+      // Parse common error messages and provide helpful hints
+      if (message.toLowerCase().includes("already exists")) {
+        message =
+          "This email or phone number already exists. Please use unique values.";
+      } else if (message.toLowerCase().includes("duplicate")) {
+        message = "Duplicate entry detected. Email and phone must be unique.";
+      } else if (
+        message.toLowerCase().includes("html") ||
+        message.includes("<!DOCTYPE")
+      ) {
+        message =
+          "Server error occurred. Please check that all information is correct and try again.";
+      } else if (
+        message.toLowerCase().includes("500") ||
+        message.toLowerCase().includes("internal")
+      ) {
+        message =
+          "Server error. This might be due to duplicate email or phone number. Please try different values.";
+      }
+
+      console.error("Form submission error:", err);
       showToast("error", message);
     }
   };
@@ -238,11 +262,16 @@ export const UserManagementPage: React.FC = () => {
 
       {toast && (
         <div
-          className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all ${
+          className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-4 shadow-xl text-sm font-semibold text-white transition-all max-w-md ${
             toast.type === "success" ? "bg-emerald-600" : "bg-rose-600"
           }`}
         >
-          {toast.message}
+          <p className="break-words whitespace-pre-wrap">{toast.message}</p>
+          {toast.type === "error" && (
+            <p className="text-xs mt-2 opacity-90">
+              💡 Tip: Check that email and phone number are unique
+            </p>
+          )}
         </div>
       )}
 
