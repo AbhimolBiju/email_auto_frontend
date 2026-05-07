@@ -7,7 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   useGetUsersMutation,
   useUpdateUserRoleMutation,
@@ -15,6 +15,7 @@ import {
 } from "../statemanagement/state";
 
 const ListUsers = () => {
+  const navigate = useNavigate();
   const [users, setUsers] = useState<User[]>([]);
   const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
@@ -108,7 +109,8 @@ const ListUsers = () => {
 
   const handleEdit = (user: User) => {
     console.log("Edit user:", user);
-    // TODO: Implement edit functionality
+    // Navigate to user management page with user data
+    navigate("/user-management", { state: { user } });
   };
 
   const handleDelete = (userId: number) => {
