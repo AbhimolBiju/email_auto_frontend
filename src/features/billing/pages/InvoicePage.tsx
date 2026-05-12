@@ -195,7 +195,7 @@ export default function InvoicePage() {
               "tax_invoice_number": "taxInvoiceNumber",
               "commission_invoice_number": "commissionInvoiceNumber",
               "commission_no": "commissionInvoiceNumber",
-              "ppw_date": "ppwDate",
+             // "ppw_date": "ppwDate",
               "invoice_date": "invoiceDate",
               "due_date": "dueDate",
             };
@@ -1020,7 +1020,7 @@ export default function InvoicePage() {
                       />
                     </div>
 
-                    <div>
+                    {/* <div>
                       <label className="block text-xs text-slate-600 mb-1">
                         PPW Date
                       </label>
@@ -1029,7 +1029,7 @@ export default function InvoicePage() {
                         type="date"
                         className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
                       />
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Row 2 */}
