@@ -1,0 +1,120 @@
+﻿node_modules/react-router-dom/dist/index.d.ts(1,69): error TS2307: Cannot find module 'react-router/dom' or its corresponding type declarations.
+  There are types at 'D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/react-router/dist/development/dom-export.d.mts', but this result could not be resolved under your current 'moduleResolution' setting. Consider updating to 'node16', 'nodenext', or 'bundler'.
+node_modules/react-router/dist/development/index.d.ts(4,8): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/@types/react/index"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/react-router/dist/development/instrumentation--6Pioq_G.d.ts(413,5): error TS18028: Private identifiers are only available when targeting ECMAScript 2015 and higher.
+node_modules/zod/v4/locales/index.d.cts(1,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ar"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(2,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/az"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(3,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/be"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(4,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/bg"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(5,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ca"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(6,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/cs"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(7,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/da"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(8,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/de"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(9,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/en"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(10,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/eo"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(11,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/es"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(12,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/fa"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(13,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/fi"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(14,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/fr"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(15,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/fr-CA"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(16,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/he"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(17,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/hu"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(18,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/hy"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(19,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/id"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(20,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/is"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(21,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/it"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(22,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ja"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(23,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ka"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(24,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/kh"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(25,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/km"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(26,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ko"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(27,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/lt"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(28,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/mk"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(29,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ms"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(30,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/nl"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(31,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/no"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(32,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ota"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(33,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ps"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(34,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/pl"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(35,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/pt"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(36,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ru"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(37,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/sl"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(38,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/sv"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(39,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ta"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(40,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/th"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(41,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/tr"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(42,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ua"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(43,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/uk"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(44,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/ur"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(45,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/uz"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(46,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/vi"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(47,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/zh-CN"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(48,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/zh-TW"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/zod/v4/locales/index.d.cts(49,21): error TS1259: Module '"D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/node_modules/zod/v4/locales/yo"' can only be default-imported using the 'esModuleInterop' flag
+src/features/users/pages/ListUsers.tsx(15,8): error TS6142: Module '../statemanagement/state' was resolved to 'D:/Zz Personal Works (Jayesh Sir)/Jayesh-task/megha/Main Project Folders/Promise/promise-client/src/features/users/statemanagement/state.tsx', but '--jsx' is not set.
+src/features/users/pages/ListUsers.tsx(120,5): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(122,7): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(123,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(124,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(125,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(129,7): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(130,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(131,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(132,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(137,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(138,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(146,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(150,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(157,7): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(159,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(160,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(161,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(162,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(171,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(178,9): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(179,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(180,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(181,15): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(182,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(185,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(188,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(191,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(194,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(197,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(202,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(204,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(205,19): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(209,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(210,23): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(215,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(216,19): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(220,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(225,19): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(229,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(232,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(235,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(238,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(239,23): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(248,27): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(254,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(257,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(258,23): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(259,25): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(264,27): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(266,25): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(271,27): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(284,11): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(285,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(286,23): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(287,15): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(290,18): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(293,13): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(294,15): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(299,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(301,15): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(304,21): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(318,15): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/pages/ListUsers.tsx(325,17): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.
+src/features/users/statemanagement/state.tsx(10,27): error TS2307: Cannot find module '@/lib/apiClient' or its corresponding type declarations.
+src/features/users/statemanagement/state.tsx(11,34): error TS2307: Cannot find module '@/lib/apiEnvelope' or its corresponding type declarations.
+src/features/users/statemanagement/state.tsx(40,5): error TS17004: Cannot use JSX unless the '--jsx' flag is provided.

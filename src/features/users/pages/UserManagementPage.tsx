@@ -1,5 +1,6 @@
 import { useForm } from "react-hook-form";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useUserDispatch, useUserSelector } from "../hooks/hooks";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarIcon, CheckCircle2, X } from "lucide-react";
@@ -8,16 +9,24 @@ import { SelectField } from "../components/SelectField";
 import { Button } from "../components/Button";
 import {
   useAddUserMutation,
+  useUpdateUserMutation,
   userFormSchema,
   type UserFormValues,
+  type User,
 } from "../statemanagement/state";
 
 export const UserManagementPage: React.FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useUserDispatch();
   const isModalOpen = useUserSelector((state) => state.isModalOpen);
   const lastActionStatus = useUserSelector((state) => state.lastActionStatus);
 
+  const userToEdit = (location.state as { user?: User })?.user;
+  const isEditMode = !!userToEdit;
+
   const addUserMutation = useAddUserMutation();
+  const updateUserMutation = useUpdateUserMutation();
   const [toast, setToast] = useState<{
     type: "success" | "error";
     message: string;
@@ -27,19 +36,32 @@ export const UserManagementPage: React.FC = () => {
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<UserFormValues>({
     resolver: zodResolver(userFormSchema),
     defaultValues: {
-      firstName: "Saud",
-      lastName: "Ismail",
-      role: "Sales Manager",
-      mobile: "+971 52 411 8600",
-      email: "saudismail89@gmail.com",
-      gender: "Male",
+      firstName: isEditMode ? userToEdit.first_name : "Saud",
+      lastName: isEditMode ? userToEdit.last_name : "Ismail",
+      role: isEditMode ? userToEdit.role : "sales_manager",
+      mobile: isEditMode ? userToEdit.mobile : "+971524118600",
+      email: isEditMode ? userToEdit.email : "saudismail89@gmail.com",
+      gender: isEditMode ? userToEdit.gender : "Male",
       modifiedOn: "2026-04-21",
     },
   });
+
+  // Update form when userToEdit changes
+  useEffect(() => {
+    if (isEditMode && userToEdit) {
+      setValue("firstName", userToEdit.first_name);
+      setValue("lastName", userToEdit.last_name);
+      setValue("role", userToEdit.role);
+      setValue("mobile", userToEdit.mobile);
+      setValue("email", userToEdit.email);
+      setValue("gender", userToEdit.gender);
+    }
+  }, [isEditMode, userToEdit, setValue]);
 
   // const onSubmit = (data: UserFormValues) => {
   //   addUserMutation.mutate(data, {
@@ -63,25 +85,72 @@ export const UserManagementPage: React.FC = () => {
       first_name: data.firstName,
       last_name: data.lastName,
       email: data.email,
-      mobile: data.mobile.replace(/\s/g, ""), // remove spaces
-      gender: data.gender.toLowerCase(),
-      role: data.role.toLowerCase().replace(/\s/g, "_"),
+      mobile: data.mobile.replace(/\s/g, ""), // remove spaces only
+      gender: data.gender, // Keep original case from SelectField
+      role: data.role.toLowerCase().replace(/\s/g, "_"), // Convert to snake_case if needed
     };
 
+    console.log("Form submission with payload:", payload);
+
     try {
-      await addUserMutation.mutate(payload, {
-        onSuccess: () => {
-          dispatch({ type: "setLastActionStatus", payload: "success" });
-          showToast("success", "User created successfully.");
-          setTimeout(
-            () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
-            3000,
-          );
-        },
-      });
+      if (isEditMode && userToEdit) {
+        // Update existing user
+        await updateUserMutation.mutate(
+          { ...payload, userId: userToEdit.id },
+          {
+            onSuccess: () => {
+              dispatch({ type: "setLastActionStatus", payload: "success" });
+              showToast("success", "User updated successfully.");
+              setTimeout(
+                () =>
+                  dispatch({ type: "setLastActionStatus", payload: "idle" }),
+                3000,
+              );
+              navigate("/list-users");
+            },
+          },
+        );
+      } else {
+        // Create new user
+        await addUserMutation.mutate(payload, {
+          onSuccess: () => {
+            dispatch({ type: "setLastActionStatus", payload: "success" });
+            showToast("success", "User created successfully.");
+            setTimeout(
+              () => dispatch({ type: "setLastActionStatus", payload: "idle" }),
+              3000,
+            );
+            navigate("/list-users");
+          },
+        });
+      }
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Unable to create user.";
+      let message =
+        err instanceof Error
+          ? err.message
+          : `Unable to ${isEditMode ? "update" : "create"} user.`;
+
+      // Parse common error messages and provide helpful hints
+      if (message.toLowerCase().includes("already exists")) {
+        message =
+          "This email or phone number already exists. Please use unique values.";
+      } else if (message.toLowerCase().includes("duplicate")) {
+        message = "Duplicate entry detected. Email and phone must be unique.";
+      } else if (
+        message.toLowerCase().includes("html") ||
+        message.includes("<!DOCTYPE")
+      ) {
+        message =
+          "Server error occurred. Please check that all information is correct and try again.";
+      } else if (
+        message.toLowerCase().includes("500") ||
+        message.toLowerCase().includes("internal")
+      ) {
+        message =
+          "Server error. This might be due to duplicate email or phone number. Please try different values.";
+      }
+
+      console.error("Form submission error:", err);
       showToast("error", message);
     }
   };
@@ -96,7 +165,9 @@ export const UserManagementPage: React.FC = () => {
           User Management
         </span>
         <span>&gt;</span>
-        <span className="text-gray-900 font-bold">Add User</span>
+        <span className="text-gray-900 font-bold">
+          {isEditMode ? "Edit User" : "Add User"}
+        </span>
       </nav>
 
       {/* Main Modal Card */}
@@ -105,9 +176,13 @@ export const UserManagementPage: React.FC = () => {
           {/* Header */}
           <div className="p-6 md:p-8 flex justify-between items-start">
             <div>
-              <h1 className="text-2xl font-bold text-gray-800">Add User</h1>
+              <h1 className="text-2xl font-bold text-gray-800">
+                {isEditMode ? "Edit User" : "Add User"}
+              </h1>
               <p className="text-sm text-gray-500 font-medium mt-1">
-                Add Users & Assign a role
+                {isEditMode
+                  ? "Update user details and role"
+                  : "Add Users & Assign a role"}
               </p>
             </div>
             <button
@@ -122,7 +197,11 @@ export const UserManagementPage: React.FC = () => {
           {lastActionStatus === "success" && (
             <div className="mx-8 mb-6 p-4 bg-green-50 text-green-700 rounded-lg flex items-center gap-3 text-sm border border-green-100 animate-in slide-in-from-top-2">
               <CheckCircle2 className="w-5 h-5 text-green-500" />
-              <span className="font-semibold">User successfully assigned!</span>
+              <span className="font-semibold">
+                {isEditMode
+                  ? "User successfully updated!"
+                  : "User successfully assigned!"}
+              </span>
             </div>
           )}
 
@@ -152,7 +231,10 @@ export const UserManagementPage: React.FC = () => {
                     { value: "sales_manager", label: "Sales Manager" },
                     { value: "superadmin", label: "Superadmin" },
                     { value: "general_manager", label: "General Manager" },
-                    { value: "operations_manager", label: "Operations Manager" },
+                    {
+                      value: "operations_manager",
+                      label: "Operations Manager",
+                    },
                     { value: "department_head", label: "Department Head" },
                     { value: "underwriter", label: "Underwriter" },
                     { value: "telecallers", label: "Telecallers" },
@@ -212,15 +294,19 @@ export const UserManagementPage: React.FC = () => {
             <div className="flex gap-4 pt-6 border-t border-gray-50">
               <Button
                 type="submit"
-                isLoading={addUserMutation.isPending}
-                className="min-w-[140px] bg-indigo-500 shadow-md shadow-indigo-100"
+                isLoading={
+                  isEditMode
+                    ? updateUserMutation.isPending
+                    : addUserMutation.isPending
+                }
+                className="min-w-35 bg-indigo-500 shadow-md shadow-indigo-100"
               >
-                Assign Now
+                {isEditMode ? "Update User" : "Assign Now"}
               </Button>
               <Button
                 type="button"
                 variant="secondary"
-                className="min-w-[140px]"
+                className="min-w-35"
                 onClick={() => reset()}
               >
                 Cancel
@@ -232,13 +318,16 @@ export const UserManagementPage: React.FC = () => {
 
       {toast && (
         <div
-          className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all ${
-            toast.type === "success"
-              ? "bg-emerald-600"
-              : "bg-rose-600"
+          className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-2xl px-5 py-4 shadow-xl text-sm font-semibold text-white transition-all max-w-md ${
+            toast.type === "success" ? "bg-emerald-600" : "bg-rose-600"
           }`}
         >
-          {toast.message}
+          <p className="break-words whitespace-pre-wrap">{toast.message}</p>
+          {toast.type === "error" && (
+            <p className="text-xs mt-2 opacity-90">
+              💡 Tip: Check that email and phone number are unique
+            </p>
+          )}
         </div>
       )}
 

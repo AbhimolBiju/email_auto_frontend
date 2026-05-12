@@ -22,7 +22,10 @@ function AdminLayout() {
   const [loggingOut, setLoggingOut] = useState(false);
   void loggingOut;
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [openMenus, setOpenMenus] = useState<string[]>(["Lead Management"]);
+  const [openMenus, setOpenMenus] = useState<string[]>([
+    "User Management",
+    "Lead Management",
+  ]);
   const [isSettingsOpen, setIsSettingsOpen] = useState(true);
 
   const subItems = [
