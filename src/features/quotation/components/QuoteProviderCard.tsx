@@ -20,8 +20,10 @@ export function QuoteProviderCard({ result }: QuoteProviderCardProps) {
   
   const mockFallback = getMockData(result.provider_name);
   const total = result.total ?? mockFallback.total;
-  const premium = result.premium ?? Math.round(total / 1.05); // mock base
-  const vat = result.vat ?? (total - premium);
+  // Premium calculation available if needed
+  // const premium = result.premium ?? Math.round(total / 1.05); // mock base
+  // VAT calculation available if needed
+  // const vat = result.vat ?? (total - premium);
 
   const coverageAmount = result.normalized_response.coverage_amount || "500,000";
   const deductible = result.normalized_response.deductible || String(mockFallback.ded);
@@ -138,7 +140,7 @@ export function QuoteProviderCard({ result }: QuoteProviderCardProps) {
       {/* Benefits */}
       <h4 className="mb-2 w-full text-center text-[14px] font-bold text-[#4b5563]">Benefits</h4>
       <ul className="flex w-full flex-col gap-1 px-3">
-        {validBenefits.map(([key, value]) => (
+        {validBenefits.map(([key]) => (
           <li key={key} className="flex items-start gap-1.5 text-left">
             <CheckCircle2 className="mt-[2px] shrink-0 text-[#22c55e]" size={14} />
             <span className="text-[11px] font-medium leading-tight text-[#4b5563]">

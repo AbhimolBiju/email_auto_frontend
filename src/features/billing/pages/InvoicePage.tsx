@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -9,12 +9,16 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FormField } from "../components/FormField";
 import { Select } from "../components/Select";
 import { Input } from "../components/Input";
-import { CalendarIcon, Loader2, Upload } from "lucide-react";
+import { CalendarIcon, Loader2, Upload, Sparkles } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { InvoiceIllustration } from "../../policy/components/InvoiceIllustration";
+import axios from "axios";
 export default function InvoicePage() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [ocrLoading, setOcrLoading] = useState(false);
+  const [ocrMessage, setOcrMessage] = useState("");
+  const [documentId, setDocumentId] = useState<number | null>(null);
   const [attachmentFiles, setAttachmentFiles] = useState({
     policyDocs: ["PRO_DOC1124.pdf", "User Manual.pdf"],
     policySchedule: "Schedule.pdf",
@@ -67,6 +71,7 @@ export default function InvoicePage() {
     handleSubmit,
     control,
     formState: { errors },
+    setValue,
   } = useForm<InvoiceFormData>({
     resolver: zodResolver(invoiceSchema),
     defaultValues: {
@@ -117,6 +122,114 @@ export default function InvoicePage() {
       navigate("/invoice-page");
     }
   };
+
+  const handleOCRAutofill = useCallback(async () => {
+    setOcrLoading(true);
+    setOcrMessage("");
+    
+    try {
+      // Get the uploaded invoice file
+      const invoiceFile = attachmentFiles.debitInvoice;
+      
+      if (!invoiceFile || invoiceFile === "No Attachments") {
+        setOcrMessage("Please upload an invoice file first");
+        setOcrLoading(false);
+        return;
+      }
+
+      // Check if we already have a document ID from a previous upload
+      let docId = documentId;
+      
+      if (!docId) {
+        // Create FormData for file upload
+        const formData = new FormData();
+        
+        // We need to get the actual File object - let's trigger the upload
+        // For now, we'll simulate getting the file input
+        const fileInput = document.getElementById("debit-invoice") as HTMLInputElement;
+        if (fileInput?.files?.[0]) {
+          formData.append("file", fileInput.files[0]);
+          formData.append("document_type", "invoice");
+          
+          // Upload document
+          setOcrMessage("Uploading invoice...");
+          const uploadResponse = await axios.post(
+            "http://localhost:8000/api/documents/upload/",
+            formData,
+            {
+              headers: {
+                "Content-Type": "multipart/form-data",
+              },
+            }
+          );
+          
+          docId = uploadResponse.data.id;
+          setDocumentId(docId);
+          setOcrMessage("Processing OCR...");
+        } else {
+          setOcrMessage("File not found. Please upload the invoice file.");
+          setOcrLoading(false);
+          return;
+        }
+      }
+
+      // Poll for OCR results
+      let retries = 0;
+      const maxRetries = 30; // 30 seconds max wait
+      
+      while (retries < maxRetries) {
+        try {
+          const response = await axios.get(
+            `http://localhost:8000/api/documents/${docId}/details/`
+          );
+          
+          if (response.data.ocr_data && Object.keys(response.data.ocr_data).length > 0) {
+            // OCR data is ready
+            const ocrData = response.data.ocr_data;
+            
+            // Map OCR fields to form fields
+            const fieldMapping: { [key: string]: string } = {
+              "policy_no": "policy",
+              "policy_number": "policy",
+              "invoice_no": "taxInvoiceNumber",
+              "tax_invoice_number": "taxInvoiceNumber",
+              "commission_invoice_number": "commissionInvoiceNumber",
+              "commission_no": "commissionInvoiceNumber",
+              "ppw_date": "ppwDate",
+              "invoice_date": "invoiceDate",
+              "due_date": "dueDate",
+            };
+            
+            // Apply autofill
+            Object.entries(ocrData).forEach(([ocrKey, ocrValue]) => {
+              const formField = fieldMapping[ocrKey.toLowerCase()];
+              if (formField && ocrValue) {
+                setValue(formField as any, String(ocrValue));
+              }
+            });
+            
+            setOcrMessage("✓ Invoice data extracted successfully!");
+            setTimeout(() => setOcrMessage(""), 3000);
+            setOcrLoading(false);
+            return;
+          }
+        } catch (error) {
+          // Continue polling
+        }
+        
+        // Wait 1 second before retrying
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        retries++;
+      }
+      
+      setOcrMessage("OCR processing is taking longer than expected. Please try again.");
+      setOcrLoading(false);
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || error.message || "Failed to process OCR";
+      setOcrMessage(errorMessage);
+      setOcrLoading(false);
+    }
+  }, [attachmentFiles.debitInvoice, documentId, setValue]);
 
   return (
     <div className=" bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
@@ -844,6 +957,33 @@ export default function InvoicePage() {
 
                 {/* Right Fields */}
                 <div className="md:col-span-10">
+                  {/* OCR Autofill Button */}
+                  <div className="mb-4">
+                    <button
+                      type="button"
+                      onClick={handleOCRAutofill}
+                      disabled={ocrLoading || !attachmentFiles.debitInvoice || attachmentFiles.debitInvoice === "No Attachments"}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {ocrLoading ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Processing...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="h-4 w-4" />
+                          Auto-fill from OCR
+                        </>
+                      )}
+                    </button>
+                    {ocrMessage && (
+                      <p className={`mt-2 text-sm ${ocrMessage.includes("✓") ? "text-green-600" : "text-amber-600"}`}>
+                        {ocrMessage}
+                      </p>
+                    )}
+                  </div>
+
                   {/* Row 1 */}
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                     <div>
@@ -851,10 +991,10 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Policy
                       </label>
-                      <input
-                        type="text"
-                        defaultValue="01-115-01-26-83387524562"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      <Input
+                        {...register("policy")}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        placeholder="Policy number"
                       />
                     </div>
 
@@ -862,10 +1002,10 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Tax Invoice Number
                       </label>
-                      <input
-                        type="text"
-                        defaultValue="1135625/03/2026"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      <Input
+                        {...register("taxInvoiceNumber")}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        placeholder="Tax invoice number"
                       />
                     </div>
 
@@ -873,10 +1013,10 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Commission Invoice Number
                       </label>
-                      <input
-                        type="text"
-                        defaultValue="IE-572484-0-556851"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      <Input
+                        {...register("commissionInvoiceNumber")}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        placeholder="Commission invoice number"
                       />
                     </div>
 
@@ -884,9 +1024,9 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         PPW Date
                       </label>
-                      <input
+                      <Input
+                        {...register("ppwDate")}
                         type="date"
-                        defaultValue="2026-02-25"
                         className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
                       />
                     </div>
@@ -898,10 +1038,10 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Remarks
                       </label>
-                      <input
-                        type="text"
-                        defaultValue="From AML trace"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-100 text-sm"
+                      <Input
+                        {...register("remarks")}
+                        className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        placeholder="Remarks"
                       />
                     </div>
 
@@ -909,10 +1049,10 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         External Reference
                       </label>
-                      <input
-                        type="text"
-                        placeholder="Reference"
+                      <Input
+                        {...register("externalReference")}
                         className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
+                        placeholder="Reference"
                       />
                     </div>
 
@@ -920,9 +1060,9 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Invoice Date
                       </label>
-                      <input
+                      <Input
+                        {...register("invoiceDate")}
                         type="date"
-                        defaultValue="2026-02-25"
                         className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
                       />
                     </div>
@@ -931,9 +1071,9 @@ export default function InvoicePage() {
                       <label className="block text-xs text-slate-600 mb-1">
                         Due Date
                       </label>
-                      <input
+                      <Input
+                        {...register("dueDate")}
                         type="date"
-                        defaultValue="2026-02-25"
                         className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm"
                       />
                     </div>

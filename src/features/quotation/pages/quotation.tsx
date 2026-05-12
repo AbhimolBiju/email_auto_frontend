@@ -146,6 +146,7 @@ export default function Quotation() {
               {Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
+                  
                   className="h-16 animate-pulse rounded-[18px] bg-[#eef2f8]"
                 />
               ))}

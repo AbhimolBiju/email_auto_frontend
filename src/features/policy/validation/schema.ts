@@ -25,6 +25,13 @@ export const invoiceSchema = z.object({
   }
 ),
   remarks: z.string().max(200, "Remarks must be under 200 chars").optional(),
+  policy: z.string().optional(),
+  taxInvoiceNumber: z.string().optional(),
+  commissionInvoiceNumber: z.string().optional(),
+  ppwDate: z.string().optional(),
+  invoiceDate: z.string().optional(),
+  dueDate: z.string().optional(),
+  externalReference: z.string().optional(),
 });
 export type InvoiceFormData = z.infer<typeof invoiceSchema>;
 
