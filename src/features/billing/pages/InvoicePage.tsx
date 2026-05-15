@@ -19,6 +19,10 @@ export default function InvoicePage() {
   const [ocrLoading, setOcrLoading] = useState(false);
   const [ocrMessage, setOcrMessage] = useState("");
   const [documentId, setDocumentId] = useState<number | null>(null);
+  const [creditNoteOcrLoading, setCreditNoteOcrLoading] = useState(false);
+  const [creditNoteOcrMessage, setCreditNoteOcrMessage] = useState("");
+  const [debitNoteOcrLoading, setDebitNoteOcrLoading] = useState(false);
+  const [debitNoteOcrMessage, setDebitNoteOcrMessage] = useState("");
   const [attachmentFiles, setAttachmentFiles] = useState({
     policyDocs: ["PRO_DOC1124.pdf", "User Manual.pdf"],
     policySchedule: "Schedule.pdf",
@@ -230,6 +234,204 @@ export default function InvoicePage() {
       setOcrLoading(false);
     }
   }, [attachmentFiles.debitInvoice, documentId, setValue]);
+
+  const handleCreditNoteOCRAutofill = useCallback(async () => {
+    setCreditNoteOcrLoading(true);
+    setCreditNoteOcrMessage("");
+    
+    try {
+      // Get the uploaded credit note file
+      const creditNoteFile = attachmentFiles.creditNote;
+      
+      if (!creditNoteFile || creditNoteFile === "No Attachments") {
+        setCreditNoteOcrMessage("Please upload a credit note file first");
+        setCreditNoteOcrLoading(false);
+        return;
+      }
+
+      // Create FormData for file upload
+      const formData = new FormData();
+      
+      // Get the actual File object
+      const fileInput = document.getElementById("credit-note") as HTMLInputElement;
+      if (fileInput?.files?.[0]) {
+        formData.append("file", fileInput.files[0]);
+        formData.append("document_type", "credit_note");
+        
+        // Upload document
+        setCreditNoteOcrMessage("Uploading credit note...");
+        const uploadResponse = await axios.post(
+          "http://localhost:8000/api/documents/upload/",
+          formData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+        
+        const docId = uploadResponse.data.id;
+        setCreditNoteOcrMessage("Processing OCR...");
+        
+        // Poll for OCR results
+        let retries = 0;
+        const maxRetries = 30; // 30 seconds max wait
+        
+        while (retries < maxRetries) {
+          try {
+            const response = await axios.get(
+              `http://localhost:8000/api/documents/${docId}/details/`
+            );
+            
+            if (response.data.ocr_data && Object.keys(response.data.ocr_data).length > 0) {
+              // OCR data is ready
+              const ocrData = response.data.ocr_data;
+              
+              // Map OCR fields to form fields (similar to debit invoice)
+              const fieldMapping: { [key: string]: string } = {
+                "policy_no": "policy",
+                "policy_number": "policy",
+                "invoice_no": "taxInvoiceNumber",
+                "tax_invoice_number": "taxInvoiceNumber",
+                "commission_invoice_number": "commissionInvoiceNumber",
+                "commission_no": "commissionInvoiceNumber",
+                "invoice_date": "invoiceDate",
+                "due_date": "dueDate",
+              };
+              
+              // Apply autofill
+              Object.entries(ocrData).forEach(([ocrKey, ocrValue]) => {
+                const formField = fieldMapping[ocrKey.toLowerCase()];
+                if (formField && ocrValue) {
+                  setValue(formField as any, String(ocrValue));
+                }
+              });
+              
+              setCreditNoteOcrMessage("✓ Credit note data extracted successfully!");
+              setTimeout(() => setCreditNoteOcrMessage(""), 3000);
+              setCreditNoteOcrLoading(false);
+              return;
+            }
+          } catch (error) {
+            // Continue polling
+          }
+          
+          // Wait 1 second before retrying
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          retries++;
+        }
+        
+        setCreditNoteOcrMessage("OCR processing is taking longer than expected. Please try again.");
+        setCreditNoteOcrLoading(false);
+      } else {
+        setCreditNoteOcrMessage("File not found. Please upload the credit note file.");
+        setCreditNoteOcrLoading(false);
+      }
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || error.message || "Failed to process OCR";
+      setCreditNoteOcrMessage(errorMessage);
+      setCreditNoteOcrLoading(false);
+    }
+  }, [attachmentFiles.creditNote, setValue]);
+
+  const handleDebitNoteOCRAutofill = useCallback(async () => {
+    setDebitNoteOcrLoading(true);
+    setDebitNoteOcrMessage("");
+    
+    try {
+      // Get the uploaded debit note file
+      const debitNoteFile = attachmentFiles.debitInvoice;
+      
+      if (!debitNoteFile || debitNoteFile === "No Attachments") {
+        setDebitNoteOcrMessage("Please upload a debit note file first");
+        setDebitNoteOcrLoading(false);
+        return;
+      }
+
+      // Create FormData for file upload
+      const formData = new FormData();
+      
+      // Get the actual File object
+      const fileInput = document.getElementById("debit-invoice") as HTMLInputElement;
+      if (fileInput?.files?.[0]) {
+        formData.append("file", fileInput.files[0]);
+        formData.append("document_type", "debit_note");
+        
+        // Upload document
+        setDebitNoteOcrMessage("Uploading debit note...");
+        const uploadResponse = await axios.post(
+          "http://localhost:8000/api/documents/upload/",
+          formData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          }
+        );
+        
+        const docId = uploadResponse.data.id;
+        setDebitNoteOcrMessage("Processing OCR...");
+        
+        // Poll for OCR results
+        let retries = 0;
+        const maxRetries = 30; // 30 seconds max wait
+        
+        while (retries < maxRetries) {
+          try {
+            const response = await axios.get(
+              `http://localhost:8000/api/documents/${docId}/details/`
+            );
+            
+            if (response.data.ocr_data && Object.keys(response.data.ocr_data).length > 0) {
+              // OCR data is ready
+              const ocrData = response.data.ocr_data;
+              
+              // Map OCR fields to form fields (similar to debit invoice)
+              const fieldMapping: { [key: string]: string } = {
+                "policy_no": "policy",
+                "policy_number": "policy",
+                "invoice_no": "taxInvoiceNumber",
+                "tax_invoice_number": "taxInvoiceNumber",
+                "commission_invoice_number": "commissionInvoiceNumber",
+                "commission_no": "commissionInvoiceNumber",
+                "invoice_date": "invoiceDate",
+                "due_date": "dueDate",
+              };
+              
+              // Apply autofill
+              Object.entries(ocrData).forEach(([ocrKey, ocrValue]) => {
+                const formField = fieldMapping[ocrKey.toLowerCase()];
+                if (formField && ocrValue) {
+                  setValue(formField as any, String(ocrValue));
+                }
+              });
+              
+              setDebitNoteOcrMessage("✓ Debit note data extracted successfully!");
+              setTimeout(() => setDebitNoteOcrMessage(""), 3000);
+              setDebitNoteOcrLoading(false);
+              return;
+            }
+          } catch (error) {
+            // Continue polling
+          }
+          
+          // Wait 1 second before retrying
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          retries++;
+        }
+        
+        setDebitNoteOcrMessage("OCR processing is taking longer than expected. Please try again.");
+        setDebitNoteOcrLoading(false);
+      } else {
+        setDebitNoteOcrMessage("File not found. Please upload the debit note file.");
+        setDebitNoteOcrLoading(false);
+      }
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || error.message || "Failed to process OCR";
+      setDebitNoteOcrMessage(errorMessage);
+      setDebitNoteOcrLoading(false);
+    }
+  }, [attachmentFiles.debitInvoice, setValue]);
 
   return (
     <div className=" bg-[#f8faff] p-4 md:p-8 flex justify-center items-start">
@@ -700,6 +902,31 @@ export default function InvoicePage() {
                         }
                       />
                     </div>
+                    <div className="mt-2">
+                      <button
+                        type="button"
+                        onClick={handleCreditNoteOCRAutofill}
+                        disabled={creditNoteOcrLoading || !attachmentFiles.creditNote || attachmentFiles.creditNote === "No Attachments"}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {creditNoteOcrLoading ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Processing...
+                          </>
+                        ) : (
+                          <>
+                            <Sparkles className="h-4 w-4" />
+                            Auto-fill from OCR
+                          </>
+                        )}
+                      </button>
+                      {creditNoteOcrMessage && (
+                        <p className={`mt-2 text-sm ${creditNoteOcrMessage.includes("✓") ? "text-green-600" : "text-amber-600"}`}>
+                          {creditNoteOcrMessage}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
                   <div className="grid gap-2">
@@ -730,6 +957,31 @@ export default function InvoicePage() {
                           )
                         }
                       />
+                    </div>
+                    <div className="mt-2">
+                      <button
+                        type="button"
+                        onClick={handleDebitNoteOCRAutofill}
+                        disabled={debitNoteOcrLoading || !attachmentFiles.debitInvoice || attachmentFiles.debitInvoice === "No Attachments"}
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-medium text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {debitNoteOcrLoading ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Processing...
+                          </>
+                        ) : (
+                          <>
+                            <Sparkles className="h-4 w-4" />
+                            Auto-fill from OCR
+                          </>
+                        )}
+                      </button>
+                      {debitNoteOcrMessage && (
+                        <p className={`mt-2 text-sm ${debitNoteOcrMessage.includes("✓") ? "text-green-600" : "text-amber-600"}`}>
+                          {debitNoteOcrMessage}
+                        </p>
+                      )}
                     </div>
                   </div>
 
