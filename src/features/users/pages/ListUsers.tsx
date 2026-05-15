@@ -7,19 +7,26 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useGetUsersMutation, type User } from "../statemanagement/state";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  useGetUsersMutation,
+  useUpdateUserRoleMutation,
+  type User,
+} from "../statemanagement/state";
 
 const ListUsers = () => {
+  const navigate = useNavigate();
   const [users, setUsers] = useState<User[]>([]);
   const [filteredUsers, setFilteredUsers] = useState<User[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [updatingUserId, setUpdatingUserId] = useState<number | null>(null);
   const itemsPerPage = 10;
 
   const getUsersMutation = useGetUsersMutation();
+  const updateUserRoleMutation = useUpdateUserRoleMutation();
 
   const fetchUsers = async () => {
     setIsLoading(true);
@@ -36,6 +43,44 @@ const ListUsers = () => {
       console.error("Failed to fetch users:", error);
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const roleOptions = [
+    { value: "sales_manager", label: "Sales Manager" },
+    { value: "superadmin", label: "Superadmin" },
+    { value: "general_manager", label: "General Manager" },
+    { value: "operations_manager", label: "Operations Manager" },
+    { value: "department_head", label: "Department Head" },
+    { value: "underwriter", label: "Underwriter" },
+    { value: "telecallers", label: "Telecallers" },
+    { value: "customers", label: "Customers" },
+    { value: "accounts", label: "Accounts" },
+  ];
+
+  const handleRoleChange = async (userId: number, selectedRole: string) => {
+    setErrorMessage(null);
+    setUpdatingUserId(userId);
+
+    try {
+      await updateUserRoleMutation.mutate({ userId, role: selectedRole });
+      setUsers((current) =>
+        current.map((user) =>
+          user.id === userId ? { ...user, role: selectedRole } : user,
+        ),
+      );
+      setFilteredUsers((current) =>
+        current.map((user) =>
+          user.id === userId ? { ...user, role: selectedRole } : user,
+        ),
+      );
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Failed to update role.";
+      setErrorMessage(message);
+      console.error("Failed to update user role:", error);
+    } finally {
+      setUpdatingUserId(null);
     }
   };
 
@@ -64,7 +109,8 @@ const ListUsers = () => {
 
   const handleEdit = (user: User) => {
     console.log("Edit user:", user);
-    // TODO: Implement edit functionality
+    // Navigate to user management page with user data
+    navigate("/user-management", { state: { user } });
   };
 
   const handleDelete = (userId: number) => {
@@ -192,9 +238,23 @@ const ListUsers = () => {
                       {user.mobile}
                     </td>
                     <td className="px-6 py-4 text-sm">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
-                        {user.role}
-                      </span>
+                      <select
+                        value={user.role}
+                        onChange={(event) =>
+                          void handleRoleChange(user.id, event.target.value)
+                        }
+                        disabled={updatingUserId === user.id}
+                        className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+                      >
+                        {roleOptions.map((roleOption) => (
+                          <option
+                            key={roleOption.value}
+                            value={roleOption.value}
+                          >
+                            {roleOption.label}
+                          </option>
+                        ))}
+                      </select>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">
                       {user.gender}

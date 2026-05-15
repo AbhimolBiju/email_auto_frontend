@@ -1,6 +1,8 @@
 import {
   LayoutGrid,
   Users,
+  UserCog,
+  ListPlus,
   MessageSquare,
   Mail,
   Search,
@@ -33,6 +35,14 @@ export interface NavItem {
 
 export const NAVIGATION_ITEMS: NavItem[] = [
   { title: "Dashboard", icon: LayoutGrid, href: "/" },
+  {
+    title: "User Management",
+    icon: UserCog,
+    items: [
+      { title: "Users", href: "/list-users", icon: Users },
+      { title: "Create list", href: "/user-management", icon: ListPlus },
+    ],
+  },
   {
     title: "Lead Management",
     icon: Users,
