@@ -260,13 +260,31 @@ const BillingPage: React.FC = () => {
                             </td>
                           )}
                           <td className="p-4 text-[13px] font-semibold">
-                            {row.id}
+                            {isReconciliation ? (
+                              row.id
+                            ) : (
+                              <Link
+                                to="/invoice-page"
+                                className="text-slate-900 hover:text-[#7472CC] transition-colors"
+                              >
+                                {row.id}
+                              </Link>
+                            )}
                           </td>
                           <td className="p-4 text-[13px] text-slate-600">
                             {row.policyNumber}
                           </td>
                           <td className="p-4 text-[13px] text-slate-600">
-                            {row.customerName}
+                            {isReconciliation ? (
+                              row.customerName
+                            ) : (
+                              <Link
+                                to="/invoice-page"
+                                className="text-slate-600 hover:text-[#7472CC] transition-colors"
+                              >
+                                {row.customerName}
+                              </Link>
+                            )}
                           </td>
                           <td className="p-4 text-[13px] font-bold text-[#2E2C6B]">
                             {isReconciliation ? row.billedAmount : row.premium}
