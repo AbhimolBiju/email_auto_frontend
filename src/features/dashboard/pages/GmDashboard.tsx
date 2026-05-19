@@ -203,8 +203,12 @@ const GmDashboard: FC = () => {
           ApiEnvelope<{ cards: Array<Record<string, unknown>>; days: number }>
         >("/api/dashboard/stats/", { params: { days } });
 
-        if (!data.success) return;
+        if (!data.success) {
+          console.warn("Dashboard stats API returned success=false");
+          return;
+        }
         const cards = data.data?.cards ?? [];
+        console.log("Dashboard stats loaded:", cards);
 
         const next = cards
           .map((c) => {
@@ -225,7 +229,8 @@ const GmDashboard: FC = () => {
           .filter((c) => c.id);
 
         if (!cancelled && next.length) setStats(next);
-      } catch {
+      } catch (error) {
+        console.error("Dashboard stats fetch failed:", error);
         // Keep base stats on API error
       }
     })();
