@@ -28,12 +28,12 @@ export const dealsSchema = z.object({
   // Vehicle Details
   modelYear: z.string().min(4, "Invalid Year"),
   makeId: z.string().min(1, "Required"),
-  modelId: z.string().min(1, "Required"),
+  modelId: z.string().default(""),
   trimId: z.string().optional(),
   bodyTypeId: z.string().optional(),
-  engineCapacity: z.string().min(1, "Required"),
+  engineCapacity: z.string().default(""),
   transmissionId: z.string().optional(),
   isGccSpec: z.string().min(1, "Required"),
-  mileage: z.string().min(1, "Required"),
+  mileage: z.string().default(""),
   valuationDate: z.string().min(1, "Required"),
 });

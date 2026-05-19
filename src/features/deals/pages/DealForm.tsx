@@ -66,6 +66,19 @@ type OcrAutoFillSource = {
   data: Record<string, unknown>;
 };
 
+const OCR_SUCCESS_STATUSES = new Set(["success", "verified", "completed"]);
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+function normalizeOcrStatus(status: string | null | undefined): string {
+  if (!status) return "";
+  return status.replace(/_/g, " ").trim().toLowerCase();
+}
+
 function valueOrEmpty(value: unknown): string {
   if (value === null || value === undefined) return "";
   return String(value);
@@ -330,14 +343,58 @@ export const DealForm: React.FC = () => {
     setAutofillMessage("");
     setIsAutofilling(true);
     try {
-      const details = await Promise.all(
-        uniqueIds.map(async (documentId) => {
-          const { data } = await apiClient.get<ApiEnvelope<DocumentOcrDetail>>(
-            `/documents/${documentId}/details/`,
+      const fetchDocumentDetail = async (
+        documentId: number,
+      ): Promise<DocumentOcrDetail> => {
+        const { data } = await apiClient.get<ApiEnvelope<DocumentOcrDetail>>(
+          `/documents/${documentId}/details/`,
+        );
+        if (!data.success) throw new Error(data.message);
+        return data.data;
+      };
+
+      const requestDocumentOcr = async (documentId: number) => {
+        try {
+          await apiClient.post<ApiEnvelope<{ ocr_status: string }>>(
+            `/documents/${documentId}/fetch-ocr/`,
           );
-          if (!data.success) throw new Error(data.message);
-          return data.data;
-        }),
+        } catch {
+          // Ignore re-queue errors; detail polling still determines OCR readiness.
+        }
+      };
+
+      const waitForOcrDetail = async (
+        documentId: number,
+      ): Promise<DocumentOcrDetail> => {
+        let detail = await fetchDocumentDetail(documentId);
+        const initialStatus = normalizeOcrStatus(detail.ocr_status);
+        const hasReadyData =
+          typeof detail.ocr_data === "object" && detail.ocr_data !== null;
+        if (hasReadyData || OCR_SUCCESS_STATUSES.has(initialStatus)) {
+          return detail;
+        }
+
+        await requestDocumentOcr(documentId);
+
+        for (let attempt = 0; attempt < 8; attempt += 1) {
+          await sleep(1200);
+          detail = await fetchDocumentDetail(documentId);
+
+          if (typeof detail.ocr_data === "object" && detail.ocr_data !== null) {
+            return detail;
+          }
+
+          const status = normalizeOcrStatus(detail.ocr_status);
+          if (status === "failed") {
+            return detail;
+          }
+        }
+
+        return detail;
+      };
+
+      const details = await Promise.all(
+        uniqueIds.map((documentId) => waitForOcrDetail(documentId)),
       );
       const ocrPayloads = details
         .filter(
@@ -350,8 +407,20 @@ export const DealForm: React.FC = () => {
         }));
 
       if (ocrPayloads.length === 0) {
+        const pendingCount = details.filter((detail) => {
+          const status = normalizeOcrStatus(detail.ocr_status);
+          return status === "pending" || status === "";
+        }).length;
+        const failedCount = details.filter((detail) => {
+          const status = normalizeOcrStatus(detail.ocr_status);
+          return status === "failed";
+        }).length;
         setAutofillMessage(
-          "OCR data is not ready yet. Please click Auto-fill again after OCR completes.",
+          failedCount > 0
+            ? "OCR failed for one or more documents. Please re-upload those files and try again."
+            : pendingCount > 0
+              ? "OCR is still processing uploaded documents. Please click Auto-fill again in a few seconds."
+              : "No OCR data was found for the uploaded documents.",
         );
         return;
       }
@@ -386,11 +455,18 @@ export const DealForm: React.FC = () => {
   };
 
   const handleAutoFillFromUploadedDocuments = async () => {
-    await autoFillFromDocuments(
-      Object.values(uploadedDocumentIds).filter(
+    try {
+      const uploadedIds = Object.values(uploadedDocumentIds).filter(
         (id): id is number => typeof id === "number",
-      ),
-    );
+      );
+      const documentIds =
+        uploadedIds.length > 0 ? uploadedIds : await uploadSelectedDocuments();
+      await autoFillFromDocuments(documentIds);
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Failed to prepare documents for OCR auto-fill.";
+      setAutofillMessage(message);
+    }
   };
 
   const buildDealPayload = (
@@ -760,10 +836,18 @@ export const DealForm: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAutoFillFromUploadedDocuments}
-                disabled={isAutofilling || uploadedDocCount === 0}
+                disabled={
+                  isAutofilling ||
+                  isUploadingDocuments ||
+                  (uploadedDocCount === 0 && docCount === 0)
+                }
                 className="rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isAutofilling ? "Auto-filling..." : "Auto-fill from OCR"}
+                {isUploadingDocuments
+                  ? "Uploading..."
+                  : isAutofilling
+                    ? "Auto-filling..."
+                    : "Auto-fill from OCR"}
               </button>
               <span className="text-xs text-slate-400 italic">
                 {uploadedDocCount} uploaded, {docCount} selected
